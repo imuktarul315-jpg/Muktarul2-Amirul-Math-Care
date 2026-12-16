@@ -4190,6 +4190,8 @@
         // ==================== ORIGINAL HELPERS (scoped) ====================
         let currentEditStudentId = null;
         let currentEditResultIndex = null;
+        // Persistent full marks (set once, reuse for all entries)
+        let lastFullMarksBySubject = {};
         let attendanceChartInstance = null;
         let liveProgressChartInstance = null;
         let galleryIndex = 0;
@@ -5771,7 +5773,7 @@
                     <div class="grid grid-cols-4 gap-2 text-xs">
                         <div>
                             <label class="block mb-1">পূর্ণমান</label>
-                            <input type="number" id="full_${safeId(sub)}" value="${prev.f !== undefined ? prev.f : 100}" class="w-full p-1.5 border rounded">
+                            <input type="number" id="full_${safeId(sub)}" value="${prev.f !== undefined ? prev.f : (lastFullMarksBySubject[sub] !== undefined ? lastFullMarksBySubject[sub] : 100)}" class="w-full p-1.5 border rounded">
                         </div>
                         <div>
                             <label class="block mb-1">MCQ</label>
@@ -5936,7 +5938,20 @@
             }
 
             saveCenterData('results', data);
+            // Remember full marks so next entry reuses them
+            try {
+                for (const sub in newScores) {
+                    if (newScores[sub] && newScores[sub].f !== undefined) {
+                        lastFullMarksBySubject[sub] = Number(newScores[sub].f);
+                    }
+                }
+            } catch (e) {}
             quickResetForm();
+            // Ensure cursor goes to roll number after save
+            setTimeout(() => {
+                const rollInput = document.getElementById('stdRoll');
+                if (rollInput) { rollInput.focus(); rollInput.select(); }
+            }, 100);
             if (typeof renderTable === 'function') renderTable();
             if (typeof updateDashboardStats === 'function') updateDashboardStats();
         }
@@ -5987,16 +6002,21 @@
         function quickResetForm() {
             document.getElementById('stdRoll').value = "";
             document.getElementById('stdName').value = "";
-            // Keep subject selection; clear only visible mark fields
+            // Clear only MCQ/CQ marks — পূর্ণমান (full_) রাখা হবে
             const container = document.getElementById('subjectInputs');
             if (container) {
                 container.querySelectorAll('input[type="number"]').forEach(inp => {
-                    if (inp.id && inp.id.startsWith('mcq_') || inp.id && inp.id.startsWith('cq_')) inp.value = '';
+                    if (!inp.id) return;
+                    // Only clear mcq_ and cq_ fields; keep full_ values
+                    if (inp.id.startsWith('mcq_') || inp.id.startsWith('cq_')) {
+                        inp.value = '';
+                    }
                 });
                 container.querySelectorAll('[id^="grade_"]').forEach(el => el.innerText = 'N/A');
             }
             const mergeBox = document.getElementById('mergePreviewBox');
             if (mergeBox) mergeBox.classList.add('hidden');
+            // অটো ফোকাস রোল নম্বর ঘরে
             const rollInput = document.getElementById('stdRoll');
             if (rollInput) {
                 rollInput.focus();
@@ -6145,6 +6165,37 @@
                         </tr>`;
                 }
 
+                // ★ অটো পজিশন: একই তারিখ + শ্রেণীর মধ্যে মেধা স্থান
+                const peers = results.filter(r => r.cls === cls && r.date === date)
+                    .sort((a, b) => Number(b.grandTotal) - Number(a.grandTotal));
+                let position = peers.findIndex(r => String(r.roll) === String(roll)) + 1;
+                if (position < 1) position = '—';
+                const totalPeers = peers.length;
+                const posBadge = position === 1
+                    ? '<span style="background:#fbbf24;color:#78350f;padding:4px 12px;border-radius:999px;font-weight:700;">১ম</span>'
+                    : position === 2
+                    ? '<span style="background:#d1d5db;color:#1f2937;padding:4px 12px;border-radius:999px;font-weight:700;">২য়</span>'
+                    : position === 3
+                    ? '<span style="background:#d97706;color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;">৩য়</span>'
+                    : `<span style="background:#ede9fe;color:#5b21b6;padding:4px 12px;border-radius:999px;font-weight:700;">${position}</span>`;
+
+                // ★ অগ্রগতি: আগের পরীক্ষার সাথে তুলনা
+                const prevList = results
+                    .filter(r => r.cls === cls && String(r.roll) === String(roll) && r.date < date)
+                    .sort((a, b) => b.date.localeCompare(a.date));
+                let progressHtml = '<span style="color:#6b7280;">পূর্ববর্তী পরীক্ষার ডেটা নেই</span>';
+                if (prevList.length) {
+                    const prev = prevList[0];
+                    const diff = Number(res.grandTotal) - Number(prev.grandTotal || 0);
+                    if (diff > 0) {
+                        progressHtml = `<span style="color:#059669;font-weight:700;">↑ +${diff} (আগের: ${prev.grandTotal}, ${prev.date})</span>`;
+                    } else if (diff < 0) {
+                        progressHtml = `<span style="color:#dc2626;font-weight:700;">↓ ${diff} (আগের: ${prev.grandTotal}, ${prev.date})</span>`;
+                    } else {
+                        progressHtml = `<span style="color:#6b7280;">→ একই (${prev.grandTotal}, ${prev.date})</span>`;
+                    }
+                }
+
                 document.getElementById('pdfContent').innerHTML = `
                     <div style="font-family:'Hind Siliguri', sans-serif; padding:10px;">
                         <div style="text-align:center; border-bottom:2px solid #4c1d95; padding-bottom:10px; margin-bottom:15px;">
@@ -6158,6 +6209,20 @@
                             ${motherLine}
                             <p style="margin:2px 0;">শ্রেণী: <b>${res.cls}</b> &nbsp;|&nbsp; রোল: <b>${res.roll}</b></p>
                             <p style="margin:2px 0;">পরীক্ষার ধরন: <b>${res.examType}</b> &nbsp;|&nbsp; তারিখ: <b>${res.date}</b></p>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:16px; padding:12px; background:#f5f3ff; border-radius:12px;">
+                            <div style="text-align:center;">
+                                <div style="font-size:11px; color:#6b7280;">মেধা স্থান</div>
+                                <div style="margin-top:4px;">${posBadge} <span style="font-size:11px;color:#6b7280;">/ ${totalPeers}</span></div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="font-size:11px; color:#6b7280;">সর্বমোট নম্বর</div>
+                                <div style="font-size:18px; font-weight:700; color:#4c1d95;">${res.grandTotal}</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div style="font-size:11px; color:#6b7280;">অগ্রগতি</div>
+                                <div style="margin-top:4px; font-size:13px;">${progressHtml}</div>
+                            </div>
                         </div>
                         <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:15px;">
                             <thead>
@@ -6175,6 +6240,8 @@
                             <b>সর্বমোট নম্বর: ${res.grandTotal}</b>
                         </div>
                     </div>`;
+                // KaTeX: রেজাল্ট সিটে গাণিতিক সূত্র রেন্ডার
+                setTimeout(() => { try { renderMathFormulas(document.getElementById('pdfContent')); } catch(e) {} }, 50);
             } else {
                 Swal.fire('ফলাফল পাওয়া যায়নি!', 'প্রদত্ত তথ্যের ভিত্তিতে কোন ফলাফল পাওয়া যায়নি।', 'error');
             }
@@ -6519,7 +6586,7 @@
 
             container.innerHTML = `
                 <div class="exam-question-card">
-                    <h3 class="text-lg font-medium text-gray-800 dark:text-white mb-6 leading-relaxed">
+                    <h3 class="text-lg font-medium text-gray-800 dark:text-white mb-6 leading-relaxed katex-target">
                         ${currentQuestionIndex + 1}. ${q.q}
                     </h3>
                     <div class="space-y-3">
@@ -6527,12 +6594,14 @@
                             <button onclick="selectExamOption('${opt}')" 
                                 class="option-btn w-full text-left p-4 border-2 rounded-xl flex items-center gap-3 ${selected === opt ? 'option-selected border-indigo-600' : 'border-gray-200 dark:border-gray-600'}">
                                 <span class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 flex items-center justify-center font-medium text-sm">${opt}</span>
-                                <span class="text-gray-800 dark:text-gray-200">${q.options[i]}</span>
+                                <span class="text-gray-800 dark:text-gray-200 katex-target">${q.options[i]}</span>
                             </button>
                         `).join('')}
                     </div>
                 </div>
             `;
+            // KaTeX: অনলাইন পরীক্ষার প্রশ্ন/অপশনে গাণিতিক সূত্র
+            setTimeout(() => { try { renderMathFormulas(container); } catch(e) {} }, 30);
         }
 
         function selectExamOption(opt) {
@@ -8391,21 +8460,34 @@
             if (cr) cr.classList.toggle('hidden', t !== 'creative');
         }
 
-        function renderQbMath(el) {
+        // ==================== KaTeX: গাণিতিক সূত্র রেন্ডার ====================
+        const KATEX_DELIMS = [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$', right: '$', display: false }
+        ];
+
+        function renderMathFormulas(el) {
             if (!el) return;
             const runner = window.renderMathInElement;
             if (typeof runner !== 'function') return;
             try {
-                runner(el, {
-                    delimiters: [
-                        { left: '$$', right: '$$', display: true },
-                        { left: '\\[', right: '\\]', display: true },
-                        { left: '\\(', right: '\\)', display: false },
-                        { left: '$', right: '$', display: false }
-                    ],
-                    throwOnError: false
-                });
+                runner(el, { delimiters: KATEX_DELIMS, throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'] });
             } catch (e) { console.warn('KaTeX render skip', e); }
+        }
+
+        function renderQbMath(el) {
+            renderMathFormulas(el);
+        }
+
+        // পুরো পেজ / নির্দিষ্ট এরিয়ায় সূত্র আপডেট
+        function refreshPageMath(root) {
+            const target = root || document.body;
+            renderMathFormulas(target);
+            try {
+                target.querySelectorAll('.qb-math, .math-tex, .katex-target').forEach(n => renderMathFormulas(n));
+            } catch (e) {}
         }
 
         function escapeHtmlLite(s) {
@@ -11300,6 +11382,8 @@
 
         // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
+            // KaTeX auto-render (page load)
+            setTimeout(() => { try { refreshPageMath(document.body); } catch(e) {} }, 400);
             const today = new Date().toISOString().split('T')[0];
             if (document.getElementById('examDate')) document.getElementById('examDate').value = today;
             if (document.getElementById('searchDate')) document.getElementById('searchDate').value = today;
