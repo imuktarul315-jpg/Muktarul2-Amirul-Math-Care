@@ -14,9 +14,7 @@
     <meta property="og:description" content="মাল্টি-সেন্টার কোচিং ম্যানেজমেন্ট সফটওয়্যার — শিক্ষার্থী ভর্তি, উপস্থিতি, অনলাইন পরীক্ষা, ফলাফল প্রকাশ ও বেতন ব্যবস্থাপনা।">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="google-adsense-account" content="ca-pub-8590588817604184">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -27,18 +25,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <!-- ==================== Google AdSense Configuration ==================== -->
-    <!--
-        ১. Publisher ID (ca-pub-8590588817604184) যুক্ত করা হয়েছে
-        ২. নির্দিষ্ট ব্যানার অ্যাড দেখাতে প্রতিটি ad unit-এর data-ad-slot এ আপনার AdSense থেকে তৈরি Ad Unit Slot ID বসান
-        ৩. Auto Ads চালু করতে AdSense ড্যাশবোর্ড থেকে Sites -> Auto ads Enable করুন
-    -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8590588817604184"
-         crossorigin="anonymous"></script>
-    <!-- ==================== End AdSense Script ==================== -->
-
-    <style>
+<style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap');
         
         body {
@@ -70,10 +57,7 @@
         @media print {
             body { background: white !important; color: black !important; }
             .no-print, nav, #studentView, #loginSection, #adminPanel, #teacherPanel, #centerSelectSection, #registerSection, #softwareDemoSection, .slider-container, button, .contact-section,
-            .adsense-container, .adsbygoogle {
-                display: none !important;
-            }
-            #displayArea {
+                        #displayArea {
                 display: block !important;
                 position: absolute;
                 left: 0; top: 0; width: 100%;
@@ -265,49 +249,7 @@
             border-radius: 0.5rem;
             background: rgba(255,255,255,0.15);
         }
-
-        /* ==================== AdSense Styles ==================== */
-        .adsense-container {
-            width: 100%;
-            max-width: 100%;
-            margin: 12px auto;
-            text-align: center;
-            overflow: hidden;
-            background: transparent;
-        }
-        .adsense-label {
-            font-size: 10px;
-            color: #9ca3af;
-            margin-bottom: 4px;
-            letter-spacing: 0.5px;
-        }
-        .adsense-wrapper {
-            width: 100%;
-            min-height: 90px;
-            display: block;
-            background: #f9fafb;
-            border-radius: 12px;
-            border: 1px dashed #e5e7eb;
-            overflow: hidden;
-        }
-        .adsense-wrapper ins.adsbygoogle,
-        .adsense-wrapper ins.adsbygoogle-pending {
-            display: block;
-            width: 100%;
-            min-height: 90px;
-        }
-        .dark-mode .adsense-wrapper {
-            background: #374151;
-            border-color: #4b5563;
-        }
-        @media print {
-            .adsense-container,
-            .adsbygoogle {
-                display: none !important;
-            }
-        }
-        /* ==================== End AdSense Styles ==================== */
-    </style>
+</style>
 </head>
 
 <body id="body">
@@ -321,24 +263,7 @@
             </marquee>
         </div>
     </div>
-
-    <!-- ==================== TOP BANNER AD (AdSense) ==================== -->
-    <div class="adsense-container no-print px-3 py-2">
-        <div class="adsense-label">Advertisement</div>
-        <div class="adsense-wrapper">
-            <!-- আপনার AdSense Ad Unit থেকে পাওয়া data-ad-slot নম্বরটি বসান -->
-            <ins id="topBannerAd"
-                 class="adsbygoogle-pending"
-                 style="display:block;width:100%;"
-                 data-ad-client="ca-pub-8590588817604184"
-                 data-ad-slot="2580625281"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-        </div>
-    </div>
-    <!-- ==================== END TOP BANNER AD ==================== -->
-
-    <!-- Navbar -->
+<!-- Navbar -->
     <nav class="brand-purple p-4 text-white flex justify-between items-center sticky top-0 z-55 shadow-xl border-b-4 border-yellow-500 no-print">
         <div class="flex items-center gap-3" onclick="goHome()" style="cursor: pointer;">
             <img id="navLogo" src="https://i.ibb.co/Lhy0W0P/1000018420.jpg" alt="Logo" class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-lg">
@@ -425,23 +350,7 @@
                 </div>
             </div>
         </div>
-
-        <!-- ==================== HOME PAGE AD ==================== -->
-        <div class="adsense-container no-print mb-8">
-            <div class="adsense-label">Advertisement</div>
-            <div class="adsense-wrapper">
-                <ins id="homePageAd"
-                     class="adsbygoogle-pending"
-                     style="display:block;width:100%;"
-                     data-ad-client="ca-pub-8590588817604184"
-                     data-ad-slot="6947692810"
-                     data-ad-format="auto"
-                     data-full-width-responsive="true"></ins>
-            </div>
-        </div>
-        <!-- ==================== END HOME PAGE AD ==================== -->
-
-        <!-- Portal-specific landing (when opened via ?portal=student|teacher|admin) -->
+<!-- Portal-specific landing (when opened via ?portal=student|teacher|admin) -->
         <div id="portalModeBanner" class="hidden mb-6 rounded-3xl p-5 text-white shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
@@ -765,23 +674,7 @@
             <div id="sliderTrack" class="slider-track"></div>
             <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2" id="sliderDots"></div>
         </div>
-
-        <!-- ==================== IN-CONTENT AD (Student View) ==================== -->
-        <div class="adsense-container no-print mb-6">
-            <div class="adsense-label">Advertisement</div>
-            <div class="adsense-wrapper">
-                <ins id="studentViewAd"
-                     class="adsbygoogle-pending"
-                     style="display:block;width:100%;"
-                     data-ad-client="ca-pub-8590588817604184"
-                     data-ad-slot="5443039457"
-                     data-ad-format="auto"
-                     data-full-width-responsive="true"></ins>
-            </div>
-        </div>
-        <!-- ==================== END IN-CONTENT AD ==================== -->
-
-        <!-- Student Portal -->
+<!-- Student Portal -->
         <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-8 border-purple-800 transition-colors mb-6">
             <div class="text-center mb-6">
                 <i class="fas fa-graduation-cap text-4xl text-purple-700 mb-2"></i>
@@ -4928,20 +4821,7 @@
         }
 
         function initVisibleAdSlots() {
-            requestAnimationFrame(() => {
-                document.querySelectorAll('ins.adsbygoogle-pending').forEach((adEl) => {
-                    if (adEl.dataset.adPushed === '1') return;
-                    if (adEl.offsetParent === null) return;
-                    const width = adEl.getBoundingClientRect().width;
-                    if (width < 200) return;
-                    adEl.dataset.adPushed = '1';
-                    adEl.classList.remove('adsbygoogle-pending');
-                    adEl.classList.add('adsbygoogle');
-                    try {
-                        (window.adsbygoogle = window.adsbygoogle || []).push({});
-                    } catch (e) {}
-                });
-            });
+            /* AdSense removed */
         }
 
 
@@ -6392,13 +6272,7 @@ function getStaffRole() {
                     grandTotal
                 };
                 cancelResultEdit();
-                Swal.fire({
-                    icon: 'success',
-                    title: 'মার্জ সফল!',
-                    html: `একই তারিখের রেজাল্টে নম্বর যুক্ত হয়েছে।<br>মোট বিষয়: <b>${Object.keys(mergedScores).length}</b> | মোট নম্বর: <b>${grandTotal}</b>`,
-                    timer: 2200,
-                    showConfirmButton: false
-                });
+                showResultSaveToast(`মার্জ সফল — বিষয় ${Object.keys(mergedScores).length} · মোট ${grandTotal}`);
             } else {
                 // New record
                 let grandTotal = 0;
@@ -6409,13 +6283,7 @@ function getStaffRole() {
                     scores: newScores,
                     grandTotal
                 });
-                Swal.fire({
-                    icon: 'success',
-                    title: 'সেভ হয়েছে!',
-                    html: `নতুন রেজাল্ট তৈরি। পরে অন্য বিষয় একই তারিখে এন্ট্রি করলে মার্জ হবে।`,
-                    timer: 2000,
-                    showConfirmButton: false
-                });
+                showResultSaveToast('রেজাল্ট সেভ হয়েছে');
             }
 
             saveCenterData('results', data);
@@ -6427,14 +6295,43 @@ function getStaffRole() {
                     }
                 }
             } catch (e) {}
+
+            // Scroll position ধরে রাখুন — সেভের পর পেজ যেন লাফিয়ে না ওঠে
+            const _sx = window.scrollX, _sy = window.scrollY;
+
             quickResetForm();
-            // Ensure cursor goes to roll number after save
-            setTimeout(() => {
+
+            // টেবিল রিফ্রেশ (স্ক্রল রিস্টোরসহ)
+            if (typeof renderTable === 'function') {
+                try { renderTable(); } catch (e) {}
+            }
+            if (typeof updateDashboardStats === 'function') {
+                try { updateDashboardStats(); } catch (e) {}
+            }
+
+            // ফোকাস শুধু রোলে — স্ক্রল জাম্প ছাড়া
+            requestAnimationFrame(() => {
+                window.scrollTo(_sx, _sy);
                 const rollInput = document.getElementById('stdRoll');
-                if (rollInput) { rollInput.focus(); rollInput.select(); }
-            }, 100);
-            if (typeof renderTable === 'function') renderTable();
-            if (typeof updateDashboardStats === 'function') updateDashboardStats();
+                if (rollInput) {
+                    try { rollInput.focus({ preventScroll: true }); } catch (e) { rollInput.focus(); }
+                }
+            });
+        }
+
+        /** ছোট নন-ব্লকিং টোস্ট — Swal মডালের মতো পেজ কাটে না */
+        function showResultSaveToast(msg) {
+            let el = document.getElementById('resultSaveToast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'resultSaveToast';
+                el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99999;background:#059669;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .2s ease;pointer-events:none;max-width:90vw;text-align:center;';
+                document.body.appendChild(el);
+            }
+            el.textContent = msg || 'সেভ হয়েছে';
+            el.style.opacity = '1';
+            clearTimeout(window._resultToastTimer);
+            window._resultToastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1800);
         }
 
         function editResult(idx) {
@@ -6506,6 +6403,9 @@ function getStaffRole() {
         }
 
         function renderTable() {
+            const _rtY = window.scrollY;
+            const _rtX = window.scrollX;
+
             let data = getArrayFromStorage('amc_db_final');
             const fDate = document.getElementById('filterDate')?.value;
             const fCls = document.getElementById('filterClass')?.value;
@@ -6516,9 +6416,13 @@ function getStaffRole() {
             data.sort((a, b) => b.grandTotal - a.grandTotal);
 
             const tbody = document.getElementById('dataTableBody');
-            if (!tbody) return;
+            if (!tbody) {
+                try { requestAnimationFrame(() => window.scrollTo(_rtX || 0, _rtY || window.scrollY)); } catch (e) {}
+                return;
+            }
             if (data.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500 text-xs">কোন রেজাল্ট পাওয়া যায়নি</td></tr>`;
+                try { requestAnimationFrame(() => window.scrollTo(_rtX || 0, _rtY || window.scrollY)); } catch (e) {}
                 return;
             }
 
@@ -6540,6 +6444,9 @@ function getStaffRole() {
                     </td>
                 </tr>`;
             }).join('');
+            try {
+                requestAnimationFrame(() => window.scrollTo(_rtX || 0, _rtY || window.scrollY));
+            } catch (e) {}
         }
 
         function loadResultList() {
@@ -8011,11 +7918,11 @@ function getStaffRole() {
             const target = document.getElementById(moduleId);
             if (target) {
                 target.classList.remove('hidden');
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                /* scroll jump disabled */ try { target.scrollIntoView({ block: 'nearest' }); } catch(e) {}
             } else if (moduleId === 'resultEntry') {
                 // result entry may be part of admin form area
                 const re = document.getElementById('resultEntry') || document.getElementById('resultEntrySystem');
-                if (re) { re.classList.remove('hidden'); re.scrollIntoView({ behavior: 'smooth' }); }
+                if (re) { re.classList.remove('hidden'); }
             }
 
             // Load data for module
