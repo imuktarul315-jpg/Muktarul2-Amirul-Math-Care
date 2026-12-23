@@ -450,7 +450,7 @@
                     <p class="text-sm opacity-90 mt-1" id="portalModeDesc">—</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <a href="?" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-2 rounded-xl border border-white/30">সব পোর্টাল</a>
+                    <a id="portalSwitchAllLink" href="?" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-2 rounded-xl border border-white/30">সব পোর্টাল</a>
                     <button type="button" onclick="copyPortalLink()" class="text-xs bg-white text-purple-900 font-semibold px-3 py-2 rounded-xl">লিংক কপি</button>
                 </div>
             </div>
@@ -3589,8 +3589,9 @@
             loadFaqAccordion();
             initHeroSlider();
 
-            const role = window.pendingRole || sessionStorage.getItem('pending_role') || 'student';
-            if (role === 'teacher') {
+            const locked = (typeof getPortalFromUrl === 'function' && getPortalFromUrl()) || sessionStorage.getItem('locked_portal') || '';
+            const role = locked || window.pendingRole || sessionStorage.getItem('pending_role') || 'student';
+            if (role === 'teacher' && locked !== 'student') {
                 setLoginRole('teacher');
                 const userEl = document.getElementById('teacherUsername');
                 if (userEl) userEl.value = center.teacherUsername || '';
@@ -3602,7 +3603,15 @@
                 sessionStorage.removeItem('is_admin');
                 sessionStorage.removeItem('user_role');
                 sessionStorage.setItem('pending_role', 'student');
+                sessionStorage.setItem('locked_portal', 'student');
                 window.pendingRole = 'student';
+                if (typeof applyPortalModeFromUrl === 'function') {
+                    // keep buttons hidden
+                    const tb = document.getElementById('teacherLoginBtn');
+                    const ab = document.getElementById('adminLoginBtn');
+                    if (tb) tb.classList.add('hidden');
+                    if (ab) ab.classList.add('hidden');
+                }
                 showSection('studentView');
                 if (typeof refreshStudentPortalGate === 'function') refreshStudentPortalGate();
                 if (typeof renderStudentWeeklyRoutine === 'function') renderStudentWeeklyRoutine();
@@ -3826,20 +3835,28 @@
         }
 
         function openTeacherLogin() {
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                return Swal.fire('অনুমতি নেই', 'শিক্ষার্থী লিংক থেকে শিক্ষক লগইন করা যায় না। শিক্ষক আলাদা লিংক ব্যবহার করুন (?portal=teacher)।', 'error');
+            }
             try {
                 const u = new URL(window.location.href);
                 u.searchParams.set('portal', 'teacher');
                 history.replaceState(null, '', u.toString());
+                sessionStorage.setItem('locked_portal', 'teacher');
             } catch (e) {}
             setLoginRole('teacher');
             showSection('loginSection');
         }
 
         function openAdminLogin() {
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                return Swal.fire('অনুমতি নেই', 'শিক্ষার্থী লিংক থেকে অ্যাডমিন লগইন করা যায় না। অ্যাডমিন আলাদা লিংক ব্যবহার করুন (?portal=admin)।', 'error');
+            }
             try {
                 const u = new URL(window.location.href);
                 u.searchParams.set('portal', 'admin');
                 history.replaceState(null, '', u.toString());
+                sessionStorage.setItem('locked_portal', 'admin');
             } catch (e) {}
             setLoginRole('admin');
             showSection('loginSection');
@@ -4981,16 +4998,59 @@
             syncPortalLinkHrefs();
             const banner = document.getElementById('portalModeBanner');
             const roleRow = document.getElementById('roleCardsRow');
-            const heroHint = document.querySelector('#centerSelectSection .bg-white.rounded-3xl');
+            const teacherBtn = document.getElementById('teacherLoginBtn');
+            const adminBtn = document.getElementById('adminLoginBtn');
+            const linkTeacher = document.getElementById('linkTeacherPortal');
+            const linkAdmin = document.getElementById('linkAdminPortal');
+            const linkStudent = document.getElementById('linkStudentPortal');
+            const portalBar = document.getElementById('portalLinkBar');
 
-            if (!portal) {
+            // Persist locked portal from URL
+            if (portal) {
+                sessionStorage.setItem('locked_portal', portal);
+            }
+            const locked = portal || sessionStorage.getItem('locked_portal') || '';
+
+            // Default: show staff login buttons
+            if (teacherBtn) teacherBtn.classList.remove('hidden');
+            if (adminBtn) adminBtn.classList.remove('hidden');
+            if (linkTeacher) linkTeacher.classList.remove('hidden');
+            if (linkAdmin) linkAdmin.classList.remove('hidden');
+            if (linkStudent) linkStudent.classList.remove('hidden');
+
+            if (!locked) {
                 if (banner) banner.classList.add('hidden');
                 if (roleRow) roleRow.classList.remove('hidden');
+                sessionStorage.removeItem('locked_portal');
                 return '';
             }
 
-            window.pendingRole = portal === 'admin' ? 'admin' : portal;
+            window.pendingRole = locked === 'admin' ? 'admin' : locked;
             sessionStorage.setItem('pending_role', window.pendingRole);
+
+            // ===== STUDENT LOCK: no teacher/admin UI at all =====
+            if (locked === 'student') {
+                if (teacherBtn) teacherBtn.classList.add('hidden');
+                if (adminBtn) adminBtn.classList.add('hidden');
+                if (linkTeacher) linkTeacher.classList.add('hidden');
+                if (linkAdmin) linkAdmin.classList.add('hidden');
+                // Hide demo/register shortcuts that lead to staff setup if needed — keep register off student share link
+                const regBtns = document.querySelectorAll('button[onclick*="registerSection"]');
+                regBtns.forEach(b => b.classList.add('hidden'));
+            }
+
+            // Teacher lock: hide admin login button on navbar
+            if (locked === 'teacher') {
+                if (adminBtn) adminBtn.classList.add('hidden');
+                if (linkAdmin) linkAdmin.classList.add('hidden');
+                if (linkStudent) linkStudent.classList.add('hidden');
+            }
+
+            if (locked === 'admin') {
+                if (teacherBtn) teacherBtn.classList.add('hidden');
+                if (linkStudent) linkStudent.classList.add('hidden');
+                if (linkTeacher) linkTeacher.classList.add('hidden');
+            }
 
             if (banner) {
                 banner.classList.remove('hidden');
@@ -4998,16 +5058,20 @@
                 const title = document.getElementById('portalModeTitle');
                 const desc = document.getElementById('portalModeDesc');
                 banner.className = 'mb-6 rounded-3xl p-5 text-white shadow-xl ';
-                if (portal === 'student') {
+                if (locked === 'student') {
                     banner.className += 'bg-gradient-to-r from-purple-700 via-violet-600 to-indigo-600';
                     if (tag) tag.innerText = 'STUDENT PORTAL LINK';
                     if (title) title.innerText = 'শিক্ষার্থী পোর্টাল';
-                    if (desc) desc.innerText = 'এই লিংক শুধু ছাত্র-ছাত্রীদের জন্য। রোল নম্বর দিয়ে সেবা নিন — শিক্ষক প্যানেল এখানে নেই।';
-                } else if (portal === 'teacher') {
+                    if (desc) desc.innerText = 'এই লিংক শুধু ছাত্র-ছাত্রীদের জন্য। শিক্ষক/অ্যাডমিন প্যানেল ও লগইন এখানে নেই।';
+                    // Hide switch-to-all-portals on student share link
+                    const sw = document.getElementById('portalSwitchAllLink');
+                    if (sw) sw.classList.add('hidden');
+                    banner.querySelectorAll('a[href="?"]').forEach(a => a.classList.add('hidden'));
+                } else if (locked === 'teacher') {
                     banner.className += 'bg-gradient-to-r from-teal-700 via-emerald-600 to-green-600';
                     if (tag) tag.innerText = 'TEACHER PORTAL LINK';
                     if (title) title.innerText = 'শিক্ষক প্যানেল';
-                    if (desc) desc.innerText = 'এই লিংক শুধু শিক্ষকদের জন্য। লগইন করে রেজাল্ট/উপস্থিতি দিন — শিক্ষার্থী পোর্টাল আলাদা লিংকে।';
+                    if (desc) desc.innerText = 'এই লিংক শুধু শিক্ষকদের জন্য। শিক্ষার্থী পোর্টাল আলাদা লিংকে।';
                 } else {
                     banner.className += 'bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600';
                     if (tag) tag.innerText = 'ADMIN PORTAL LINK';
@@ -5016,19 +5080,17 @@
                 }
             }
 
-            // Hide opposite role cards — show only matching path
             if (roleRow) {
                 roleRow.classList.add('hidden');
-                // Auto open center pick for student/teacher
-                if (portal === 'student' || portal === 'teacher') {
+                if (locked === 'student' || locked === 'teacher') {
                     const pickBlock = document.getElementById('centerPickBlock');
                     if (pickBlock) {
                         pickBlock.classList.remove('hidden');
                         const t = document.getElementById('centerPickTitle');
                         const s = document.getElementById('centerPickSubtitle');
-                        if (portal === 'student') {
+                        if (locked === 'student') {
                             if (t) t.innerText = 'সেন্টার বেছে শিক্ষার্থী পোর্টালে যান';
-                            if (s) s.innerText = 'রোল নম্বর দিয়ে লগইন করে রেজাল্ট ও অন্যান্য সেবা নিন';
+                            if (s) s.innerText = 'রোল নম্বর দিয়ে লগইন করুন — শিক্ষক/অ্যাডমিন এখানে নেই';
                         } else {
                             if (t) t.innerText = 'সেন্টার বেছে শিক্ষক লগইন করুন';
                             if (s) s.innerText = 'শিক্ষক ইউজারনেম ও পাসওয়ার্ড লাগবে';
@@ -5036,22 +5098,28 @@
                     }
                     if (typeof loadCentersList === 'function') {
                         try { loadCentersList(); } catch (e) {}
-                    } else if (typeof renderCentersList === 'function') {
-                        try { renderCentersList(); } catch (e) {}
                     }
-                } else if (portal === 'admin') {
-                    // Direct admin login screen
+                } else if (locked === 'admin') {
                     setTimeout(() => {
                         if (typeof setLoginRole === 'function') setLoginRole('admin');
                         if (typeof showSection === 'function') showSection('loginSection');
                     }, 100);
                 }
             }
-            return portal;
+            return locked;
         }
 
+        function isStudentPortalLocked() {
+            const p = getPortalFromUrl() || sessionStorage.getItem('locked_portal') || '';
+            return p === 'student';
+        }
 
-        function getStaffRole() {
+        function isTeacherPortalLocked() {
+            const p = getPortalFromUrl() || sessionStorage.getItem('locked_portal') || '';
+            return p === 'teacher';
+        }
+
+function getStaffRole() {
             return sessionStorage.getItem('user_role') || ''; // 'admin' | 'teacher' | ''
         }
 
@@ -5063,20 +5131,23 @@
             const role = getStaffRole();
             const staff = isStaffLoggedIn();
 
+            // Student portal link lock — never teacher/admin/login staff panels
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                if (id === 'teacherPanel' || id === 'adminPanel' || id === 'loginSection' || id === 'registerSection') {
+                    Swal.fire('অনুমতি নেই', 'এটি শিক্ষার্থী লিংক। শিক্ষক/অ্যাডমিন প্যানেল এখানে নেই।', 'warning');
+                    id = currentCenterId ? 'studentView' : 'centerSelectSection';
+                }
+            }
             // Access control: students must never open teacher/admin panels
             if (id === 'teacherPanel' || id === 'adminPanel') {
                 if (!staff) {
                     Swal.fire('অনুমতি নেই', 'এই প্যানেল শুধু লগইন করা শিক্ষক/অ্যাডমিন দেখতে পারেন।', 'error');
                     id = currentCenterId ? 'studentView' : 'centerSelectSection';
                 } else if (id === 'adminPanel' && role === 'teacher') {
-                    // Teachers stay in teacher workspace — never full admin shell alone
-                    // Modules may be opened via openTeacherModule which sets a flag
                     if (sessionStorage.getItem('teacher_module_mode') !== '1') {
                         Swal.fire('শিক্ষক প্যানেল', 'অ্যাডমিন প্যানেল শুধু অ্যাডমিনের জন্য। শিক্ষক টুলস নিচের কার্ড থেকে ব্যবহার করুন।', 'info');
                         id = 'teacherPanel';
                     }
-                } else if (id === 'teacherPanel' && role === 'admin') {
-                    // Admin can view teacher panel if needed, allow
                 }
             }
 
@@ -5095,6 +5166,13 @@
             }
             if (id === 'teacherPanel' && typeof syncTeacherStats === 'function') {
                 syncTeacherStats();
+            }
+            // Keep navbar clean on student portal
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                const tb = document.getElementById('teacherLoginBtn');
+                const ab = document.getElementById('adminLoginBtn');
+                if (tb) tb.classList.add('hidden');
+                if (ab) ab.classList.add('hidden');
             }
         }
 
