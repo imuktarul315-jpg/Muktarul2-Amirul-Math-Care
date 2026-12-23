@@ -370,6 +370,31 @@
         </div>
     </nav>
 
+    <!-- PORTAL LINK BAR (shareable separate links) -->
+    <div id="portalLinkBar" class="no-print container mx-auto max-w-5xl px-4 pt-3">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-purple-100 shadow-sm p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
+            <div class="text-gray-600 dark:text-gray-300">
+                <i class="fas fa-link text-purple-600 mr-1"></i>
+                <span class="font-medium">আলাদা লিংক:</span>
+                <span class="text-xs text-gray-500">শিক্ষার্থী ও শিক্ষকের জন্য আলাদা ঠিকানা</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a id="linkStudentPortal" href="?portal=student" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-100 text-purple-800 hover:bg-purple-200 text-xs font-semibold">
+                    <i class="fas fa-user-graduate"></i> শিক্ষার্থী লিংক
+                </a>
+                <a id="linkTeacherPortal" href="?portal=teacher" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-100 text-teal-800 hover:bg-teal-200 text-xs font-semibold">
+                    <i class="fas fa-chalkboard-teacher"></i> শিক্ষক লিংক
+                </a>
+                <a id="linkAdminPortal" href="?portal=admin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 text-xs font-semibold">
+                    <i class="fas fa-user-shield"></i> অ্যাডমিন লিংক
+                </a>
+                <button type="button" onclick="copyPortalLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs font-semibold">
+                    <i class="fas fa-copy"></i> কপি
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODERN HOME / ROLE + CENTER SELECTION -->
     <div id="centerSelectSection" class="container mx-auto mt-6 p-4 max-w-5xl no-print">
 
@@ -416,6 +441,21 @@
         </div>
         <!-- ==================== END HOME PAGE AD ==================== -->
 
+        <!-- Portal-specific landing (when opened via ?portal=student|teacher|admin) -->
+        <div id="portalModeBanner" class="hidden mb-6 rounded-3xl p-5 text-white shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <p class="text-xs uppercase tracking-wider opacity-80" id="portalModeTag">পোর্টাল</p>
+                    <h2 class="text-xl md:text-2xl font-bold" id="portalModeTitle">—</h2>
+                    <p class="text-sm opacity-90 mt-1" id="portalModeDesc">—</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="?" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-2 rounded-xl border border-white/30">সব পোর্টাল</a>
+                    <button type="button" onclick="copyPortalLink()" class="text-xs bg-white text-purple-900 font-semibold px-3 py-2 rounded-xl">লিংক কপি</button>
+                </div>
+            </div>
+        </div>
+
         <!-- ===== ROLE SELECTION ===== -->
         <div id="roleCardsRow" class="mb-8">
             <h2 class="text-xl font-semibold text-gray-800 dark:text-white text-center mb-5">পোর্টাল নির্বাচন করুন</h2>
@@ -427,7 +467,7 @@
                             <i class="fas fa-user-graduate text-2xl text-white drop-shadow"></i>
                         </div>
                         <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-1">ছাত্র-ছাত্রী পোর্টাল</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">রেজাল্ট দেখুন, অ্যাডমিট কার্ড ডাউনলোড করুন, অনলাইন পরীক্ষা দিন ও পেমেন্ট স্লিপ প্রিন্ট করুন</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">রোল নম্বর = আইডি দিয়ে লগইন · রেজাল্ট, অ্যাডমিট, অনলাইন পরীক্ষা, পেমেন্ট স্লিপ · শিক্ষক প্যানেল দেখা যাবে না</p>
                         <span class="inline-flex items-center gap-1.5 text-sm font-medium text-purple-700 dark:text-purple-300">
                             প্রবেশ করুন <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
                         </span>
@@ -441,7 +481,7 @@
                             <i class="fas fa-chalkboard-teacher text-2xl text-white drop-shadow"></i>
                         </div>
                         <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-1">শিক্ষক প্যানেল</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">উপস্থিতি, রেজাল্ট এন্ট্রি, পেমেন্ট, রুটিন, অনলাইন পরীক্ষা ও সেন্টার ম্যানেজমেন্ট পরিচালনা করুন</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">লগইন আবশ্যক · রেজাল্ট এন্ট্রি, উপস্থিতি, রুটিন, অনলাইন পরীক্ষা · আলাদা শিক্ষক ওয়ার্কস্পেস (অ্যাডমিন নয়)</p>
                         <span class="inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 dark:text-teal-300">
                             প্রবেশ করুন <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
                         </span>
@@ -665,9 +705,59 @@
                 <i class="fas fa-map-marker-alt text-purple-600"></i>
                 <span class="text-sm font-medium text-purple-900 dark:text-yellow-300" id="selectedCenterLabel">—</span>
             </div>
-            <button onclick="changeCenter()" class="text-xs bg-white dark:bg-gray-700 px-3 py-1.5 rounded-lg border hover:bg-gray-50 transition">
-                পরিবর্তন
-            </button>
+            <div class="flex gap-2">
+                <button onclick="studentLogout()" id="studentLogoutBtn" class="hidden text-xs bg-red-50 text-red-700 px-3 py-1.5 rounded-lg border border-red-200 hover:bg-red-100 transition">
+                    <i class="fas fa-sign-out-alt mr-1"></i>সেশন শেষ
+                </button>
+                <button onclick="changeCenter()" class="text-xs bg-white dark:bg-gray-700 px-3 py-1.5 rounded-lg border hover:bg-gray-50 transition">
+                    পরিবর্তন
+                </button>
+            </div>
+        </div>
+
+        <!-- STUDENT ROLL LOGIN (ID = রোল নম্বর) -->
+        <div id="studentRollGate" class="bg-white p-6 rounded-3xl shadow-2xl border-t-8 border-purple-700 mb-6">
+            <div class="text-center mb-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-500 flex items-center justify-center mb-3 shadow-lg">
+                    <i class="fas fa-id-card text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 dark:text-white">শিক্ষার্থী পোর্টাল লগইন</h3>
+                <p class="text-xs text-gray-500 mt-1">রোল নম্বরই আপনার আইডি — শ্রেণী ও রোল দিয়ে প্রবেশ করুন</p>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs block mb-1 text-gray-600">শ্রেণী *</label>
+                    <select id="stuGateClass" class="w-full p-3 border rounded-xl bg-gray-50 text-black">
+                        <option value="">শ্রেণী নির্বাচন</option>
+                        <option value="১ম">১ম</option><option value="২য়">২য়</option><option value="৩য়">৩য়</option>
+                        <option value="৪র্থ">৪র্থ</option><option value="৫ম">৫ম</option><option value="৬ষ্ঠ">৬ষ্ঠ</option>
+                        <option value="৭ম">৭ম</option><option value="৮ম">৮ম</option>
+                        <option value="৯ম (বিজ্ঞান)">৯ম (বিজ্ঞান)</option><option value="৯ম (মানবিক)">৯ম (মানবিক)</option><option value="৯ম (ব্যবসায় শিক্ষা)">৯ম (ব্যবসায় শিক্ষা)</option>
+                        <option value="১০ম (বিজ্ঞান)">১০ম (বিজ্ঞান)</option><option value="১০ম (মানবিক)">১০ম (মানবিক)</option><option value="১০ম (ব্যবসায় শিক্ষা)">১০ম (ব্যবসায় শিক্ষা)</option>
+                        <option value="SSC">SSC</option>
+                        <option value="একাদশ (বিজ্ঞান)">একাদশ (বিজ্ঞান)</option><option value="একাদশ (মানবিক)">একাদশ (মানবিক)</option><option value="একাদশ (ব্যবসায় শিক্ষা)">একাদশ (ব্যবসায় শিক্ষা)</option>
+                        <option value="দ্বাদশ (বিজ্ঞান)">দ্বাদশ (বিজ্ঞান)</option><option value="দ্বাদশ (মানবিক)">দ্বাদশ (মানবিক)</option><option value="দ্বাদশ (ব্যবসায় শিক্ষা)">দ্বাদশ (ব্যবসায় শিক্ষা)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs block mb-1 text-gray-600">রোল নম্বর (আইডি) *</label>
+                    <input type="text" id="stuGateRoll" placeholder="আপনার রোল নম্বর" class="w-full p-3 border rounded-xl bg-gray-50 text-black">
+                </div>
+                <button onclick="studentRollLogin()" class="w-full brand-purple text-white py-3.5 rounded-2xl shadow-lg font-medium">
+                    <i class="fas fa-sign-in-alt mr-2"></i>পোর্টালে প্রবেশ
+                </button>
+                <p class="text-[11px] text-center text-gray-400">শিক্ষক/অ্যাডমিন প্যানেল এখান থেকে দেখা যায় না</p>
+            </div>
+        </div>
+
+        <!-- Student services (hidden until roll login) -->
+        <div id="studentServicesArea" class="hidden">
+        <div id="studentSessionBar" class="bg-indigo-50 dark:bg-gray-800 border border-indigo-200 rounded-2xl p-3 mb-5 flex items-center justify-between flex-wrap gap-2">
+            <div class="text-sm text-indigo-900 dark:text-indigo-200">
+                <i class="fas fa-user-graduate mr-1"></i>
+                <span id="studentSessionLabel">—</span>
+            </div>
+            <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">শিক্ষার্থী সেশন</span>
         </div>
 
         <!-- Hero Slider -->
@@ -1121,6 +1211,8 @@
         </div>
     </div>
 
+        </div><!-- /studentServicesArea -->
+
     <!-- Login Section -->
     <div id="loginSection" class="container mx-auto mt-12 p-6 max-w-md hidden no-print">
         <div id="loginCard" class="bg-white p-8 md:p-10 rounded-2xl shadow-2xl text-center border-t-4 border-purple-700 transition-colors">
@@ -1404,19 +1496,32 @@
             </div>
             <div class="bg-gray-50 p-4 rounded-xl mb-4">
                 <p class="text-sm text-gray-700 mb-3">সাবস্ক্রিপশন নবায়ন করতে নিচের তথ্য পূরণ করুন (ম্যানুয়াল কনফার্মেশন)।</p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <input type="text" id="subTxnId" placeholder="পেমেন্ট ট্রানজেকশন আইডি" class="p-2.5 border rounded-xl">
-                    <select id="subMethod" class="p-2.5 border rounded-xl">
-                        <option value="bKash">bKash</option>
-                        <option value="Nagad">Nagad</option>
-                        <option value="Bank">Bank Transfer</option>
-                        <option value="Cash">Cash</option>
-                    </select>
-                    <button onclick="renewSubscription()" class="bg-rose-600 text-white py-2.5 rounded-xl hover:bg-rose-700 transition">
-                        ১ বছর নবায়ন করুন
-                    </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="text-xs block mb-1 text-gray-600">ট্রানজেকশন আইডি *</label>
+                        <input type="text" id="subTxnId" placeholder="bKash/Nagad Transaction ID" class="w-full p-2.5 border rounded-xl">
+                    </div>
+                    <div>
+                        <label class="text-xs block mb-1 text-gray-600">পেমেন্ট মাধ্যম</label>
+                        <select id="subMethod" class="w-full p-2.5 border rounded-xl">
+                            <option value="bKash">bKash</option>
+                            <option value="Nagad">Nagad</option>
+                            <option value="Bank">Bank Transfer</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs block mb-1 text-gray-600">নবায়ন PIN (মালিক প্রদত্ত) *</label>
+                        <input type="password" id="subRenewPin" placeholder="মালিকের নবায়ন PIN" class="w-full p-2.5 border rounded-xl outline-none">
+                        <p class="text-[10px] text-gray-500 mt-1">টাকা যাচাইয়ের পর মালিক PIN দেবেন — PIN ছাড়া মেয়াদ বাড়ানো যাবে না</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button onclick="renewSubscription()" class="w-full bg-rose-600 text-white py-2.5 rounded-xl hover:bg-rose-700 transition">
+                            ১ বছর নবায়ন করুন
+                        </button>
+                    </div>
                 </div>
-                <p class="text-xs text-gray-500 mt-3">নবায়ন হলে মেয়াদ আরও ৩৬৫ দিন বাড়বে।</p>
+                <p class="text-xs text-gray-500 mt-1">সফল নবায়নে মেয়াদ আরও ১ বছর বাড়বে।</p>
             </div>
 
             <!-- Center Profile: Logo + Contact + WhatsApp -->
@@ -2847,9 +2952,7 @@
                 <p class="text-sm text-gray-500 mt-1" id="teacherCenterLabel">—</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button onclick="openTeacherFullAdmin()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl border transition">
-                    <i class="fas fa-cogs mr-1"></i> সম্পূর্ণ অ্যাডমিন টুলস
-                </button>
+                <span class="text-[10px] self-center bg-teal-100 text-teal-800 px-3 py-1.5 rounded-full font-medium">শুধু শিক্ষক প্যানেল</span>
                 <button onclick="logout()" class="text-xs bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-xl border transition">
                     <i class="fas fa-sign-out-alt mr-1"></i> লগ আউট
                 </button>
@@ -3123,7 +3226,8 @@
                     id: defaultId,
                     name: 'AMIRUL MATH CARE',
                     mobile: '01773167795',
-                    password: 'amc123',
+                    password: '',
+                    hashedPassword: '', // set on first login; legacy amc123 removed
                     contact: '01773167795',
                     whatsapp: '01774275248',
                     logo: '',
@@ -3494,7 +3598,13 @@
                 if (passEl) passEl.value = '';
                 showSection('loginSection');
             } else {
+                // Student path — never teacher/admin
+                sessionStorage.removeItem('is_admin');
+                sessionStorage.removeItem('user_role');
+                sessionStorage.setItem('pending_role', 'student');
+                window.pendingRole = 'student';
                 showSection('studentView');
+                if (typeof refreshStudentPortalGate === 'function') refreshStudentPortalGate();
                 if (typeof renderStudentWeeklyRoutine === 'function') renderStudentWeeklyRoutine();
                 if (typeof renderStudentPayGateway === 'function') renderStudentPayGateway();
                 if (typeof renderStudentHolidays === 'function') renderStudentHolidays();
@@ -3552,6 +3662,19 @@
                 return Swal.fire('ইতিমধ্যে রেজিস্টারড', 'এই মোবাইল নম্বর দিয়ে ইতিমধ্যে একটি সেন্টার রেজিস্টার আছে।', 'error');
             }
 
+            // Prevent duplicate / reserved center names
+            if (typeof isReservedCenterName === 'function' && isReservedCenterName(name)) {
+                return Swal.fire('সংরক্ষিত নাম', 'এই নামটি সিস্টেমের জন্য সংরক্ষিত। অন্য নাম দিন।', 'error');
+            }
+            const normName = typeof normalizeCenterName === 'function' ? normalizeCenterName(name) : name.toLowerCase().trim();
+            const nameTaken = Object.values(centers).some(c => {
+                const cn = typeof normalizeCenterName === 'function' ? normalizeCenterName(c.name) : String(c.name || '').toLowerCase().trim();
+                return cn === normName;
+            });
+            if (nameTaken) {
+                return Swal.fire('নাম ইতিমধ্যে আছে', 'একই নামে আরেকটি কোচিং সেন্টার রেজিস্টার আছে। ভিন্ন নাম ব্যবহার করুন।', 'error');
+            }
+
             // Logo (optional base64)
             let logoData = '';
             const logoFile = document.getElementById('regLogoFile')?.files?.[0];
@@ -3581,13 +3704,20 @@
                 }
             }
 
+            const hashedPass = await hashPassword(pass);
+            let hashedTeacherPass = '';
+            if (teacherUsername && teacherPassword) {
+                hashedTeacherPass = await hashPassword(teacherPassword);
+            }
             const centerData = {
                 id: centerId,
                 name: name,
                 mobile: mobile,
-                password: pass, // Note: client-side only, not secure for production
+                password: '', // plain password no longer stored
+                hashedPassword: hashedPass,
                 teacherUsername: teacherUsername || '',
-                teacherPassword: (teacherUsername && teacherPassword) ? teacherPassword : '',
+                teacherPassword: '',
+                hashedTeacherPassword: hashedTeacherPass,
                 contact: contact,
                 whatsapp: whatsapp,
                 logo: logoData || '',
@@ -3696,11 +3826,21 @@
         }
 
         function openTeacherLogin() {
+            try {
+                const u = new URL(window.location.href);
+                u.searchParams.set('portal', 'teacher');
+                history.replaceState(null, '', u.toString());
+            } catch (e) {}
             setLoginRole('teacher');
             showSection('loginSection');
         }
 
         function openAdminLogin() {
+            try {
+                const u = new URL(window.location.href);
+                u.searchParams.set('portal', 'admin');
+                history.replaceState(null, '', u.toString());
+            } catch (e) {}
             setLoginRole('admin');
             showSection('loginSection');
         }
@@ -3735,7 +3875,14 @@
                 loginIdentity = username;
                 for (const [id, c] of Object.entries(centers)) {
                     const tUser = (c.teacherUsername || '').trim().toLowerCase();
-                    if (tUser && tUser === username && c.teacherPassword === pass) {
+                    if (!tUser || tUser !== username) continue;
+                    let ok = false;
+                    if (c.hashedTeacherPassword) {
+                        ok = (await hashPassword(pass)) === c.hashedTeacherPassword;
+                    } else if (c.teacherPassword && c.teacherPassword === pass) {
+                        ok = true;
+                    }
+                    if (ok) {
                         foundId = id;
                         foundCenter = c;
                         break;
@@ -3756,9 +3903,21 @@
                 }
                 loginIdentity = mobile;
                 for (const [id, c] of Object.entries(centers)) {
-                    if (c.mobile === mobile && c.password === pass) {
+                    if (c.mobile !== mobile) continue;
+                    const ok = await verifyPassword(pass, c);
+                    if (ok) {
                         foundId = id;
                         foundCenter = c;
+                        // Migrate legacy plain password to hash
+                        if (!c.hashedPassword && c.password) {
+                            try {
+                                const hp = await hashPassword(pass);
+                                const migrated = { ...c, hashedPassword: hp, password: '' };
+                                if (window.saveToFirebase) await window.saveToFirebase(`centers/${id}`, migrated);
+                                foundCenter = migrated;
+                                if (window._centersCache) window._centersCache[id] = migrated;
+                            } catch (e) {}
+                        }
                         break;
                     }
                 }
@@ -3814,13 +3973,15 @@
             // Show "Manage All Centers" only for default / AMIRUL MATH CARE admin
             const manageBtn = document.getElementById('manageAllCentersBtn');
             if (manageBtn) {
-                const isMainAdmin = foundCenter.isDefault === true || 
-                    foundCenter.name === 'AMIRUL MATH CARE' || 
-                    foundCenter.name === 'Amirul Math Care';
+                const isMainAdmin = isMainAdminCenter(foundCenter);
                 manageBtn.classList.toggle('hidden', !isMainAdmin);
             }
 
             sessionStorage.setItem('user_role', role === 'teacher' ? 'teacher' : 'admin');
+            sessionStorage.removeItem('student_session');
+            sessionStorage.removeItem('teacher_module_mode');
+            const twb = document.getElementById('teacherWorkspaceBar');
+            if (twb) twb.classList.add('hidden');
             if (role === 'teacher') {
                 const tLabel = document.getElementById('teacherCenterLabel');
                 if (tLabel) tLabel.innerText = foundCenter.name + ' • শিক্ষক প্যানেল';
@@ -3828,7 +3989,6 @@
                 if (typeof applyTeacherAdminRestrictions === 'function') applyTeacherAdminRestrictions();
             } else {
                 showSection('adminPanel');
-                // অ্যাডমিনের জন্য সাবস্ক্রিপশনসহ সব বাটন দেখান
                 if (typeof applyTeacherAdminRestrictions === 'function') applyTeacherAdminRestrictions();
             }
 
@@ -3905,8 +4065,17 @@
         async function renewSubscription() {
             if (!currentCenterId || !currentCenterInfo) return;
 
-            const txnId = document.getElementById('subTxnId').value.trim() || ('MANUAL-' + Date.now());
-            const method = document.getElementById('subMethod').value;
+            const txnId = document.getElementById('subTxnId').value.trim();
+            const method = document.getElementById('subMethod')?.value || 'bKash';
+            const renewPin = document.getElementById('subRenewPin')?.value.trim() || '';
+
+            if (!txnId || txnId.length < 6) {
+                return Swal.fire('ট্রানজেকশন আইডি দিন', 'বৈধ bKash/Nagad Transaction ID লিখুন (কমপক্ষে ৬ অক্ষর)। খালি রাখা যাবে না।', 'warning');
+            }
+            if (renewPin !== OWNER_RENEWAL_PIN) {
+                await logSecurityEvent('renew_fail', 'ভুল নবায়ন PIN · txn ' + txnId);
+                return Swal.fire('অনুমতি নেই', 'নবায়ন PIN ভুল। মালিকের কাছ থেকে সঠিক PIN নিন (WhatsApp সাপোর্ট)। টাকা যাচাই ছাড়া মেয়াদ বাড়ানো যায় না।', 'error');
+            }
 
             const currentExpiry = new Date(currentCenterInfo.subscriptionExpiry);
             const base = currentExpiry > new Date() ? currentExpiry : new Date();
@@ -4033,7 +4202,7 @@
             if (!container) return;
 
             // Only main admin can use this
-            if (!currentCenterInfo || !(currentCenterInfo.isDefault || currentCenterInfo.name === 'AMIRUL MATH CARE' || currentCenterInfo.name === 'Amirul Math Care')) {
+            if (!currentCenterInfo || !isMainAdminCenter(currentCenterInfo)) {
                 container.innerHTML = '<p class="text-center text-red-500 py-6 text-sm">এই প্যানেল শুধুমাত্র মূল অ্যাডমিন (AMIRUL MATH CARE) ব্যবহার করতে পারবেন।</p>';
                 return;
             }
@@ -4110,7 +4279,7 @@
 
         async function deleteOtherCenter(centerId, centerName) {
             // Security: only main admin
-            if (!currentCenterInfo || !(currentCenterInfo.isDefault || currentCenterInfo.name === 'AMIRUL MATH CARE' || currentCenterInfo.name === 'Amirul Math Care')) {
+            if (!currentCenterInfo || !isMainAdminCenter(currentCenterInfo)) {
                 return Swal.fire('অনুমতি নেই', 'শুধুমাত্র মূল অ্যাডমিন (AMIRUL MATH CARE) এই কাজটি করতে পারবেন।', 'error');
             }
 
@@ -4758,7 +4927,159 @@
             });
         }
 
+
+        // ==================== SEPARATE PORTAL LINKS (?portal=student|teacher|admin) ====================
+        function getPortalFromUrl() {
+            try {
+                const q = new URLSearchParams(window.location.search);
+                let p = (q.get('portal') || q.get('role') || '').toLowerCase().trim();
+                if (!p && window.location.hash) {
+                    const h = window.location.hash.replace('#', '').toLowerCase();
+                    if (['student', 'teacher', 'admin'].includes(h)) p = h;
+                }
+                if (['student', 'teacher', 'admin', 'stu', 's'].includes(p)) {
+                    if (p === 'stu' || p === 's') p = 'student';
+                    return p;
+                }
+                return '';
+            } catch (e) { return ''; }
+        }
+
+        function portalBaseUrl(portal) {
+            const u = new URL(window.location.href);
+            u.search = '';
+            u.hash = '';
+            if (portal) u.searchParams.set('portal', portal);
+            return u.toString();
+        }
+
+        function syncPortalLinkHrefs() {
+            const aS = document.getElementById('linkStudentPortal');
+            const aT = document.getElementById('linkTeacherPortal');
+            const aA = document.getElementById('linkAdminPortal');
+            if (aS) aS.href = portalBaseUrl('student');
+            if (aT) aT.href = portalBaseUrl('teacher');
+            if (aA) aA.href = portalBaseUrl('admin');
+        }
+
+        function copyPortalLink() {
+            const portal = getPortalFromUrl() || sessionStorage.getItem('pending_role') || 'student';
+            const link = portalBaseUrl(portal === 'admin' ? 'admin' : portal);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(() => {
+                    Swal.fire({ icon: 'success', title: 'লিংক কপি হয়েছে', text: link, timer: 2000, showConfirmButton: false });
+                }).catch(() => {
+                    prompt('লিংক কপি করুন:', link);
+                });
+            } else {
+                prompt('লিংক কপি করুন:', link);
+            }
+        }
+
+        function applyPortalModeFromUrl() {
+            const portal = getPortalFromUrl();
+            syncPortalLinkHrefs();
+            const banner = document.getElementById('portalModeBanner');
+            const roleRow = document.getElementById('roleCardsRow');
+            const heroHint = document.querySelector('#centerSelectSection .bg-white.rounded-3xl');
+
+            if (!portal) {
+                if (banner) banner.classList.add('hidden');
+                if (roleRow) roleRow.classList.remove('hidden');
+                return '';
+            }
+
+            window.pendingRole = portal === 'admin' ? 'admin' : portal;
+            sessionStorage.setItem('pending_role', window.pendingRole);
+
+            if (banner) {
+                banner.classList.remove('hidden');
+                const tag = document.getElementById('portalModeTag');
+                const title = document.getElementById('portalModeTitle');
+                const desc = document.getElementById('portalModeDesc');
+                banner.className = 'mb-6 rounded-3xl p-5 text-white shadow-xl ';
+                if (portal === 'student') {
+                    banner.className += 'bg-gradient-to-r from-purple-700 via-violet-600 to-indigo-600';
+                    if (tag) tag.innerText = 'STUDENT PORTAL LINK';
+                    if (title) title.innerText = 'শিক্ষার্থী পোর্টাল';
+                    if (desc) desc.innerText = 'এই লিংক শুধু ছাত্র-ছাত্রীদের জন্য। রোল নম্বর দিয়ে সেবা নিন — শিক্ষক প্যানেল এখানে নেই।';
+                } else if (portal === 'teacher') {
+                    banner.className += 'bg-gradient-to-r from-teal-700 via-emerald-600 to-green-600';
+                    if (tag) tag.innerText = 'TEACHER PORTAL LINK';
+                    if (title) title.innerText = 'শিক্ষক প্যানেল';
+                    if (desc) desc.innerText = 'এই লিংক শুধু শিক্ষকদের জন্য। লগইন করে রেজাল্ট/উপস্থিতি দিন — শিক্ষার্থী পোর্টাল আলাদা লিংকে।';
+                } else {
+                    banner.className += 'bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600';
+                    if (tag) tag.innerText = 'ADMIN PORTAL LINK';
+                    if (title) title.innerText = 'অ্যাডমিন প্যানেল';
+                    if (desc) desc.innerText = 'এই লিংক শুধু অ্যাডমিন লগইনের জন্য।';
+                }
+            }
+
+            // Hide opposite role cards — show only matching path
+            if (roleRow) {
+                roleRow.classList.add('hidden');
+                // Auto open center pick for student/teacher
+                if (portal === 'student' || portal === 'teacher') {
+                    const pickBlock = document.getElementById('centerPickBlock');
+                    if (pickBlock) {
+                        pickBlock.classList.remove('hidden');
+                        const t = document.getElementById('centerPickTitle');
+                        const s = document.getElementById('centerPickSubtitle');
+                        if (portal === 'student') {
+                            if (t) t.innerText = 'সেন্টার বেছে শিক্ষার্থী পোর্টালে যান';
+                            if (s) s.innerText = 'রোল নম্বর দিয়ে লগইন করে রেজাল্ট ও অন্যান্য সেবা নিন';
+                        } else {
+                            if (t) t.innerText = 'সেন্টার বেছে শিক্ষক লগইন করুন';
+                            if (s) s.innerText = 'শিক্ষক ইউজারনেম ও পাসওয়ার্ড লাগবে';
+                        }
+                    }
+                    if (typeof loadCentersList === 'function') {
+                        try { loadCentersList(); } catch (e) {}
+                    } else if (typeof renderCentersList === 'function') {
+                        try { renderCentersList(); } catch (e) {}
+                    }
+                } else if (portal === 'admin') {
+                    // Direct admin login screen
+                    setTimeout(() => {
+                        if (typeof setLoginRole === 'function') setLoginRole('admin');
+                        if (typeof showSection === 'function') showSection('loginSection');
+                    }, 100);
+                }
+            }
+            return portal;
+        }
+
+
+        function getStaffRole() {
+            return sessionStorage.getItem('user_role') || ''; // 'admin' | 'teacher' | ''
+        }
+
+        function isStaffLoggedIn() {
+            return sessionStorage.getItem('is_admin') === 'true' && !!getStaffRole();
+        }
+
         function showSection(id) {
+            const role = getStaffRole();
+            const staff = isStaffLoggedIn();
+
+            // Access control: students must never open teacher/admin panels
+            if (id === 'teacherPanel' || id === 'adminPanel') {
+                if (!staff) {
+                    Swal.fire('অনুমতি নেই', 'এই প্যানেল শুধু লগইন করা শিক্ষক/অ্যাডমিন দেখতে পারেন।', 'error');
+                    id = currentCenterId ? 'studentView' : 'centerSelectSection';
+                } else if (id === 'adminPanel' && role === 'teacher') {
+                    // Teachers stay in teacher workspace — never full admin shell alone
+                    // Modules may be opened via openTeacherModule which sets a flag
+                    if (sessionStorage.getItem('teacher_module_mode') !== '1') {
+                        Swal.fire('শিক্ষক প্যানেল', 'অ্যাডমিন প্যানেল শুধু অ্যাডমিনের জন্য। শিক্ষক টুলস নিচের কার্ড থেকে ব্যবহার করুন।', 'info');
+                        id = 'teacherPanel';
+                    }
+                } else if (id === 'teacherPanel' && role === 'admin') {
+                    // Admin can view teacher panel if needed, allow
+                }
+            }
+
             ['studentView', 'loginSection', 'adminPanel', 'teacherPanel', 'displayArea', 'examTakingArea', 'centerSelectSection', 'registerSection', 'softwareDemoSection'].forEach(s => {
                 const el = document.getElementById(s);
                 if (el) el.classList.add('hidden');
@@ -4769,6 +5090,79 @@
             if (id === 'adminPanel' && typeof refreshAdminSummaryCards === 'function') {
                 refreshAdminSummaryCards();
             }
+            if (id === 'studentView' && typeof refreshStudentPortalGate === 'function') {
+                refreshStudentPortalGate();
+            }
+            if (id === 'teacherPanel' && typeof syncTeacherStats === 'function') {
+                syncTeacherStats();
+            }
+        }
+
+        /** Student portal: roll number = ID */
+        function studentRollLogin() {
+            const cls = document.getElementById('stuGateClass')?.value;
+            const roll = (document.getElementById('stuGateRoll')?.value || '').trim();
+            if (!cls || !roll) {
+                return Swal.fire('অসম্পূর্ণ', 'শ্রেণী ও রোল নম্বর (আইডি) দিন।', 'warning');
+            }
+            // Optional: verify against student DB if available
+            const db = getObjectFromStorage('amc_student_db') || {};
+            const key1 = cls + '_' + roll;
+            const key2 = cls + '_' + Number(roll);
+            const st = db[key1] || db[key2] || null;
+            sessionStorage.setItem('student_session', '1');
+            sessionStorage.setItem('student_cls', cls);
+            sessionStorage.setItem('student_roll', roll);
+            if (st && st.name) sessionStorage.setItem('student_name', st.name);
+            else sessionStorage.setItem('student_name', '');
+            // Prefill search fields
+            const sc = document.getElementById('searchClass');
+            const sr = document.getElementById('searchRoll');
+            if (sc) sc.value = cls;
+            if (sr) sr.value = roll;
+            const oc = document.getElementById('onlineExamClass');
+            if (oc) oc.value = cls;
+            refreshStudentPortalGate();
+            Swal.fire({
+                icon: 'success',
+                title: 'সেশন শুরু',
+                text: (st && st.name ? st.name + ' · ' : '') + cls + ' · রোল ' + roll,
+                timer: 1600,
+                showConfirmButton: false
+            });
+        }
+
+        function studentLogout() {
+            sessionStorage.removeItem('student_session');
+            sessionStorage.removeItem('student_cls');
+            sessionStorage.removeItem('student_roll');
+            sessionStorage.removeItem('student_name');
+            refreshStudentPortalGate();
+        }
+
+        function refreshStudentPortalGate() {
+            const gate = document.getElementById('studentRollGate');
+            const area = document.getElementById('studentServicesArea');
+            const outBtn = document.getElementById('studentLogoutBtn');
+            const label = document.getElementById('studentSessionLabel');
+            const active = sessionStorage.getItem('student_session') === '1';
+            if (gate) gate.classList.toggle('hidden', active);
+            if (area) area.classList.toggle('hidden', !active);
+            if (outBtn) outBtn.classList.toggle('hidden', !active);
+            if (label && active) {
+                const name = sessionStorage.getItem('student_name') || '';
+                const cls = sessionStorage.getItem('student_cls') || '';
+                const roll = sessionStorage.getItem('student_roll') || '';
+                label.innerText = (name ? name + ' · ' : '') + cls + ' · রোল ' + roll + ' (আইডি)';
+            }
+        }
+
+        function requireStudentSession(actionName) {
+            if (sessionStorage.getItem('student_session') === '1') return true;
+            Swal.fire('লগইন করুন', 'প্রথমে শ্রেণী ও রোল নম্বর দিয়ে শিক্ষার্থী পোর্টালে প্রবেশ করুন।', 'info');
+            const gate = document.getElementById('studentRollGate');
+            if (gate) gate.scrollIntoView({ behavior: 'smooth' });
+            return false;
         }
 
         function closeDisplayArea() {
@@ -4792,6 +5186,11 @@
             sessionStorage.removeItem('admin_center_id');
             sessionStorage.removeItem('user_role');
             sessionStorage.removeItem('pending_role');
+            sessionStorage.removeItem('teacher_module_mode');
+            sessionStorage.removeItem('student_session');
+            sessionStorage.removeItem('student_cls');
+            sessionStorage.removeItem('student_roll');
+            sessionStorage.removeItem('student_name');
             window.pendingRole = null;
             document.getElementById('logoutBtn').classList.add('hidden');
             showLoginButtons();
@@ -5252,11 +5651,13 @@
             }
 
             let payments = getArrayFromStorage('amc_payment_db');
+            const payYear = (date && date.length >= 4) ? date.slice(0, 4) : String(new Date().getFullYear());
             payments.push({
                 id: 'PAY_' + Date.now(),
                 cls, roll,
                 name: name || 'অজ্ঞাত শিক্ষার্থী',
-                month, amount, method, txnId, date
+                month, year: payYear, yearMonth: payYear + '-' + month,
+                amount, method, txnId, date
             });
             saveCenterData('payments', payments);
 
@@ -5328,6 +5729,7 @@
 
 
         function viewPaymentSlipPortal() {
+            if (!requireStudentSession('পেমেন্ট স্লিপ')) return;
             const roll = document.getElementById('searchRoll').value;
             const cls = document.getElementById('searchClass').value;
             const month = document.getElementById('searchMonth').value;
@@ -5437,6 +5839,7 @@
         }
 
         async function generateAdmit() {
+            if (!requireStudentSession('অ্যাডমিট')) return;
             const roll = document.getElementById('searchRoll').value.trim();
             const cls = document.getElementById('searchClass').value;
             const date = document.getElementById('searchDate').value;
@@ -6135,6 +6538,7 @@
         }
 
         function checkResult() {
+            if (!requireStudentSession('রেজাল্ট')) return;
             const roll = document.getElementById('searchRoll').value;
             const cls = document.getElementById('searchClass').value;
             const date = document.getElementById('searchDate').value;
@@ -7147,12 +7551,18 @@
                 return Swal.fire('ইউজারনেম নেওয়া', 'এই ইউজারনেম অন্য সেন্টারে ব্যবহৃত হচ্ছে।', 'error');
             }
 
+            if (!password && !currentCenterInfo.hashedTeacherPassword && !currentCenterInfo.teacherPassword) {
+                return Swal.fire('পাসওয়ার্ড দরকার', 'শিক্ষক পাসওয়ার্ড সেট করুন।', 'warning');
+            }
             const updated = {
                 ...currentCenterInfo,
                 teacherUsername: username,
-                teacherPassword: password ? password : (currentCenterInfo.teacherPassword || '')
+                teacherPassword: '',
+                hashedTeacherPassword: password
+                    ? await hashPassword(password)
+                    : (currentCenterInfo.hashedTeacherPassword || '')
             };
-            if (!updated.teacherPassword) {
+            if (!updated.hashedTeacherPassword) {
                 return Swal.fire('পাসওয়ার্ড দরকার', 'শিক্ষক পাসওয়ার্ড সেট করুন।', 'warning');
             }
 
@@ -7221,7 +7631,8 @@
             if (!currentPass || !newPass || !confirmPass) {
                 return Swal.fire('ফিল্ড খালি', 'সবগুলো পাসওয়ার্ড ফিল্ড পূরণ করুন।', 'warning');
             }
-            if (currentPass !== currentCenterInfo.password) {
+            const currentOk = await verifyPassword(currentPass, currentCenterInfo);
+            if (!currentOk) {
                 await logSecurityEvent('password_change_fail', `ভুল বর্তমান পাসওয়ার্ড (সেন্টার: ${currentCenterInfo.name})`);
                 return Swal.fire('ভুল পাসওয়ার্ড', 'বর্তমান পাসওয়ার্ড সঠিক নয়।', 'error');
             }
@@ -7246,9 +7657,11 @@
             });
             if (!confirm.isConfirmed) return;
 
+            const newHash = await hashPassword(newPass);
             const updated = {
                 ...currentCenterInfo,
-                password: newPass
+                password: '',
+                hashedPassword: newHash
             };
 
             try {
@@ -7312,7 +7725,7 @@
 
         // ==================== ACTIVATE / DEACTIVATE CENTER (Main Admin) ====================
         async function activateCenter(centerId, centerName) {
-            if (!currentCenterInfo || !(currentCenterInfo.isDefault || currentCenterInfo.name === 'AMIRUL MATH CARE' || currentCenterInfo.name === 'Amirul Math Care')) {
+            if (!currentCenterInfo || !isMainAdminCenter(currentCenterInfo)) {
                 return Swal.fire('অনুমতি নেই', 'শুধুমাত্র মূল অ্যাডমিন (AMIRUL MATH CARE) এই কাজটি করতে পারবেন।', 'error');
             }
             const centers = getCurrentCenters();
@@ -7360,7 +7773,7 @@
         }
 
         async function deactivateCenter(centerId, centerName) {
-            if (!currentCenterInfo || !(currentCenterInfo.isDefault || currentCenterInfo.name === 'AMIRUL MATH CARE' || currentCenterInfo.name === 'Amirul Math Care')) {
+            if (!currentCenterInfo || !isMainAdminCenter(currentCenterInfo)) {
                 return Swal.fire('অনুমতি নেই', 'শুধুমাত্র মূল অ্যাডমিন (AMIRUL MATH CARE) এই কাজটি করতে পারবেন।', 'error');
             }
             const centers = getCurrentCenters();
@@ -7414,6 +7827,22 @@
         function chooseRole(role) {
             window.pendingRole = role;
             sessionStorage.setItem('pending_role', role);
+            // Reflect separate link in address bar
+            try {
+                const u = new URL(window.location.href);
+                if (role === 'student' || role === 'teacher' || role === 'admin') {
+                    u.searchParams.set('portal', role);
+                    history.replaceState(null, '', u.toString());
+                    syncPortalLinkHrefs();
+                }
+            } catch (e) {}
+            if (role === 'student') {
+                sessionStorage.removeItem('is_admin');
+                sessionStorage.removeItem('user_role');
+                sessionStorage.removeItem('teacher_module_mode');
+            } else if (role === 'teacher') {
+                sessionStorage.removeItem('student_session');
+            }
             const roleRow = document.getElementById('roleCardsRow');
             const pickBlock = document.getElementById('centerPickBlock');
             if (roleRow) roleRow.classList.add('hidden');
@@ -7455,54 +7884,104 @@
         }
 
         function openTeacherModule(moduleId) {
-            // Teachers cannot access subscription, payment, all-centers, gallery
+            if (sessionStorage.getItem('user_role') !== 'teacher' || sessionStorage.getItem('is_admin') !== 'true') {
+                return Swal.fire('অনুমতি নেই', 'শুধু লগইন করা শিক্ষক এই টুল ব্যবহার করতে পারবেন।', 'error');
+            }
+            // Teachers cannot access admin-only modules
             const teacherBlocked = ['subscriptionManager', 'paymentSystem', 'allCentersManager', 'galleryManagerSystem',
                 'dueFeeSystem', 'attReportSystem', 'incomeReportSystem', 'admissionSystem',
                 'auditLogSystem', 'backupSystem', 'smsPanelSystem', 'reportCardSystem',
                 'honorariumSystem', 'referralSystem', 'manualPayGateway', 'questionBankSystem',
                 'globalSearchSystem', 'seatingPlanSystem', 'certificateSystem',
-                    'holidaySystem', 'teacherSubjectSystem', 'complaintSystem', 'meetingSystem', 'passFailSystem'];
-            if (sessionStorage.getItem('user_role') === 'teacher' && teacherBlocked.includes(moduleId)) {
-                return Swal.fire('অনুমতি নেই', 'শিক্ষক অ্যাকাউন্ট থেকে এই ফিচার ব্যবহার করা যাবে না। শুধু অ্যাডমিন ব্যবহার করতে পারবেন।', 'warning');
+                'holidaySystem', 'teacherSubjectSystem', 'complaintSystem', 'meetingSystem', 'passFailSystem'];
+            if (teacherBlocked.includes(moduleId)) {
+                return Swal.fire('অনুমতি নেই', 'এই ফিচার শুধু অ্যাডমিনের জন্য। শিক্ষক প্যানেল থেকে রেজাল্ট, উপস্থিতি, রুটিন ও শিক্ষার্থী তথ্য পরিচালনা করুন।', 'warning');
             }
 
+            sessionStorage.setItem('teacher_module_mode', '1');
             showSection('adminPanel');
             applyTeacherAdminRestrictions();
+            injectTeacherWorkspaceBar();
+
+            // Hide admin chrome sections not for teacher
+            const adminPanel = document.getElementById('adminPanel');
+            if (adminPanel) {
+                // hide top admin-only summary that may confuse - keep stats ok
+            }
 
             const modules = ['studentManager','attendanceSystem','paymentSystem','routineManagerSystem',
-                'galleryManagerSystem','faqManagerSystem','examManagerSystem','qrAttendanceSystem','subscriptionManager','allCentersManager',
-                'dueFeeSystem','weeklyRoutineSystem','attReportSystem','homeworkSystem','leaderboardSystem'];
+                'galleryManagerSystem','resultEntry','onlineExamSystem','qrAttendanceSystem',
+                'subscriptionManager','allCentersManager','weeklyRoutineSystem'];
+            // also hide any extra systems by class
+            document.querySelectorAll('#adminPanel [id]').forEach(el => {
+                // only toggle known module containers later
+            });
             modules.forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
+            // Also hide other system blocks commonly toggled
+            ['dueFeeSystem','attReportSystem','incomeReportSystem','admissionSystem','auditLogSystem',
+             'backupSystem','smsPanelSystem','reportCardSystem','honorariumSystem','referralSystem',
+             'manualPayGateway','questionBankSystem','globalSearchSystem','seatingPlanSystem',
+             'certificateSystem','holidaySystem','teacherSubjectSystem','complaintSystem',
+             'meetingSystem','passFailSystem'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
 
-            if (moduleId === 'resultEntry') {
-                const form = document.getElementById('resultFormTitle');
-                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                const el = document.getElementById(moduleId);
-                if (el) {
-                    el.classList.remove('hidden');
-                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                if (moduleId === 'attendanceSystem') {
-                    const d = document.getElementById('attDate');
-                    if (d && !d.value) d.valueAsDate = new Date();
-                }
-                if (moduleId === 'examManagerSystem') {
-                    if (typeof loadAdminExamList === 'function') loadAdminExamList();
-                    if (typeof loadExamAttemptsList === 'function') loadExamAttemptsList();
-                }
-                if (moduleId === 'qrAttendanceSystem') {
-                    if (typeof loadQRAttendanceList === 'function') loadQRAttendanceList();
-                    const qd = document.getElementById('qrFilterDate');
-                    if (qd && !qd.value) qd.valueAsDate = new Date();
-                }
-                if (moduleId === 'weeklyRoutineSystem' && typeof loadWeeklyRoutineAdmin === 'function') loadWeeklyRoutineAdmin();
-                if (moduleId === 'dueFeeSystem' && typeof loadDueFeeList === 'function') { /* wait for user click */ }
+            const target = document.getElementById(moduleId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (moduleId === 'resultEntry') {
+                // result entry may be part of admin form area
+                const re = document.getElementById('resultEntry') || document.getElementById('resultEntrySystem');
+                if (re) { re.classList.remove('hidden'); re.scrollIntoView({ behavior: 'smooth' }); }
             }
+
+            // Load data for module
+            if (moduleId === 'studentManager' && typeof loadStudentList === 'function') loadStudentList();
+            if (moduleId === 'attendanceSystem' && typeof loadAttendanceList === 'function') try { loadAttendanceList(); } catch(e) {}
+            if (moduleId === 'routineManagerSystem' && typeof loadRoutineList === 'function') try { loadRoutineList(); } catch(e) {}
+            if (moduleId === 'weeklyRoutineSystem' && typeof loadWeeklyRoutineAdmin === 'function') loadWeeklyRoutineAdmin();
+            if (moduleId === 'onlineExamSystem' && typeof loadAdminExamList === 'function') loadAdminExamList();
+            if (moduleId === 'qrAttendanceSystem' && typeof loadQRAttendanceList === 'function') loadQRAttendanceList();
         }
+
+        function injectTeacherWorkspaceBar() {
+            let bar = document.getElementById('teacherWorkspaceBar');
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'teacherWorkspaceBar';
+                const admin = document.getElementById('adminPanel');
+                if (admin) admin.insertBefore(bar, admin.firstChild);
+            }
+            bar.className = 'mb-4 p-4 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-lg flex flex-wrap items-center justify-between gap-3';
+            bar.innerHTML = `
+                <div>
+                    <div class="font-semibold text-sm"><i class="fas fa-chalkboard-teacher mr-2"></i>শিক্ষক ওয়ার্কস্পেস</div>
+                    <div class="text-xs opacity-90">আপনি শিক্ষক হিসেবে লগইন — অ্যাডমিন প্যানেল দেখতে পাচ্ছেন না</div>
+                </div>
+                <button type="button" onclick="backToTeacherPanel()" class="bg-white text-teal-800 text-xs font-semibold px-4 py-2 rounded-xl hover:bg-teal-50 transition">
+                    <i class="fas fa-arrow-left mr-1"></i> শিক্ষক প্যানেলে ফিরুন
+                </button>`;
+            bar.classList.remove('hidden');
+        }
+
+        function backToTeacherPanel() {
+            sessionStorage.removeItem('teacher_module_mode');
+            const bar = document.getElementById('teacherWorkspaceBar');
+            if (bar) bar.classList.add('hidden');
+            showSection('teacherPanel');
+            if (typeof syncTeacherStats === 'function') syncTeacherStats();
+        }
+
+        function openTeacherFullAdmin() {
+            // Disabled: teachers cannot open full admin
+            return Swal.fire('অনুমতি নেই', 'সম্পূর্ণ অ্যাডমিন টুলস শুধু অ্যাডমিন লগইনে পাওয়া যায়। শিক্ষক প্যানেল থেকে সেবা দিন।', 'warning');
+        }
+
 
         function applyTeacherAdminRestrictions() {
             const isTeacher = sessionStorage.getItem('user_role') === 'teacher';
@@ -7577,8 +8056,9 @@
             if (!container) return;
             const students = getObjectFromStorage('amc_student_db');
             const payments = getArrayFromStorage('amc_payment_db');
+            const yKey = currentYearMonthKey(month);
             const paidKeys = new Set(
-                payments.filter(p => p.month === month).map(p => `${p.cls}_${p.roll}`)
+                payments.filter(p => paymentMonthKey(p) === yKey || (p.month === month && !p.year && !p.yearMonth && String(p.date || '').startsWith(String(new Date().getFullYear())))).map(p => `${p.cls}_${p.roll}`)
             );
             let list = Object.values(students);
             if (cls) list = list.filter(s => s.cls === cls);
@@ -8087,9 +8567,10 @@
                 <div class="p-3 bg-white border rounded-lg">
                     <div class="flex justify-between gap-2 flex-wrap">
                         <div>
-                            <b>${a.name}</b> · ${a.cls} ${a.roll ? '· রোল ' + a.roll : ''}
-                            <div class="text-xs text-gray-600">${a.father ? 'পিতা: ' + a.father + ' · ' : ''}${a.wa}</div>
-                            <div class="text-[10px] text-gray-400">${a.createdAt} · ${a.status}</div>
+                            <b>${escapeHtmlLite(a.name)}</b> · ${escapeHtmlLite(a.cls)} ${a.roll ? '· রোল ' + escapeHtmlLite(a.roll) : ''}
+                            <div class="text-xs text-gray-600">${a.father ? 'পিতা: ' + escapeHtmlLite(a.father) + ' · ' : ''}${escapeHtmlLite(a.wa || '')}</div>
+                            <div class="text-[10px] text-gray-400">${escapeHtmlLite(a.createdAt || '')} · ${escapeHtmlLite(a.status || '')}</div>
+                            ${a.note ? '<div class="text-xs text-gray-500 mt-1">' + escapeHtmlLite(a.note) + '</div>' : ''}
                         </div>
                         <div class="flex gap-2 items-start">
                             ${a.status === 'pending' ? `<button onclick="approveAdmission('${a.id}')" class="text-xs bg-green-600 text-white px-3 py-1.5 rounded-lg">অনুমোদন</button>` : '<span class="text-xs text-green-700">অনুমোদিত</span>'}
@@ -8495,8 +8976,66 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
+
+        /** Normalize center name for uniqueness check */
+        function normalizeCenterName(name) {
+            return String(name || '')
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .replace(/[।.]/g, '');
+        }
+
+        const RESERVED_CENTER_NAMES = [
+            'amirul math care', 'amc', 'amc admin', 'main admin',
+            'কোচিং ম্যানেজমেন্ট', 'system', 'admin', 'super admin'
+        ];
+
+        function isReservedCenterName(name) {
+            const n = normalizeCenterName(name);
+            return RESERVED_CENTER_NAMES.some(r => n === r || n.includes('amirul math care'));
+        }
+
+        function isMainAdminCenter(c) {
+            return !!(c && c.isDefault === true);
+        }
+
+        /** SHA-256 password hash (async). Prefer hashedPassword field; fallback to legacy plain for migration. */
+        async function hashPassword(plain) {
+            const enc = new TextEncoder();
+            const buf = await crypto.subtle.digest('SHA-256', enc.encode('amc_salt_v1:' + String(plain || '')));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function verifyPassword(plain, center) {
+            if (!center) return false;
+            if (center.hashedPassword) {
+                const h = await hashPassword(plain);
+                return h === center.hashedPassword;
+            }
+            // Legacy plain-text migration path
+            if (center.password && center.password === plain) return true;
+            return false;
+        }
+
+        /** Payment key includes year so Jan 2026 ≠ Jan 2027 */
+        function paymentMonthKey(p) {
+            if (!p) return '';
+            if (p.yearMonth) return String(p.yearMonth);
+            const y = p.year || (p.date ? String(p.date).slice(0, 4) : new Date().getFullYear());
+            return `${y}-${p.month || ''}`;
+        }
+
+        function currentYearMonthKey(monthName) {
+            const y = new Date().getFullYear();
+            return `${y}-${monthName}`;
+        }
+
+        /** Owner renewal PIN — change this before production deploy */
+        const OWNER_RENEWAL_PIN = 'AMC-RENEW-2026';
 
         function qbTextToHtml(text) {
             if (!text) return '';
@@ -10941,7 +11480,7 @@
                 const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
                 const month = months[new Date().getMonth()];
                 const payments = getArrayFromStorage('amc_payment_db');
-                const paid = new Set(payments.filter(p => p.month === month).map(p => `${p.cls}_${p.roll}`));
+                const paid = new Set(payments.filter(p => paymentMonthKey(p) === currentYearMonthKey(month) || (p.month === month && !(p.year || p.yearMonth))).map(p => `${p.cls}_${p.roll}`));
                 const due = students.filter(s => !paid.has(`${s.cls}_${s.roll}`)).length;
                 const elD = document.getElementById('sumDueCount');
                 if (elD) elD.innerText = due;
@@ -11250,9 +11789,9 @@
             if (!list.length) { el.innerHTML = '<p class="text-center text-gray-400 py-4">কোনো অভিযোগ নেই</p>'; return; }
             el.innerHTML = list.map(c => `
                 <div class="p-3 bg-white border rounded-lg">
-                    <div class="flex justify-between text-xs text-gray-500"><span>${c.name}</span><span>${c.at}</span></div>
-                    <p class="mt-1">${c.msg}</p>
-                    <button onclick="deleteComplaint('${c.id}')" class="text-xs text-red-600 mt-1">মুছুন</button>
+                    <div class="flex justify-between text-xs text-gray-500"><span>${escapeHtmlLite(c.name)}</span><span>${escapeHtmlLite(c.at)}</span></div>
+                    <p class="mt-1">${escapeHtmlLite(c.msg)}</p>
+                    <button onclick="deleteComplaint('${escapeHtmlLite(c.id)}')" class="text-xs text-red-600 mt-1">মুছুন</button>
                 </div>`).join('');
         }
 
@@ -11382,6 +11921,7 @@
 
         // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
+            try { applyPortalModeFromUrl(); syncPortalLinkHrefs(); } catch (e) { console.warn(e); }
             // KaTeX auto-render (page load)
             setTimeout(() => { try { refreshPageMath(document.body); } catch(e) {} }, 400);
             const today = new Date().toISOString().split('T')[0];
@@ -11435,9 +11975,7 @@
                         // Show manage-all button for main admin
                         const manageBtn = document.getElementById('manageAllCentersBtn');
                         if (manageBtn) {
-                            const isMain = currentCenterInfo.isDefault === true ||
-                                currentCenterInfo.name === 'AMIRUL MATH CARE' ||
-                                currentCenterInfo.name === 'Amirul Math Care';
+                            const isMain = isMainAdminCenter(currentCenterInfo);
                             manageBtn.classList.toggle('hidden', !isMain);
                         }
                     } else {
