@@ -15,6 +15,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -624,14 +625,26 @@
             </div>
         </div>
 
+        <!-- Three.js 3D Campus Model -->
+        <div id="stuThreeCampusWrap" class="stu-three-wrap mb-5 relative overflow-hidden rounded-3xl shadow-2xl border border-purple-200/40">
+            <canvas id="stuThreeCampus" class="w-full block" style="height:220px;touch-action:none;"></canvas>
+            <div class="stu-three-caption absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="text-[11px] font-semibold text-white bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    <i class="fas fa-university mr-1"></i> ৩ডি ক্যাম্পাস মডেল
+                </span>
+                <span class="text-[10px] text-white/90 bg-purple-700/70 px-2.5 py-1 rounded-full">টেনে ঘোরান</span>
+            </div>
+        </div>
+
         <!-- STUDENT ROLL LOGIN (ID = রোল নম্বর) -->
         <div id="studentRollGate" class="bg-white p-6 rounded-3xl shadow-2xl border-t-8 border-purple-700 mb-6">
             <div class="text-center mb-4">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-500 flex items-center justify-center mb-3 shadow-lg">
-                    <i class="fas fa-id-card text-2xl text-white"></i>
+                <div class="stu-gate-icon-wrap">
+                    <i class="fas fa-id-card"></i>
                 </div>
                 <h3 class="text-xl font-semibold text-gray-800 dark:text-white">শিক্ষার্থী পোর্টাল লগইন</h3>
                 <p class="text-xs text-gray-500 mt-1">রোল নম্বরই আপনার আইডি — শ্রেণী ও রোল দিয়ে প্রবেশ করুন</p>
+                <div class="mt-2 flex justify-center"><span class="stu-badge-live">সুরক্ষিত শিক্ষার্থী এলাকা</span></div>
             </div>
             <div class="space-y-3">
                 <div>
@@ -660,8 +673,8 @@
         </div>
 
         <!-- Student services (hidden until roll login) -->
-        <div id="studentServicesArea" class="hidden">
-        <div id="studentSessionBar" class="bg-indigo-50 dark:bg-gray-800 border border-indigo-200 rounded-2xl p-3 mb-5 flex items-center justify-between flex-wrap gap-2">
+        <div id="studentServicesArea" class="hidden stu-stagger">
+        <div id="studentSessionBar" class="stu-card-3d bg-indigo-50 dark:bg-gray-800 border border-indigo-200 rounded-2xl p-3 mb-5 flex items-center justify-between flex-wrap gap-2">
             <div class="text-sm text-indigo-900 dark:text-indigo-200">
                 <i class="fas fa-user-graduate mr-1"></i>
                 <span id="studentSessionLabel">—</span>
@@ -670,15 +683,18 @@
         </div>
 
         <!-- Hero Slider -->
-        <div id="heroSlider" class="slider-container mb-6">
+        <div id="heroSlider" class="slider-container mb-6 stu-card-3d">
             <div id="sliderTrack" class="slider-track"></div>
             <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2" id="sliderDots"></div>
         </div>
 <!-- Student Portal -->
-        <div class="bg-white p-8 rounded-3xl shadow-2xl border-t-8 border-purple-800 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-8 rounded-3xl shadow-2xl border-t-8 border-purple-800 transition-colors mb-6">
             <div class="text-center mb-6">
-                <i class="fas fa-graduation-cap text-4xl text-purple-700 mb-2"></i>
-                <h3 class="text-gray-800 dark:text-white text-2xl font-medium">শিক্ষার্থী পোর্টাল</h3>
+                <div class="stu-gate-icon-wrap" style="width:3.5rem;height:3.5rem;animation-duration:5s;">
+                    <i class="fas fa-graduation-cap" style="font-size:1.35rem;"></i>
+                </div>
+                <h3 class="text-gray-800 dark:text-white text-2xl font-medium mt-2">শিক্ষার্থী পোর্টাল</h3>
+                <p class="text-[11px] text-purple-600 mt-1">রেজাল্ট · অ্যাডমিট · পরীক্ষা · পেমেন্ট</p>
             </div>
             <div class="space-y-4">
                 <div>
@@ -763,7 +779,7 @@
 
 
         <!-- ONLINE ADMISSION FORM (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-indigo-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-indigo-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-user-plus mr-2 text-indigo-600"></i>অনলাইন ভর্তি আবেদন
             </h3>
@@ -791,7 +807,7 @@
 
 
         <!-- SYLLABUS (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-blue-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-blue-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-list-check mr-2 text-blue-600"></i>সিলেবাস অগ্রগতি
             </h3>
@@ -810,7 +826,7 @@
         </div>
 
         <!-- HOMEWORK BOARD (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-orange-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-orange-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-book-open mr-2 text-orange-600"></i>হোমওয়ার্ক বোর্ড
             </h3>
@@ -830,7 +846,7 @@
 
 
         <!-- HOLIDAYS (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-sky-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-sky-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-calendar-times mr-2 text-sky-600"></i>ছুটির তালিকা
             </h3>
@@ -840,7 +856,7 @@
         </div>
 
         <!-- COMPLAINT (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-red-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-red-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-comment-dots mr-2 text-red-600"></i>অভিযোগ / মতামত
             </h3>
@@ -850,7 +866,7 @@
         </div>
 
         <!-- MEETING BOOK (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-teal-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-teal-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-handshake mr-2 text-teal-600"></i>গার্ডিয়ান মিটিং বুক
             </h3>
@@ -864,7 +880,7 @@
         </div>
 
         <!-- PARENT / GUARDIAN PORTAL -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-fuchsia-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-fuchsia-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-user-friends mr-2 text-fuchsia-600"></i>অভিভাবক পোর্টাল
             </h3>
@@ -893,7 +909,7 @@
         </div>
 
         <!-- ONLINE EXAM SECTION -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-indigo-700 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-indigo-700 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-laptop-code mr-2 text-indigo-600"></i>অনলাইন পরীক্ষা (PDF প্রশ্নপত্রসহ)
             </h3>
@@ -932,7 +948,7 @@
         </div>
 
         <!-- LIVE PROGRESS CHART -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-teal-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-teal-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-chart-line mr-2 text-teal-600"></i>শিক্ষার্থী অগ্রগতি গ্রাফ
             </h3>
@@ -981,7 +997,7 @@
         </div>
 
         <!-- Multi Notice -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-red-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-red-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-bullhorn mr-2 text-red-500"></i>সাম্প্রতিক নোটিশ বোর্ড
             </h3>
@@ -1001,7 +1017,7 @@
         </div>
 
         <!-- Gallery -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-yellow-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-yellow-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-images mr-2 text-yellow-500"></i>ফটো গ্যালারি
             </h3>
@@ -1022,7 +1038,7 @@
         </div>
 
         <!-- FAQ -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-purple-500 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-purple-500 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-question-circle mr-2 text-purple-700"></i>সাধারণ জিজ্ঞাসা (FAQ)
             </h3>
@@ -1030,7 +1046,7 @@
         </div>
 
         <!-- Important Links -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-blue-600 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-blue-600 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-link mr-2 text-blue-600"></i>গুরুত্বপূর্ণ লিঙ্কসমূহ
             </h3>
@@ -1070,7 +1086,7 @@
 
 
         <!-- PAYMENT GATEWAY INFO (student) -->
-        <div class="bg-white p-6 rounded-3xl shadow-xl border-t-8 border-emerald-700 transition-colors mb-6">
+        <div class="stu-card-3d bg-white p-6 rounded-3xl shadow-xl border-t-8 border-emerald-700 transition-colors mb-6">
             <h3 class="text-gray-800 dark:text-white text-xl mb-3 text-center font-medium">
                 <i class="fas fa-mobile-alt mr-2 text-emerald-600"></i>অনলাইন পেমেন্ট তথ্য
             </h3>
@@ -1080,7 +1096,7 @@
         </div>
 
         <!-- Contact (dynamic per center) -->
-        <div class="contact-section bg-white p-6 rounded-3xl shadow-xl border-t-8 border-green-600 transition-colors">
+        <div class="stu-card-3d contact-section bg-white p-6 rounded-3xl shadow-xl border-t-8 border-green-600 transition-colors">
             <h3 class="text-gray-800 dark:text-white text-xl mb-4 text-center font-medium">
                 <i class="fas fa-phone-alt mr-2 text-green-600"></i>যোগাযোগ করুন
             </h3>
@@ -3525,6 +3541,11 @@
         }
 
         function goHome() {
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                if (currentCenterId) showSection('studentView');
+                else showSection('centerSelectSection');
+                return;
+            }
             if (sessionStorage.getItem('is_admin') === 'true') {
                 const role = sessionStorage.getItem('user_role');
                 if (role === 'teacher') showSection('teacherPanel');
@@ -7810,6 +7831,9 @@ function getStaffRole() {
         window.pendingRole = null;
 
         function chooseRole(role) {
+            if ((role === 'teacher' || role === 'admin') && typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                return Swal.fire('অনুমতি নেই', 'এটি শিক্ষার্থী লিংক। শিক্ষক/অ্যাডমিন প্যানেলে যাওয়া যাবে না। আলাদা লিংক ব্যবহার করুন।', 'warning');
+            }
             window.pendingRole = role;
             sessionStorage.setItem('pending_role', role);
             // Reflect separate link in address bar
@@ -7869,6 +7893,9 @@ function getStaffRole() {
         }
 
         function openTeacherModule(moduleId) {
+            if (typeof isStudentPortalLocked === 'function' && isStudentPortalLocked()) {
+                return Swal.fire('অনুমতি নেই', 'শিক্ষার্থী লিংক থেকে শিক্ষক প্যানেল ব্যবহার করা যায় না।', 'error');
+            }
             if (sessionStorage.getItem('user_role') !== 'teacher' || sessionStorage.getItem('is_admin') !== 'true') {
                 return Swal.fire('অনুমতি নেই', 'শুধু লগইন করা শিক্ষক এই টুল ব্যবহার করতে পারবেন।', 'error');
             }
@@ -11993,5 +12020,379 @@ function getStaffRole() {
             if (typeof initVisibleAdSlots === 'function') initVisibleAdSlots();
         });
     </script>
+
+    <script>
+    /* ========== Three.js Coaching Campus Model ========== */
+    (function () {
+        if (typeof THREE === 'undefined') {
+            console.warn('Three.js not loaded');
+            return;
+        }
+
+        let renderer, scene, camera, campusRoot, animId = null;
+        let isDragging = false, prevX = 0, autoAngle = 0;
+        let userRotY = 0, userRotX = 0.35;
+        let started = false;
+
+        function makeBuilding(w, h, d, color) {
+            const geo = new THREE.BoxGeometry(w, h, d);
+            const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.08 });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            mesh.position.y = h / 2;
+            return mesh;
+        }
+
+        function makeRoof(w, d, color) {
+            // simple prism roof using Cone with 4 segments stretched
+            const geo = new THREE.ConeGeometry(Math.max(w, d) * 0.72, 0.55, 4);
+            const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.05 });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.rotation.y = Math.PI / 4;
+            mesh.castShadow = true;
+            return mesh;
+        }
+
+        function makeWindow(x, y, z) {
+            const geo = new THREE.BoxGeometry(0.28, 0.32, 0.06);
+            const mat = new THREE.MeshStandardMaterial({
+                color: 0x67e8f9,
+                emissive: 0x22d3ee,
+                emissiveIntensity: 0.45,
+                roughness: 0.3
+            });
+            const m = new THREE.Mesh(geo, mat);
+            m.position.set(x, y, z);
+            return m;
+        }
+
+        function makeTree(x, z) {
+            const g = new THREE.Group();
+            const trunk = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.12, 0.55, 8),
+                new THREE.MeshStandardMaterial({ color: 0x7c4a1e, roughness: 0.9 })
+            );
+            trunk.position.y = 0.28;
+            trunk.castShadow = true;
+            const leaves = new THREE.Mesh(
+                new THREE.ConeGeometry(0.45, 0.9, 8),
+                new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.75 })
+            );
+            leaves.position.y = 0.95;
+            leaves.castShadow = true;
+            g.add(trunk, leaves);
+            g.position.set(x, 0, z);
+            return g;
+        }
+
+
+        function makeSignBoard() {
+            const g = new THREE.Group();
+            // poles
+            const poleMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.7 });
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 8), poleMat);
+            const p2 = p1.clone();
+            p1.position.set(-1.15, 0.8, 0);
+            p2.position.set(1.15, 0.8, 0);
+            p1.castShadow = true; p2.castShadow = true;
+
+            // board plate
+            const board = new THREE.Mesh(
+                new THREE.BoxGeometry(2.5, 0.7, 0.12),
+                new THREE.MeshStandardMaterial({ color: 0x4c1d95, roughness: 0.45, metalness: 0.15 })
+            );
+            board.position.set(0, 1.55, 0);
+            board.castShadow = true;
+
+            // gold frame rim
+            const frame = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 0.8, 0.06),
+                new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35, metalness: 0.4 })
+            );
+            frame.position.set(0, 1.55, -0.02);
+
+            // Canvas texture for Bangla + English text
+            const c = document.createElement('canvas');
+            c.width = 1024; c.height = 256;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#4c1d95';
+            ctx.fillRect(0, 0, 1024, 256);
+            // top gold line
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(0, 0, 1024, 14);
+            ctx.fillRect(0, 242, 1024, 14);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 72px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('আমিরুল ম্যাথ কেয়ার', 512, 100);
+            ctx.font = '600 36px Arial, sans-serif';
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText('AMIRUL MATH CARE', 512, 175);
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            const textPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.35, 0.58),
+                new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.05 })
+            );
+            textPlane.position.set(0, 1.55, 0.07);
+
+            g.add(p1, p2, frame, board, textPlane);
+            g.position.set(0, 0, 2.6);
+            return g;
+        }
+
+        function makeFlag() {
+            const g = new THREE.Group();
+            const pole = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.03, 0.03, 2.2, 8),
+                new THREE.MeshStandardMaterial({ color: 0xcbd5e1 })
+            );
+            pole.position.y = 1.1;
+            const flag = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.7, 0.4),
+                new THREE.MeshStandardMaterial({ color: 0xdc2626, side: THREE.DoubleSide, roughness: 0.6 })
+            );
+            flag.position.set(0.35, 1.9, 0);
+            g.add(pole, flag);
+            g.position.set(-3.2, 0, -1.2);
+            g.userData.flag = flag;
+            return g;
+        }
+
+        function buildCampus() {
+            campusRoot = new THREE.Group();
+
+            // Ground
+            const ground = new THREE.Mesh(
+                new THREE.CircleGeometry(7.5, 48),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
+            );
+            ground.rotation.x = -Math.PI / 2;
+            ground.receiveShadow = true;
+            campusRoot.add(ground);
+
+            // Path
+            const path = new THREE.Mesh(
+                new THREE.BoxGeometry(1.1, 0.04, 5.5),
+                new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.95 })
+            );
+            path.position.set(0, 0.02, 2.2);
+            path.receiveShadow = true;
+            campusRoot.add(path);
+
+            // Main academic building
+            const main = makeBuilding(2.4, 1.8, 1.6, 0xf1f5f9);
+            main.position.z = -0.4;
+            campusRoot.add(main);
+            const roof = makeRoof(2.6, 1.8, 0xf59e0b);
+            roof.position.set(0, 1.8 + 0.28, -0.4);
+            campusRoot.add(roof);
+
+            // Door
+            const door = new THREE.Mesh(
+                new THREE.BoxGeometry(0.45, 0.7, 0.08),
+                new THREE.MeshStandardMaterial({ color: 0x5b21b6 })
+            );
+            door.position.set(0, 0.35, 0.42);
+            campusRoot.add(door);
+
+            // Windows on main
+            const zFront = 0.42;
+            [[-0.7, 1.2], [0.7, 1.2], [-0.7, 0.75], [0.7, 0.75]].forEach(([x, y]) => {
+                campusRoot.add(makeWindow(x, y, zFront));
+            });
+
+            // Side buildings
+            const leftB = makeBuilding(1.2, 1.3, 1.2, 0xc4b5fd);
+            leftB.position.set(-2.6, 0, -0.2);
+            campusRoot.add(leftB);
+            const leftRoof = makeRoof(1.3, 1.3, 0x7c3aed);
+            leftRoof.position.set(-2.6, 1.3 + 0.25, -0.2);
+            campusRoot.add(leftRoof);
+
+            const rightB = makeBuilding(1.3, 1.55, 1.3, 0xa5b4fc);
+            rightB.position.set(2.7, 0, 0.1);
+            campusRoot.add(rightB);
+            const rightRoof = makeRoof(1.4, 1.4, 0x4f46e5);
+            rightRoof.position.set(2.7, 1.55 + 0.25, 0.1);
+            campusRoot.add(rightRoof);
+
+            // Library / small hall at back
+            const hall = makeBuilding(1.8, 1.1, 1.4, 0xe2e8f0);
+            hall.position.set(0.3, 0, -2.3);
+            campusRoot.add(hall);
+
+            // Trees
+            [[-4.2, 1.5], [-3.8, -2.2], [3.9, 1.8], [4.3, -1.6], [-1.8, 3.2], [1.6, 3.4]].forEach(([x, z]) => {
+                campusRoot.add(makeTree(x, z));
+            });
+
+            // Flag
+            campusRoot.add(makeSignBoard());
+            campusRoot.add(makeFlag());
+
+            // Floating book (orbit accent)
+            const book = new THREE.Mesh(
+                new THREE.BoxGeometry(0.35, 0.08, 0.45),
+                new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 })
+            );
+            book.position.set(0, 2.6, 0);
+            book.userData.float = true;
+            campusRoot.add(book);
+
+            // Cap (sphere + box)
+            const cap = new THREE.Group();
+            const top = new THREE.Mesh(
+                new THREE.BoxGeometry(0.4, 0.05, 0.4),
+                new THREE.MeshStandardMaterial({ color: 0x111827 })
+            );
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.12, 0.18, 0.12, 12),
+                new THREE.MeshStandardMaterial({ color: 0x1f2937 })
+            );
+            base.position.y = -0.08;
+            cap.add(top, base);
+            cap.position.set(1.2, 2.4, 1.0);
+            cap.userData.float = true;
+            campusRoot.add(cap);
+
+            scene.add(campusRoot);
+        }
+
+        function initThreeCampus() {
+            const canvas = document.getElementById('stuThreeCampus');
+            if (!canvas || started || typeof THREE === 'undefined') return;
+            started = true;
+
+            const wrap = document.getElementById('stuThreeCampusWrap');
+            const w = (wrap && wrap.clientWidth) || canvas.clientWidth || 360;
+            const h = 220;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x6d28d9);
+            scene.fog = new THREE.Fog(0x6d28d9, 8, 18);
+
+            camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+            camera.position.set(0, 3.2, 8.5);
+
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(w, h, false);
+            renderer.shadowMap.enabled = true;
+
+            // Lights
+            const amb = new THREE.AmbientLight(0xffffff, 0.55);
+            scene.add(amb);
+            const sun = new THREE.DirectionalLight(0xfff7ed, 0.95);
+            sun.position.set(5, 10, 6);
+            sun.castShadow = true;
+            sun.shadow.mapSize.set(1024, 1024);
+            scene.add(sun);
+            const fill = new THREE.DirectionalLight(0xa5b4fc, 0.35);
+            fill.position.set(-4, 4, -2);
+            scene.add(fill);
+
+            // Soft sky dome hint
+            const sky = new THREE.Mesh(
+                new THREE.SphereGeometry(20, 24, 16),
+                new THREE.MeshBasicMaterial({ color: 0x7c3aed, side: THREE.BackSide })
+            );
+            scene.add(sky);
+
+            buildCampus();
+
+            // Pointer drag to rotate
+            const onDown = (e) => {
+                isDragging = true;
+                prevX = (e.touches ? e.touches[0].clientX : e.clientX);
+            };
+            const onMove = (e) => {
+                if (!isDragging) return;
+                const x = (e.touches ? e.touches[0].clientX : e.clientX);
+                userRotY += (x - prevX) * 0.008;
+                prevX = x;
+            };
+            const onUp = () => { isDragging = false; };
+            canvas.addEventListener('mousedown', onDown);
+            canvas.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            canvas.addEventListener('touchstart', onDown, { passive: true });
+            canvas.addEventListener('touchmove', onMove, { passive: true });
+            canvas.addEventListener('touchend', onUp);
+
+            window.addEventListener('resize', () => {
+                if (!renderer || !wrap) return;
+                const nw = wrap.clientWidth || 360;
+                camera.aspect = nw / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(nw, h, false);
+            });
+
+            animate();
+        }
+
+        function animate() {
+            animId = requestAnimationFrame(animate);
+            if (!campusRoot) return;
+
+            if (!isDragging) autoAngle += 0.004;
+            const angle = autoAngle + userRotY;
+            const radius = 8.5;
+            camera.position.x = Math.sin(angle) * radius;
+            camera.position.z = Math.cos(angle) * radius;
+            camera.position.y = 3.0 + Math.sin(autoAngle * 0.7) * 0.15;
+            camera.lookAt(0, 0.9, 0);
+
+            // Float accents
+            campusRoot.children.forEach((ch) => {
+                if (ch.userData && ch.userData.float) {
+                    ch.position.y = 2.4 + Math.sin(autoAngle * 2 + (ch.position.x || 0)) * 0.15;
+                    ch.rotation.y += 0.01;
+                }
+                if (ch.userData && ch.userData.flag) {
+                    ch.userData.flag.rotation.y = Math.sin(autoAngle * 3) * 0.15;
+                }
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        function ensureCampusWhenVisible() {
+            const view = document.getElementById('studentView');
+            const canvas = document.getElementById('stuThreeCampus');
+            if (!view || !canvas) return;
+            const visible = !view.classList.contains('hidden');
+            if (visible) initThreeCampus();
+        }
+
+        // Public hook
+        window.initStuThreeCampus = initThreeCampus;
+        window.ensureStuThreeCampus = ensureCampusWhenVisible;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(ensureCampusWhenVisible, 400);
+        });
+
+        // Re-init hook when student view opens
+        const _origShow = window.showSection;
+        // showSection may be defined later — patch after load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (typeof showSection === 'function' && !showSection._threePatched) {
+                    const orig = showSection;
+                    window.showSection = function (id) {
+                        const r = orig.apply(this, arguments);
+                        if (id === 'studentView') setTimeout(ensureCampusWhenVisible, 50);
+                        return r;
+                    };
+                    window.showSection._threePatched = true;
+                }
+            }, 800);
+        });
+    })();
+    </script>
+
 </body>
 </html>
