@@ -254,6 +254,358 @@
             border-radius: 0.5rem;
             background: rgba(255,255,255,0.15);
         }
+
+        /* ========== OFFLINE BADGE (fixed) ========== */
+        #offlineBadge {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 99999;
+            background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+            background-size: 200% 100%;
+            color: #fff;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 16px;
+            box-shadow: 0 4px 20px rgba(185, 28, 28, 0.45);
+            animation: offline-slide-in 0.4s ease, offline-bg 3s linear infinite;
+            letter-spacing: 0.02em;
+        }
+        #offlineBadge.show {
+            display: block;
+        }
+        #offlineBadge i {
+            animation: offline-wifi-blink 1.2s ease-in-out infinite;
+        }
+        @keyframes offline-slide-in {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes offline-bg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        @keyframes offline-wifi-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* ========== CONFETTI CANVAS ========== */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99990;
+        }
+
+        /* ========== THREE.JS CAMPUS + LOADING (fixed) ========== */
+        .stu-three-wrap {
+            position: relative;
+            background: linear-gradient(145deg, #4c1d95 0%, #6d28d9 45%, #7c3aed 100%);
+            min-height: 220px;
+        }
+        #stuCampusLoading {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, rgba(76,29,149,0.95), rgba(109,40,217,0.95));
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #stuCampusLoading.hide,
+        #stuCampusLoading.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #stuCampusLoading i {
+            animation: spin-smooth 0.9s linear infinite;
+        }
+        @keyframes spin-smooth {
+            to { transform: rotate(360deg); }
+        }
+        .stu-three-toolbar {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 4;
+            display: flex;
+            gap: 6px;
+        }
+        .stu-three-toolbar button {
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .stu-three-toolbar button:hover {
+            background: rgba(251,191,36,0.35);
+            transform: scale(1.05);
+        }
+        .stu-three-caption {
+            z-index: 3;
+        }
+
+        /* ========== NAV BRAND SHINE ========== */
+        .nav-brand-shine {
+            background: linear-gradient(90deg, #fff 0%, #fbbf24 40%, #fff 60%, #fde68a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: brand-shine 4s linear infinite;
+        }
+        @keyframes brand-shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        /* ========== STUDENT UI DECOR ========== */
+        .stu-gate-icon-wrap {
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 12px;
+            border-radius: 1.25rem;
+            background: linear-gradient(135deg, #7c3aed, #4c1d95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 24px rgba(76,29,149,0.35);
+            animation: float-gentle 3.5s ease-in-out infinite;
+        }
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .stu-badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 10px rgba(16,185,129,0.4);
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+        .stu-badge-live::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            animation: blink-dot 1s ease-in-out infinite;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { box-shadow: 0 2px 10px rgba(16,185,129,0.35); }
+            50% { box-shadow: 0 2px 18px rgba(16,185,129,0.65); }
+        }
+        @keyframes blink-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .stu-card-3d {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+            will-change: transform;
+        }
+        .stu-card-3d:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 16px 40px rgba(76, 29, 149, 0.15) !important;
+        }
+
+        /* Stagger fade-in for student services */
+        .stu-stagger > .stu-card-3d,
+        .stu-stagger > .bg-white {
+            animation: fade-up 0.55s ease both;
+        }
+        .stu-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+        .stu-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+        .stu-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+        .stu-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+        .stu-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+        .stu-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+        .stu-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+        .stu-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+        .stu-stagger > *:nth-child(9) { animation-delay: 0.45s; }
+        .stu-stagger > *:nth-child(n+10) { animation-delay: 0.5s; }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sticky student nav */
+        #stuStickyNav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 90;
+            background: rgba(76, 29, 149, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 2px solid #fbbf24;
+            padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+            justify-content: space-around;
+            box-shadow: 0 -6px 24px rgba(76,29,149,0.35);
+        }
+        #stuStickyNav.show {
+            display: flex;
+            animation: sticky-up 0.35s ease;
+        }
+        @keyframes sticky-up {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        #stuStickyNav button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #e9d5ff;
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 6px 2px;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+        #stuStickyNav button i {
+            font-size: 16px;
+        }
+        #stuStickyNav button:hover,
+        #stuStickyNav button:active {
+            color: #fbbf24;
+            transform: translateY(-2px);
+        }
+        .stu-has-sticky {
+            padding-bottom: 72px !important;
+        }
+
+        /* Footer brand */
+        #siteFooterBrand {
+            text-align: center;
+            padding: 18px 12px 28px;
+            font-size: 12px;
+            color: #6b7280;
+            background: transparent;
+        }
+        #siteFooterBrand strong {
+            color: #4c1d95;
+            background: linear-gradient(90deg, #4c1d95, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark-mode #siteFooterBrand strong {
+            background: linear-gradient(90deg, #c4b5fd, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========== EXTRA ANIMATIONS & POLISH ========== */
+        #centerSelectSection .bg-white.rounded-3xl,
+        #roleCardsRow button {
+            animation: fade-up 0.6s ease both;
+        }
+        #roleCardsRow button:nth-child(1) { animation-delay: 0.08s; }
+        #roleCardsRow button:nth-child(2) { animation-delay: 0.16s; }
+
+        .feature-icon {
+            animation: icon-glow 3s ease-in-out infinite;
+        }
+        @keyframes icon-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.08); }
+        }
+
+        button:not(.option-btn):not([class*="swal"]):active {
+            transform: scale(0.97);
+        }
+
+        .container {
+            animation: section-in 0.4s ease both;
+        }
+        @keyframes section-in {
+            from { opacity: 0.85; }
+            to { opacity: 1; }
+        }
+
+        .dark-mode .stu-card-3d:hover {
+            box-shadow: 0 16px 40px rgba(0,0,0,0.35) !important;
+        }
+        .dark-mode #stuStickyNav {
+            background: rgba(30, 27, 75, 0.97);
+        }
+
+        #centersList, #multiNoticeContainer, #availableExamsList,
+        #studentHomeworkList, #studentSyllabusList {
+            scrollbar-width: thin;
+            scrollbar-color: #a78bfa transparent;
+        }
+
+        .stu-grade-A { color: #059669; font-weight: 700; }
+        .stu-grade-B { color: #2563eb; font-weight: 700; }
+        .stu-grade-C { color: #d97706; font-weight: 700; }
+        .stu-grade-F { color: #dc2626; font-weight: 700; }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(124, 58, 237, 0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(251, 191, 36, 0.06), transparent);
+        }
+        .dark-mode body::before,
+        body.dark-mode::before {
+            background:
+                radial-gradient(ellipse 80% 50% at 10% -10%, rgba(124, 58, 237, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(251, 191, 36, 0.08), transparent);
+        }
+
+        #loginCard {
+            animation: fade-up 0.5s ease both;
+        }
+        #registerSection .bg-white {
+            animation: fade-up 0.45s ease both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            #offlineBadge { animation: none; }
+            .nav-brand-shine { -webkit-text-fill-color: #fff; background: none; color: #fff; }
+        }
 </style>
 </head>
 
@@ -12438,7 +12790,16 @@ function getStaffRole() {
 
         function initThreeCampus() {
             const canvas = document.getElementById('stuThreeCampus');
-            if (!canvas || started || typeof THREE === 'undefined') return;
+            const hideLoading = () => {
+                const loading = document.getElementById('stuCampusLoading');
+                if (loading) loading.classList.add('hide');
+            };
+            if (!canvas || started) { hideLoading(); return; }
+            if (typeof THREE === 'undefined') {
+                console.warn('Three.js not loaded');
+                hideLoading();
+                return;
+            }
             started = true;
 
             const wrap = document.getElementById('stuThreeCampusWrap');
@@ -12605,6 +12966,13 @@ function getStaffRole() {
 
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(ensureCampusWhenVisible, 400);
+            // Fallback: never leave "লোড হচ্ছে" stuck forever
+            setTimeout(() => {
+                const loading = document.getElementById('stuCampusLoading');
+                if (loading && !loading.classList.contains('hide')) {
+                    loading.classList.add('hide');
+                }
+            }, 5000);
         });
 
         // Re-init hook when student view opens
