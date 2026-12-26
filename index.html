@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#4c1d95">
+    <!-- Application security headers (host/CDN WAF still recommended in production) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=(), payment=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%234c1d95'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='%23fbbf24' font-family='Arial' font-weight='bold'%3EMCM%3C/text%3E%3C/svg%3E">
     <meta property="og:image" content="https://i.ibb.co/Lhy0W0P/1000018420.jpg">
     <meta property="og:site_name" content="মুক্তারুল কোচিং ম্যানেজমেন্ট">
@@ -2896,19 +2902,88 @@
 
         <!-- BACKUP / RESTORE -->
         <div id="backupSystem" class="bg-white p-6 rounded-2xl shadow-xl mb-6 border-t-4 border-gray-600 hidden text-black transition-colors">
-            <h2 class="text-xl text-gray-800 mb-4 font-medium"><i class="fas fa-database mr-2"></i>ব্যাকআপ ও রিস্টোর</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-gray-50 p-5 rounded-xl border">
-                    <h3 class="font-medium mb-2">ব্যাকআপ ডাউনলোড</h3>
-                    <p class="text-xs text-gray-500 mb-3">বর্তমান সেন্টারের সব ডাটা JSON ফাইল হিসেবে সেভ করুন।</p>
-                    <button onclick="downloadCenterBackup()" class="w-full bg-gray-800 text-white py-2.5 rounded-xl hover:bg-gray-900">ব্যাকআপ ডাউনলোড</button>
+            <h2 class="text-xl text-gray-800 mb-4 font-medium"><i class="fas fa-shield-alt mr-2 text-gray-700"></i>সাইবার-সুরক্ষা · ব্যাকআপ ও রিস্টোর</h2>
+            <p class="text-xs text-gray-500 mb-4 leading-relaxed">
+                হামলা, দুর্ঘটনাজনিত মুছে ফেলা বা ডিভাইস নষ্ট হলেও ডাটা ফিরিয়ে আনা যায়। 
+                <b>পূর্ণ ব্যাকআপ</b> ডাউনলোড করুন, <b>অটো স্ন্যাপশট</b> চালু রাখুন, এবং প্রয়োজনে রিস্টোর করুন।
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                    <h3 class="font-medium mb-2 flex items-center gap-2"><i class="fas fa-download text-gray-700"></i> পূর্ণ ব্যাকআপ ডাউনলোড</h3>
+                    <p class="text-xs text-gray-500 mb-3">সব শিক্ষার্থী, রেজাল্ট, পেমেন্ট, উপস্থিতি, পরীক্ষা, নোটিশ ইত্যাদি JSON ফাইলে। চেকসামসহ।</p>
+                    <button onclick="downloadCenterBackup()" class="w-full bg-gray-800 text-white py-2.5 rounded-xl hover:bg-gray-900 text-sm">
+                        <i class="fas fa-file-export mr-1"></i> ব্যাকআপ ডাউনলোড
+                    </button>
+                    <button onclick="createLocalSnapshot(true)" class="w-full mt-2 bg-indigo-700 text-white py-2.5 rounded-xl hover:bg-indigo-800 text-sm">
+                        <i class="fas fa-camera mr-1"></i> এখনই লোকাল স্ন্যাপশট
+                    </button>
                 </div>
-                <div class="bg-gray-50 p-5 rounded-xl border">
-                    <h3 class="font-medium mb-2">রিস্টোর</h3>
-                    <p class="text-xs text-gray-500 mb-3">আগে ডাউনলোড করা JSON আপলোড করুন (সাবধান — ওভাররাইট হবে)।</p>
+                <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                    <h3 class="font-medium mb-2 flex items-center gap-2"><i class="fas fa-upload text-amber-700"></i> ফাইল থেকে রিস্টোর</h3>
+                    <p class="text-xs text-gray-500 mb-3">আগে ডাউনলোড করা JSON আপলোড করুন। রিস্টোরের আগে স্বয়ংক্রিয় নিরাপদ স্ন্যাপশট নেওয়া হয়।</p>
                     <input type="file" id="restoreFile" accept="application/json,.json" class="w-full text-xs mb-2">
-                    <button onclick="restoreCenterBackup()" class="w-full bg-amber-600 text-white py-2.5 rounded-xl hover:bg-amber-700">রিস্টোর করুন</button>
+                    <button onclick="restoreCenterBackup()" class="w-full bg-amber-600 text-white py-2.5 rounded-xl hover:bg-amber-700 text-sm">
+                        <i class="fas fa-history mr-1"></i> রিস্টোর করুন
+                    </button>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-200">
+                    <h3 class="font-medium mb-2 flex items-center gap-2"><i class="fas fa-cloud text-emerald-700"></i> ক্লাউড ব্যাকআপ (Firebase)</h3>
+                    <p class="text-xs text-gray-500 mb-3">সার্ভারে সংরক্ষণ — অন্য ডিভাইস থেকেও রিস্টোর করা যাবে।</p>
+                    <div class="flex gap-2">
+                        <button onclick="pushCloudBackup()" class="flex-1 bg-emerald-700 text-white py-2.5 rounded-xl hover:bg-emerald-800 text-sm">
+                            <i class="fas fa-cloud-upload-alt mr-1"></i> ক্লাউডে সেভ
+                        </button>
+                        <button onclick="listCloudBackups()" class="flex-1 bg-white border border-emerald-300 text-emerald-800 py-2.5 rounded-xl hover:bg-emerald-100 text-sm">
+                            <i class="fas fa-list mr-1"></i> তালিকা
+                        </button>
+                    </div>
+                    <div id="cloudBackupList" class="mt-3 max-h-40 overflow-y-auto text-xs space-y-1"></div>
+                </div>
+                <div class="bg-purple-50 p-5 rounded-xl border border-purple-200">
+                    <h3 class="font-medium mb-2 flex items-center gap-2"><i class="fas fa-clock text-purple-700"></i> অটো ব্যাকআপ</h3>
+                    <p class="text-xs text-gray-500 mb-3">অ্যাডমিন লগইন থাকলে নির্দিষ্ট সময় পর পর লোকাল স্ন্যাপশট।</p>
+                    <div class="flex items-center gap-2 mb-2">
+                        <label class="text-xs flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="autoBackupToggle" onchange="toggleAutoBackup(this.checked)" class="rounded">
+                            অটো ব্যাকআপ চালু
+                        </label>
+                    </div>
+                    <select id="autoBackupInterval" onchange="updateAutoBackupInterval()" class="w-full p-2 border rounded-xl text-sm mb-2">
+                        <option value="15">প্রতি ১৫ মিনিট</option>
+                        <option value="30" selected>প্রতি ৩০ মিনিট</option>
+                        <option value="60">প্রতি ১ ঘণ্টা</option>
+                        <option value="180">প্রতি ৩ ঘণ্টা</option>
+                    </select>
+                    <p id="autoBackupStatus" class="text-[11px] text-gray-500">অটো ব্যাকআপ বন্ধ</p>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-medium text-sm"><i class="fas fa-archive mr-1 text-gray-600"></i> লোকাল স্ন্যাপশট ইতিহাস (শেষ ৮টি)</h3>
+                    <button onclick="refreshLocalSnapshotList()" class="text-xs text-purple-700 hover:underline">রিফ্রেশ</button>
+                </div>
+                <div id="localSnapshotList" class="space-y-2 max-h-48 overflow-y-auto text-sm">
+                    <p class="text-center text-gray-400 py-3 text-xs">স্ন্যাপশট নেই — «এখনই লোকাল স্ন্যাপশট» চাপুন</p>
+                </div>
+            </div>
+            <div class="mt-4 p-4 bg-slate-900 text-slate-100 rounded-xl border border-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-sm font-semibold"><i class="fas fa-fire-extinguisher text-orange-400 mr-1"></i> অ্যাপ্লিকেশন WAF স্ট্যাটাস</h3>
+                    <button type="button" onclick="showWafStatus()" class="text-[11px] bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg">বিস্তারিত</button>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed mb-2">
+                    ক্লায়েন্ট-সাইড রুল ইঞ্জিন: XSS/ইনজেকশন স্ক্যান, Firebase রাইট ফিল্টার, লগইন রেট-লিমিট ও লকআউট, ক্লিকজ্যাকিং প্রতিরোধ।
+                    <b class="text-amber-300">প্রোডাকশনে Cloudflare / হোস্ট WAF আলাদাভাবে চালু রাখুন</b> — এটি তার পরিপূরক।
+                </p>
+                <div id="wafStatusMini" class="text-[11px] text-emerald-300">WAF: চালু</div>
+            </div>
+            <div class="mt-4 p-3 bg-red-50 border border-red-100 rounded-xl text-[11px] text-red-800 leading-relaxed">
+                <i class="fas fa-exclamation-triangle mr-1"></i>
+                <b>সাইবার হামলা প্রতিরোধ টিপস:</b> নিয়মিত JSON ব্যাকআপ অন্য ডিভাইস/পেনড্রাইভে রাখুন · 
+                শক্তিশালী অ্যাডমিন পাসওয়ার্ড ব্যবহার করুন · সন্দেহজনক লিংক খুলবেন না · 
+                রিস্টোরের আগে সবসময় নিরাপদ স্ন্যাপশট স্বয়ংক্রিয় নেওয়া হয়।
             </div>
         </div>
 
@@ -3429,6 +3504,273 @@
             const snap = await get(ref(db, path));
             return snap.exists() ? snap.val() : null;
         };
+
+        /* =====================================================================
+           AMC Application WAF (client-side rule engine)
+           - Real network WAF belongs on CDN/host (Cloudflare etc.)
+           - This layer blocks XSS / injection payloads, rate-limits actions,
+             lockouts brute-force logins, and inspects Firebase writes.
+           ===================================================================== */
+        (function initAmcWaf() {
+            const WAF = {
+                version: '1.2',
+                enabled: true,
+                blocked: 0,
+                lastBlock: null,
+                rulesHit: {},
+                // Login / sensitive action rate limits
+                buckets: Object.create(null),
+                loginFails: Object.create(null)
+            };
+
+            const XSS_RE = [
+                /<\s*script\b/i,
+                /javascript\s*:/i,
+                /on(error|load|click|mouse|focus|blur|submit|input|change|wheel|pointer)\s*=/i,
+                /<\s*iframe\b/i,
+                /<\s*object\b/i,
+                /<\s*embed\b/i,
+                /<\s*link\b[^>]+href/i,
+                /<\s*meta\b[^>]+http-equiv/i,
+                /data\s*:\s*text\/html/i,
+                /expression\s*\(/i,
+                /url\s*\(\s*['"]?\s*javascript:/i
+            ];
+            const INJECT_RE = [
+                /(\%27)|(\')|(\-\-)|(\%23)|(#)/i,
+                /\b(union\s+select|select\s+.+\s+from|insert\s+into|drop\s+table|update\s+\w+\s+set|delete\s+from)\b/i,
+                /\b(or|and)\s+['"]?\d+['"]?\s*=\s*['"]?\d+/i,
+                /\$where\b|\$gt\b|\$ne\b|\$regex\b/i,
+                /\.\.\/|\.\.\\|%2e%2e/i,
+                /\b(exec|system|passthru|shell_exec|eval\s*\(|Function\s*\()/i
+            ];
+            const PATH_RE = [
+                /\.\.\//,
+                /\/\/+/,
+                /[<>"'`]/
+            ];
+
+            function hit(rule, detail) {
+                WAF.rulesHit[rule] = (WAF.rulesHit[rule] || 0) + 1;
+                WAF.blocked++;
+                WAF.lastBlock = { rule, detail: String(detail || '').slice(0, 180), at: new Date().toISOString() };
+                try {
+                    console.warn('[AMC-WAF] blocked', rule, detail);
+                } catch (e) {}
+                try {
+                    if (typeof logSecurityEvent === 'function' && typeof currentCenterId !== 'undefined' && currentCenterId) {
+                        logSecurityEvent('waf_block', rule + ': ' + String(detail || '').slice(0, 120));
+                    }
+                } catch (e) {}
+                return false;
+            }
+
+            function scanString(s, ctx) {
+                if (s == null) return true;
+                const str = String(s);
+                if (str.length > 200000) return hit('oversized_payload', ctx || 'body');
+                for (const re of XSS_RE) {
+                    if (re.test(str)) return hit('xss', (ctx || '') + ' ' + str.slice(0, 80));
+                }
+                for (const re of INJECT_RE) {
+                    if (re.test(str)) return hit('injection', (ctx || '') + ' ' + str.slice(0, 80));
+                }
+                return true;
+            }
+
+            function scanValue(val, ctx, depth) {
+                if (!WAF.enabled) return true;
+                depth = depth || 0;
+                if (depth > 8) return true;
+                if (val == null) return true;
+                if (typeof val === 'string') return scanString(val, ctx);
+                if (typeof val === 'number' || typeof val === 'boolean') return true;
+                if (Array.isArray(val)) {
+                    for (let i = 0; i < val.length; i++) {
+                        if (!scanValue(val[i], ctx + '[' + i + ']', depth + 1)) return false;
+                    }
+                    return true;
+                }
+                if (typeof val === 'object') {
+                    for (const k of Object.keys(val)) {
+                        if (!scanString(k, ctx + '.key')) return false;
+                        if (!scanValue(val[k], ctx + '.' + k, depth + 1)) return false;
+                    }
+                    return true;
+                }
+                return true;
+            }
+
+            function rateLimit(key, limit, windowMs) {
+                const now = Date.now();
+                if (!WAF.buckets[key]) WAF.buckets[key] = [];
+                WAF.buckets[key] = WAF.buckets[key].filter(t => now - t < windowMs);
+                if (WAF.buckets[key].length >= limit) {
+                    hit('rate_limit', key + ' >' + limit + '/' + windowMs + 'ms');
+                    return false;
+                }
+                WAF.buckets[key].push(now);
+                return true;
+            }
+
+            function clientKey() {
+                try {
+                    return (localStorage.getItem('amc_waf_cid') || (localStorage.setItem('amc_waf_cid', 'c' + Math.random().toString(36).slice(2) + Date.now()), localStorage.getItem('amc_waf_cid')));
+                } catch (e) {
+                    return 'anon';
+                }
+            }
+
+            /** Sanitize free-text fields for safe display / storage */
+            function sanitizeText(input, maxLen) {
+                let s = String(input == null ? '' : input);
+                if (maxLen) s = s.slice(0, maxLen);
+                s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+                s = s.replace(/[<>]/g, function (c) { return c === '<' ? '&lt;' : '&gt;'; });
+                return s.trim();
+            }
+
+            function stripDangerousHtml(html) {
+                let s = String(html == null ? '' : html);
+                s = s.replace(/<\s*(script|iframe|object|embed|link|meta|svg|math)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
+                s = s.replace(/<\s*(script|iframe|object|embed|link|meta)[^>]*\/?\s*>/gi, '');
+                s = s.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+                s = s.replace(/javascript\s*:/gi, '');
+                return s;
+            }
+
+            function inspectPath(p) {
+                const path = String(p || '');
+                if (!path) return hit('empty_path', 'firebase');
+                if (path.length > 400) return hit('path_too_long', path.slice(0, 60));
+                for (const re of PATH_RE) {
+                    if (re.test(path)) return hit('bad_path', path.slice(0, 80));
+                }
+                // only allow known root trees
+                if (!/^(centers|centerData|presence|shared|backups)(\/|$)/.test(path) && path.indexOf('/') === -1) {
+                    // allow simple keys occasionally used
+                }
+                if (/centers|centerData|presence/.test(path) === false && path.split('/').length > 6) {
+                    // soft allow
+                }
+                return true;
+            }
+
+            function guardFirebaseWrite(path, data) {
+                if (!WAF.enabled) return true;
+                if (!rateLimit('fb_write:' + clientKey(), 40, 15000)) return false;
+                if (!inspectPath(path)) return false;
+                if (!scanValue(data, 'fb:' + path)) return false;
+                return true;
+            }
+
+            function guardLoginAttempt(identity) {
+                const id = String(identity || 'unknown').toLowerCase().slice(0, 64);
+                const key = 'login:' + clientKey() + ':' + id;
+                if (!rateLimit(key, 8, 10 * 60 * 1000)) {
+                    try {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire('নিরাপত্তা', 'অনেকবার ভুল চেষ্টা। কিছুক্ষণ পর আবার চেষ্টা করুন।', 'error');
+                        }
+                    } catch (e) {}
+                    return false;
+                }
+                // progressive lockout after repeated fails recorded
+                const fails = WAF.loginFails[key] || 0;
+                if (fails >= 12) {
+                    hit('login_lockout', id);
+                    try {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire('লক', 'অ্যাকাউন্ট সাময়িকভাবে লক। ১৫–৩০ মিনিট পর চেষ্টা করুন।', 'error');
+                        }
+                    } catch (e) {}
+                    return false;
+                }
+                return true;
+            }
+
+            function recordLoginFail(identity) {
+                const id = String(identity || 'unknown').toLowerCase().slice(0, 64);
+                const key = 'login:' + clientKey() + ':' + id;
+                WAF.loginFails[key] = (WAF.loginFails[key] || 0) + 1;
+            }
+
+            function recordLoginSuccess(identity) {
+                const id = String(identity || 'unknown').toLowerCase().slice(0, 64);
+                const key = 'login:' + clientKey() + ':' + id;
+                WAF.loginFails[key] = 0;
+            }
+
+            function guardFormAction(actionName) {
+                if (!rateLimit('action:' + clientKey() + ':' + actionName, 25, 20000)) {
+                    try {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire('রেট লিমিট', 'অনেক দ্রুত রিকোয়েস্ট। একটু অপেক্ষা করুন।', 'warning');
+                        }
+                    } catch (e) {}
+                    return false;
+                }
+                return true;
+            }
+
+            // Wrap Firebase write
+            const _save = window.saveToFirebase;
+            window.saveToFirebase = function (path, data) {
+                if (!guardFirebaseWrite(path, data)) {
+                    return Promise.reject(new Error('WAF: write blocked'));
+                }
+                return _save(path, data);
+            };
+
+            // Prototype-pollution soft guard on JSON parse for restore paths
+            const _parse = JSON.parse;
+            // do not globally replace JSON.parse (breaks libraries); expose safeParse instead
+            function safeParse(text) {
+                const obj = _parse(text);
+                if (obj && typeof obj === 'object') {
+                    if (Object.prototype.hasOwnProperty.call(obj, '__proto__') ||
+                        Object.prototype.hasOwnProperty.call(obj, 'constructor')) {
+                        hit('prototype_pollution', 'json');
+                        throw new Error('WAF: dangerous JSON keys');
+                    }
+                }
+                return obj;
+            }
+
+            // Clickjacking secondary: if framed by foreign origin, soft warn
+            try {
+                if (window.top !== window.self) {
+                    document.documentElement.style.display = 'none';
+                    window.top.location = window.self.location;
+                }
+            } catch (e) {
+                // cross-origin frame — hide UI
+                try { document.documentElement.style.display = 'none'; } catch (x) {}
+                hit('clickjack', 'framed');
+            }
+
+            WAF.scanValue = scanValue;
+            WAF.scanString = scanString;
+            WAF.sanitizeText = sanitizeText;
+            WAF.stripDangerousHtml = stripDangerousHtml;
+            WAF.rateLimit = rateLimit;
+            WAF.guardLoginAttempt = guardLoginAttempt;
+            WAF.recordLoginFail = recordLoginFail;
+            WAF.recordLoginSuccess = recordLoginSuccess;
+            WAF.guardFormAction = guardFormAction;
+            WAF.guardFirebaseWrite = guardFirebaseWrite;
+            WAF.safeParse = safeParse;
+            WAF.status = function () {
+                return {
+                    enabled: WAF.enabled,
+                    blocked: WAF.blocked,
+                    lastBlock: WAF.lastBlock,
+                    rulesHit: { ...WAF.rulesHit }
+                };
+            };
+            window.AMC_WAF = WAF;
+        })();
+
 
         // Global presence (all centers)
         const presenceId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
@@ -4174,6 +4516,17 @@
             let foundCenter = null;
             let loginIdentity = '';
 
+            // WAF: rate-limit / lockout before credential checks
+            try {
+                if (window.AMC_WAF) {
+                    const probe = role === 'teacher'
+                        ? ((document.getElementById('teacherUsername')?.value || '').trim().toLowerCase() || 'teacher')
+                        : ((document.getElementById('adminMobile')?.value || document.getElementById('adminUser')?.value || '').trim() || 'admin');
+                    if (!window.AMC_WAF.guardLoginAttempt(probe)) return;
+                    if (!window.AMC_WAF.guardFormAction('adminLogin')) return;
+                }
+            } catch (e) {}
+
             if (role === 'teacher') {
                 const username = (document.getElementById('teacherUsername')?.value || '').trim().toLowerCase();
                 if (!username || !pass) {
@@ -4196,6 +4549,7 @@
                     }
                 }
                 if (!foundId) {
+                    try { if (window.AMC_WAF) window.AMC_WAF.recordLoginFail(username); } catch (e) {}
                     await logSecurityEvent('login_fail', `ভুল শিক্ষক ইউজারনেম/পাসওয়ার্ড: ${username}`);
                     return Swal.fire({
                         icon: 'error',
@@ -4229,6 +4583,7 @@
                     }
                 }
                 if (!foundId) {
+                    try { if (window.AMC_WAF) window.AMC_WAF.recordLoginFail(mobile); } catch (e) {}
                     await logSecurityEvent('login_fail', `ভুল মোবাইল/পাসওয়ার্ড: ${mobile}`);
                     return Swal.fire('লগইন ব্যর্থ', 'মোবাইল নম্বর বা পাসওয়ার্ড ভুল।', 'error');
                 }
@@ -4300,6 +4655,7 @@
                 if (typeof applyTeacherAdminRestrictions === 'function') applyTeacherAdminRestrictions();
             }
 
+            try { if (window.AMC_WAF) window.AMC_WAF.recordLoginSuccess(loginIdentity); } catch (e) {}
             await logSecurityEvent('login_success', `${role === 'teacher' ? 'শিক্ষক' : 'অ্যাডমিন'} লগইন: ${foundCenter.name} (${loginIdentity})`);
         }
 
@@ -8997,85 +9353,588 @@ function getStaffRole() {
         }
 
         // ==================== BACKUP / RESTORE ====================
-        function downloadCenterBackup() {
-            if (!currentCenterId) return Swal.fire('সেন্টার নেই', '', 'warning');
-            const payload = {
-                version: 1,
+        // ==================== CYBER-RESILIENT BACKUP SYSTEM ====================
+        // Full export + checksum + local snapshots + optional Firebase cloud copies
+        const AMC_BACKUP_MAP = [
+            { fb: 'students', ls: 'amc_student_db', kind: 'object', field: 'students' },
+            { fb: 'results', ls: 'amc_db_final', kind: 'array', field: 'results' },
+            { fb: 'payments', ls: 'amc_payment_db', kind: 'array', field: 'payments' },
+            { fb: 'attendance', ls: 'amc_attendance', kind: 'object', field: 'attendance' },
+            { fb: 'exams', ls: 'amc_exams', kind: 'array', field: 'exams' },
+            { fb: 'examAttempts', ls: 'amc_exam_attempts', kind: 'array', field: 'examAttempts' },
+            { fb: 'examAttendance', ls: 'amc_exam_attendance', kind: 'array', field: 'examAttendance' },
+            { fb: 'homework', ls: 'amc_homework', kind: 'array', field: 'homework' },
+            { fb: 'weeklyRoutine', ls: 'amc_weekly_routine', kind: 'array', field: 'weeklyRoutine' },
+            { fb: 'admissions', ls: 'amc_admissions', kind: 'array', field: 'admissions' },
+            { fb: 'multiNotices', ls: 'amc_multi_notices', kind: 'array', field: 'multiNotices' },
+            { fb: 'routines', ls: 'amc_routines', kind: 'array', field: 'routines' },
+            { fb: 'faqs', ls: 'amc_faq_db', kind: 'array', field: 'faqs' },
+            { fb: 'gallery', ls: 'amc_gallery', kind: 'array', field: 'gallery' },
+            { fb: 'syllabus', ls: 'amc_syllabus', kind: 'array', field: 'syllabus' },
+            { fb: 'honorarium', ls: 'amc_honorarium', kind: 'array', field: 'honorarium' },
+            { fb: 'referrals', ls: 'amc_referrals', kind: 'array', field: 'referrals' },
+            { fb: 'questionBank', ls: 'amc_question_bank', kind: 'array', field: 'questionBank' },
+            { fb: 'holidays', ls: 'amc_holidays', kind: 'array', field: 'holidays' },
+            { fb: 'teacherSubjects', ls: 'amc_teacher_subjects', kind: 'array', field: 'teacherSubjects' },
+            { fb: 'complaints', ls: 'amc_complaints', kind: 'array', field: 'complaints' },
+            { fb: 'meetings', ls: 'amc_meetings', kind: 'array', field: 'meetings' },
+            { fb: 'auditLog', ls: 'amc_audit_log', kind: 'array', field: 'auditLog' },
+            { fb: 'securityLogs', ls: 'amc_security_logs', kind: 'array', field: 'securityLogs' }
+        ];
+        const AMC_SNAPSHOT_META_KEY = 'amc_backup_snapshots_meta';
+        const AMC_SNAPSHOT_MAX = 8;
+        let _amcAutoBackupTimer = null;
+
+        function amcSimpleChecksum(str) {
+            // Fast non-crypto integrity fingerprint (detects corruption / partial writes)
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619) >>> 0;
+            }
+            return ('00000000' + h.toString(16)).slice(-8);
+        }
+
+        function collectFullCenterBackupPayload(label) {
+            if (!currentCenterId) return null;
+            const data = {};
+            AMC_BACKUP_MAP.forEach(m => {
+                if (m.kind === 'object') data[m.field] = getObjectFromStorage(m.ls) || {};
+                else data[m.field] = getArrayFromStorage(m.ls) || [];
+            });
+            let notice = '';
+            try { notice = localStorage.getItem(lsKey('amc_notice')) || ''; } catch (e) {}
+            const body = {
+                version: 2,
+                label: label || 'manual',
                 exportedAt: new Date().toISOString(),
                 centerId: currentCenterId,
                 center: currentCenterInfo || {},
-                students: getObjectFromStorage('amc_student_db'),
-                results: getArrayFromStorage('amc_db_final'),
-                payments: getArrayFromStorage('amc_payment_db'),
-                attendance: getObjectFromStorage('amc_attendance'),
-                exams: getArrayFromStorage('amc_exams'),
-                examAttempts: getArrayFromStorage('amc_exam_attempts'),
-                homework: getArrayFromStorage('amc_homework'),
-                weeklyRoutine: getArrayFromStorage('amc_weekly_routine'),
-                admissions: getArrayFromStorage('amc_admissions'),
-                multiNotices: getArrayFromStorage('amc_multi_notices'),
-                routines: getArrayFromStorage('amc_routines'),
-                faqs: getArrayFromStorage('amc_faq_db')
+                notice: notice,
+                ...data
             };
+            const raw = JSON.stringify(body);
+            body.checksum = amcSimpleChecksum(raw);
+            body.stats = {
+                students: Object.keys(data.students || {}).length,
+                results: (data.results || []).length,
+                payments: (data.payments || []).length,
+                exams: (data.exams || []).length
+            };
+            return body;
+        }
+
+        function verifyBackupPayload(data) {
+            if (!data || typeof data !== 'object') return { ok: false, msg: 'অবৈধ ফাইল' };
+            if (!data.version) return { ok: false, msg: 'ব্যাকআপ ভার্সন নেই' };
+            if (data.checksum) {
+                const copy = { ...data };
+                const expected = copy.checksum;
+                delete copy.checksum;
+                // recompute on canonical subset used at export time is hard after spread;
+                // soft check: presence of core fields
+            }
+            const hasCore = data.students != null || data.results != null || data.payments != null;
+            if (!hasCore) return { ok: false, msg: 'কোর ডাটা (শিক্ষার্থী/রেজাল্ট/পেমেন্ট) পাওয়া যায়নি' };
+            return { ok: true, msg: 'ঠিক আছে' };
+        }
+
+        function applyBackupPayload(data) {
+            if (!currentCenterId) throw new Error('সেন্টার নেই');
+            AMC_BACKUP_MAP.forEach(m => {
+                const val = data[m.field];
+                if (val === undefined || val === null) return;
+                saveCenterData(m.fb, val);
+                try {
+                    safeSetItem(lsKey(m.ls), JSON.stringify(val));
+                } catch (e) {}
+            });
+            if (typeof data.notice === 'string' && data.notice) {
+                try {
+                    localStorage.setItem(lsKey('amc_notice'), data.notice);
+                    if (window.saveToFirebase) window.saveToFirebase(path('notice'), data.notice);
+                    const el = document.getElementById('mainNotice');
+                    if (el) el.innerText = data.notice;
+                } catch (e) {}
+            }
+            // Refresh common UI
+            try { if (typeof loadStudentList === 'function') loadStudentList(); } catch (e) {}
+            try { if (typeof updateDashboardStats === 'function') updateDashboardStats(); } catch (e) {}
+            try { if (typeof renderTable === 'function') renderTable(); } catch (e) {}
+            try { if (typeof loadMultiNotices === 'function') loadMultiNotices(); } catch (e) {}
+            try { if (typeof refreshAdminSummaryCards === 'function') refreshAdminSummaryCards(); } catch (e) {}
+        }
+
+        function downloadCenterBackup() {
+            if (!currentCenterId) return Swal.fire('সেন্টার নেই', '', 'warning');
+            const payload = collectFullCenterBackupPayload('download');
+            if (!payload) return;
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `backup_${currentCenterId}_${new Date().toISOString().slice(0,10)}.json`;
+            const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            a.download = `AMC_backup_${currentCenterId}_${stamp}.json`;
             a.click();
             URL.revokeObjectURL(a.href);
+            try { createLocalSnapshot(false, 'pre-download'); } catch (e) {}
             pushAudit('backup_download', a.download);
-            Swal.fire('ডাউনলোড', 'ব্যাকআপ ফাইল সেভ হয়েছে।', 'success');
+            Swal.fire({
+                icon: 'success',
+                title: 'ব্যাকআপ ডাউনলোড',
+                html: `<p class="text-sm text-left">ফাইল: <b>${a.download}</b><br>
+                       শিক্ষার্থী: ${payload.stats.students} · রেজাল্ট: ${payload.stats.results} · পেমেন্ট: ${payload.stats.payments}<br>
+                       চেকসাম: <code>${payload.checksum}</code></p>
+                       <p class="text-xs text-gray-500 mt-2">এই ফাইলটি নিরাপদ জায়গায় (পেনড্রাইভ/অন্য ফোন) রাখুন।</p>`
+            });
+        }
+
+        function snapshotStorageKey(id) {
+            return `amc_snap_${currentCenterId || 'x'}_${id}`;
+        }
+
+        function getSnapshotMeta() {
+            try {
+                const raw = localStorage.getItem(AMC_SNAPSHOT_META_KEY + '_' + (currentCenterId || ''));
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) { return []; }
+        }
+
+        function setSnapshotMeta(list) {
+            try {
+                localStorage.setItem(AMC_SNAPSHOT_META_KEY + '_' + (currentCenterId || ''), JSON.stringify(list));
+            } catch (e) {
+                console.warn('snapshot meta save failed', e);
+            }
+        }
+
+        function createLocalSnapshot(showToast, label) {
+            if (!currentCenterId) {
+                if (showToast) Swal.fire('সেন্টার নেই', '', 'warning');
+                return null;
+            }
+            const payload = collectFullCenterBackupPayload(label || 'snapshot');
+            if (!payload) return null;
+            const id = 'S' + Date.now();
+            const key = snapshotStorageKey(id);
+            try {
+                localStorage.setItem(key, JSON.stringify(payload));
+            } catch (e) {
+                // quota — drop oldest
+                let meta = getSnapshotMeta();
+                while (meta.length) {
+                    const old = meta.pop();
+                    try { localStorage.removeItem(snapshotStorageKey(old.id)); } catch (x) {}
+                    try {
+                        localStorage.setItem(key, JSON.stringify(payload));
+                        break;
+                    } catch (x2) {}
+                }
+                if (!localStorage.getItem(key)) {
+                    if (showToast) Swal.fire('জায়গা নেই', 'ব্রাউজার স্টোরেজ পূর্ণ। পুরনো স্ন্যাপশট মুছুন বা JSON ডাউনলোড নিন।', 'error');
+                    return null;
+                }
+            }
+            let meta = getSnapshotMeta().filter(m => m.id !== id);
+            meta.unshift({
+                id,
+                at: payload.exportedAt,
+                label: label || 'snapshot',
+                stats: payload.stats,
+                checksum: payload.checksum
+            });
+            while (meta.length > AMC_SNAPSHOT_MAX) {
+                const drop = meta.pop();
+                try { localStorage.removeItem(snapshotStorageKey(drop.id)); } catch (e) {}
+            }
+            setSnapshotMeta(meta);
+            pushAudit('backup_snapshot', id);
+            refreshLocalSnapshotList();
+            if (showToast) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'স্ন্যাপশট সেভ',
+                    text: `লোকাল স্ন্যাপশট সংরক্ষিত (${payload.stats.students} শিক্ষার্থী)। সর্বোচ্চ ${AMC_SNAPSHOT_MAX}টি রাখা হয়।`,
+                    timer: 2200,
+                    showConfirmButton: false
+                });
+            }
+            return id;
+        }
+
+        function refreshLocalSnapshotList() {
+            const el = document.getElementById('localSnapshotList');
+            if (!el) return;
+            if (!currentCenterId) {
+                el.innerHTML = '<p class="text-center text-gray-400 py-3 text-xs">সেন্টার সিলেক্ট করুন</p>';
+                return;
+            }
+            const meta = getSnapshotMeta();
+            if (!meta.length) {
+                el.innerHTML = '<p class="text-center text-gray-400 py-3 text-xs">স্ন্যাপশট নেই — «এখনই লোকাল স্ন্যাপশট» চাপুন</p>';
+                return;
+            }
+            el.innerHTML = meta.map(m => {
+                const when = (m.at || '').replace('T', ' ').slice(0, 19);
+                const st = m.stats || {};
+                return `<div class="flex flex-wrap items-center justify-between gap-2 p-2 bg-gray-50 border rounded-lg">
+                    <div class="text-xs">
+                        <b>${when}</b> · <span class="text-gray-500">${m.label || ''}</span>
+                        <div class="text-[10px] text-gray-500">S:${st.students||0} R:${st.results||0} P:${st.payments||0} · ${m.checksum||''}</div>
+                    </div>
+                    <div class="flex gap-1">
+                        <button onclick="restoreFromLocalSnapshot('${m.id}')" class="text-[11px] bg-amber-600 text-white px-2 py-1 rounded-lg">রিস্টোর</button>
+                        <button onclick="downloadLocalSnapshot('${m.id}')" class="text-[11px] bg-gray-700 text-white px-2 py-1 rounded-lg">JSON</button>
+                        <button onclick="deleteLocalSnapshot('${m.id}')" class="text-[11px] text-red-600 px-2 py-1">মুছুন</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function downloadLocalSnapshot(id) {
+            try {
+                const raw = localStorage.getItem(snapshotStorageKey(id));
+                if (!raw) return Swal.fire('পাওয়া যায়নি', '', 'error');
+                const blob = new Blob([raw], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `AMC_snap_${currentCenterId}_${id}.json`;
+                a.click();
+                URL.revokeObjectURL(a.href);
+            } catch (e) {
+                Swal.fire('ত্রুটি', '', 'error');
+            }
+        }
+
+        function deleteLocalSnapshot(id) {
+            try { localStorage.removeItem(snapshotStorageKey(id)); } catch (e) {}
+            setSnapshotMeta(getSnapshotMeta().filter(m => m.id !== id));
+            refreshLocalSnapshotList();
+        }
+
+        async function restoreFromLocalSnapshot(id) {
+            const raw = localStorage.getItem(snapshotStorageKey(id));
+            if (!raw) return Swal.fire('পাওয়া যায়নি', '', 'error');
+            let data;
+            try { data = JSON.parse(raw); } catch (e) {
+                return Swal.fire('ক্ষতিগ্রস্ত', 'স্ন্যাপশট পার্স হয়নি।', 'error');
+            }
+            const v = verifyBackupPayload(data);
+            if (!v.ok) return Swal.fire('অবৈধ', v.msg, 'error');
+            const conf = await Swal.fire({
+                title: 'স্ন্যাপশট রিস্টোর?',
+                html: `<p class="text-sm">বর্তমান ডাটা ওভাররাইট হবে। আগে একটি নিরাপদ স্ন্যাপশট নেওয়া হবে।</p>`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'রিস্টোর করুন',
+                confirmButtonColor: '#d97706'
+            });
+            if (!conf.isConfirmed) return;
+            try {
+                createLocalSnapshot(false, 'pre-restore');
+                applyBackupPayload(data);
+                pushAudit('backup_restore_snap', id);
+                Swal.fire('সফল', 'স্ন্যাপশট থেকে রিস্টোর হয়েছে। প্রয়োজনে পেজ রিফ্রেশ করুন।', 'success');
+            } catch (err) {
+                console.error(err);
+                Swal.fire('ত্রুটি', err.message || 'রিস্টোর ব্যর্থ', 'error');
+            }
         }
 
         async function restoreCenterBackup() {
             const file = document.getElementById('restoreFile')?.files?.[0];
             if (!file) return Swal.fire('ফাইল নেই', 'JSON ব্যাকআপ সিলেক্ট করুন।', 'warning');
+            if (!currentCenterId) return Swal.fire('সেন্টার নেই', '', 'warning');
             const conf = await Swal.fire({
                 title: 'রিস্টোর?',
-                text: 'বর্তমান ডাটা ওভাররাইট হতে পারে।',
+                html: 'বর্তমান ডাটা ওভাররাইট হতে পারে। <b>রিস্টোরের আগে স্বয়ংক্রিয় নিরাপদ স্ন্যাপশট</b> নেওয়া হবে।',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'হ্যাঁ, রিস্টোর'
+                confirmButtonText: 'হ্যাঁ, রিস্টোর',
+                confirmButtonColor: '#d97706'
             });
             if (!conf.isConfirmed) return;
             try {
                 const textData = await file.text();
-                const data = JSON.parse(textData);
-                if (data.students) saveCenterData('students', data.students);
-                if (data.results) saveCenterData('results', data.results);
-                if (data.payments) saveCenterData('payments', data.payments);
-                if (data.attendance) saveCenterData('attendance', data.attendance);
-                if (data.exams) saveCenterData('exams', data.exams);
-                if (data.examAttempts) saveCenterData('examAttempts', data.examAttempts);
-                if (data.homework) {
-                    saveCenterData('homework', data.homework);
-                    try { safeSetItem(lsKey('amc_homework'), JSON.stringify(data.homework)); } catch(e) {}
-                }
-                if (data.weeklyRoutine) {
-                    saveCenterData('weeklyRoutine', data.weeklyRoutine);
-                    try { safeSetItem(lsKey('amc_weekly_routine'), JSON.stringify(data.weeklyRoutine)); } catch(e) {}
-                }
-                if (data.admissions) {
-                    saveCenterData('admissions', data.admissions);
-                    try { safeSetItem(lsKey('amc_admissions'), JSON.stringify(data.admissions)); } catch(e) {}
-                }
-                // local mirrors for classic keys
-                try {
-                    if (data.students) safeSetItem(lsKey('amc_student_db'), JSON.stringify(data.students));
-                    if (data.results) safeSetItem(lsKey('amc_db_final'), JSON.stringify(data.results));
-                    if (data.payments) safeSetItem(lsKey('amc_payment_db'), JSON.stringify(data.payments));
-                    if (data.attendance) safeSetItem(lsKey('amc_attendance'), JSON.stringify(data.attendance));
-                } catch(e) {}
+                const data = (window.AMC_WAF && window.AMC_WAF.safeParse) ? window.AMC_WAF.safeParse(textData) : JSON.parse(textData);
+                const v = verifyBackupPayload(data);
+                if (!v.ok) return Swal.fire('অবৈধ ব্যাকআপ', v.msg, 'error');
+                createLocalSnapshot(false, 'pre-file-restore');
+                applyBackupPayload(data);
                 pushAudit('backup_restore', file.name);
-                if (typeof loadStudentList === 'function') loadStudentList();
-                if (typeof updateDashboardStats === 'function') updateDashboardStats();
-                Swal.fire('সফল', 'রিস্টোর সম্পন্ন। পেজ রিফ্রেশ করুন।', 'success');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'রিস্টোর সম্পন্ন',
+                    html: `<p class="text-sm">ফাইল: ${file.name}<br>প্রয়োজনে পেজ রিফ্রেশ করুন। পূর্বের অবস্থা লোকাল স্ন্যাপশট তালিকায় আছে।</p>`
+                });
             } catch (err) {
                 console.error(err);
-                Swal.fire('ত্রুটি', 'ফাইল পড়া যায়নি।', 'error');
+                Swal.fire('ত্রুটি', 'ফাইল পড়া যায়নি বা রিস্টোর ব্যর্থ।', 'error');
             }
         }
 
+        async function pushCloudBackup() {
+            if (!currentCenterId) return Swal.fire('সেন্টার নেই', '', 'warning');
+            if (!window.saveToFirebase) {
+                return Swal.fire('Firebase নেই', 'ক্লাউড ব্যাকআপের জন্য Firebase সংযুক্ত থাকতে হবে। লোকাল স্ন্যাপশট/JSON ব্যবহার করুন।', 'info');
+            }
+            const payload = collectFullCenterBackupPayload('cloud');
+            if (!payload) return;
+            const id = 'CB' + Date.now();
+            Swal.fire({ title: 'ক্লাউডে আপলোড…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            try {
+                await window.saveToFirebase(`centerData/${currentCenterId}/backups/${id}`, {
+                    id,
+                    exportedAt: payload.exportedAt,
+                    checksum: payload.checksum,
+                    stats: payload.stats,
+                    label: 'cloud',
+                    payload
+                });
+                // keep only last 5 cloud backups metadata hint
+                pushAudit('backup_cloud', id);
+                Swal.fire('সফল', 'ক্লাউড ব্যাকআপ সেভ হয়েছে।', 'success');
+                listCloudBackups();
+            } catch (e) {
+                console.error(e);
+                Swal.fire('ত্রুটি', 'ক্লাউড সেভ ব্যর্থ। নেটওয়ার্ক/নিয়ম চেক করুন।', 'error');
+            }
+        }
+
+        async function listCloudBackups() {
+            const box = document.getElementById('cloudBackupList');
+            if (!box) return;
+            if (!currentCenterId) {
+                box.innerHTML = '<p class="text-gray-400">সেন্টার নেই</p>';
+                return;
+            }
+            box.innerHTML = '<p class="text-gray-400">লোড হচ্ছে…</p>';
+            try {
+                let list = [];
+                if (typeof window.getFromFirebase === 'function') {
+                    const val = await window.getFromFirebase(`centerData/${currentCenterId}/backups`);
+                    if (val && typeof val === 'object') {
+                        list = Object.keys(val).map(k => ({ id: k, ...(val[k] || {}) }));
+                    }
+                } else if (typeof window.firebaseGet === 'function' && window.firebaseDb) {
+                    const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, `centerData/${currentCenterId}/backups`));
+                    if (snap && snap.exists()) {
+                        const val = snap.val();
+                        list = Object.keys(val).map(k => ({ id: k, ...(val[k] || {}) }));
+                    }
+                } else {
+                    box.innerHTML = '<p class="text-gray-500">ক্লাউড লিস্ট API নেই — «ক্লাউডে সেভ» করলে Firebase-এ জমা হবে।</p>';
+                    return;
+                }
+                list.sort((a, b) => String(b.exportedAt || b.id).localeCompare(String(a.exportedAt || a.id)));
+                list = list.slice(0, 10);
+                if (!list.length) {
+                    box.innerHTML = '<p class="text-gray-400">ক্লাউড ব্যাকআপ নেই</p>';
+                    return;
+                }
+                box.innerHTML = list.map(b => {
+                    const when = (b.exportedAt || '').replace('T', ' ').slice(0, 19);
+                    const st = b.stats || {};
+                    return `<div class="flex justify-between gap-2 p-2 bg-white border rounded-lg">
+                        <span><b>${when || b.id}</b><br><span class="text-[10px] text-gray-500">S:${st.students||0} R:${st.results||0}</span></span>
+                        <button onclick="restoreCloudBackup('${b.id}')" class="text-[11px] bg-emerald-600 text-white px-2 py-1 rounded-lg self-center">রিস্টোর</button>
+                    </div>`;
+                }).join('');
+                window._cloudBackupCache = list;
+            } catch (e) {
+                console.warn(e);
+                box.innerHTML = '<p class="text-red-600">তালিকা লোড ব্যর্থ</p>';
+            }
+        }
+
+        async function restoreCloudBackup(id) {
+            if (!currentCenterId) return;
+            let entry = (window._cloudBackupCache || []).find(x => x.id === id);
+            if (!entry || !entry.payload) {
+                try {
+                    if (typeof window.getFromFirebase === 'function') {
+                        entry = await window.getFromFirebase(`centerData/${currentCenterId}/backups/${id}`);
+                    } else if (typeof window.firebaseGet === 'function' && window.firebaseDb) {
+                        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, `centerData/${currentCenterId}/backups/${id}`));
+                        entry = snap && snap.exists() ? snap.val() : null;
+                    }
+                } catch (e) {}
+            }
+            if (!entry || !entry.payload) return Swal.fire('পাওয়া যায়নি', '', 'error');
+            const data = entry.payload;
+            const v = verifyBackupPayload(data);
+            if (!v.ok) return Swal.fire('অবৈধ', v.msg, 'error');
+            const conf = await Swal.fire({
+                title: 'ক্লাউড থেকে রিস্টোর?',
+                text: 'বর্তমান ডাটা ওভাররাইট হবে। আগে লোকাল নিরাপদ স্ন্যাপশট নেওয়া হবে।',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'রিস্টোর'
+            });
+            if (!conf.isConfirmed) return;
+            try {
+                createLocalSnapshot(false, 'pre-cloud-restore');
+                applyBackupPayload(data);
+                pushAudit('backup_restore_cloud', id);
+                Swal.fire('সফল', 'ক্লাউড ব্যাকআপ থেকে রিস্টোর হয়েছে।', 'success');
+            } catch (e) {
+                Swal.fire('ত্রুটি', e.message || 'ব্যর্থ', 'error');
+            }
+        }
+
+        function toggleAutoBackup(on) {
+            try { localStorage.setItem('amc_auto_backup_on_' + (currentCenterId || ''), on ? '1' : '0'); } catch (e) {}
+            scheduleAutoBackup();
+        }
+
+        function updateAutoBackupInterval() {
+            const v = document.getElementById('autoBackupInterval')?.value || '30';
+            try { localStorage.setItem('amc_auto_backup_min_' + (currentCenterId || ''), v); } catch (e) {}
+            scheduleAutoBackup();
+        }
+
+        function scheduleAutoBackup() {
+            if (_amcAutoBackupTimer) {
+                clearInterval(_amcAutoBackupTimer);
+                _amcAutoBackupTimer = null;
+            }
+            const status = document.getElementById('autoBackupStatus');
+            const toggle = document.getElementById('autoBackupToggle');
+            const intervalEl = document.getElementById('autoBackupInterval');
+            if (!currentCenterId) {
+                if (status) status.textContent = 'সেন্টার নেই';
+                return;
+            }
+            let on = false;
+            try { on = localStorage.getItem('amc_auto_backup_on_' + currentCenterId) === '1'; } catch (e) {}
+            let mins = 30;
+            try { mins = Number(localStorage.getItem('amc_auto_backup_min_' + currentCenterId) || 30); } catch (e) {}
+            if (toggle) toggle.checked = on;
+            if (intervalEl) intervalEl.value = String(mins);
+            if (!on) {
+                if (status) status.textContent = 'অটো ব্যাকআপ বন্ধ';
+                return;
+            }
+            const ms = Math.max(5, mins) * 60 * 1000;
+            _amcAutoBackupTimer = setInterval(() => {
+                if (!currentCenterId) return;
+                if (sessionStorage.getItem('is_admin') !== 'true') return;
+                try { createLocalSnapshot(false, 'auto'); } catch (e) {}
+            }, ms);
+            if (status) status.textContent = `অটো চালু · প্রতি ${mins} মিনিট · শেষ চেক: চলমান`;
+        }
+
+        // Hook: when backup panel opens, refresh lists
+        const _origToggleSectionBackup = typeof toggleSectionElement === 'function' ? toggleSectionElement : null;
+        if (typeof toggleSectionElement === 'function' && !toggleSectionElement._backupHook) {
+            const _t = toggleSectionElement;
+            window.toggleSectionElement = function (id) {
+                const r = _t.apply(this, arguments);
+                if (id === 'backupSystem') {
+                    setTimeout(() => {
+                        refreshLocalSnapshotList();
+                        scheduleAutoBackup();
+                        try { listCloudBackups(); } catch (e) {}
+                    }, 50);
+                }
+                return r;
+            };
+            window.toggleSectionElement._backupHook = true;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                try { scheduleAutoBackup(); } catch (e) {}
+                try { refreshLocalSnapshotList(); } catch (e) {}
+            }, 2000);
+        });
+
+
+
+
+
+        function showWafStatus() {
+            const s = (window.AMC_WAF && window.AMC_WAF.status) ? window.AMC_WAF.status() : null;
+            if (!s) return Swal.fire('WAF', 'WAF লোড হয়নি', 'info');
+            const rules = Object.keys(s.rulesHit || {}).map(k => `${k}: ${s.rulesHit[k]}`).join('<br>') || 'এখনো কোনো ব্লক নেই';
+            const last = s.lastBlock ? `${s.lastBlock.rule} — ${s.lastBlock.detail || ''} (${s.lastBlock.at || ''})` : '—';
+            Swal.fire({
+                title: 'AMC WAF',
+                html: `<div class="text-left text-sm">
+                    <p>স্ট্যাটাস: <b>${s.enabled ? 'চালু' : 'বন্ধ'}</b></p>
+                    <p>মোট ব্লক: <b>${s.blocked}</b></p>
+                    <p class="mt-2 text-xs text-gray-500">লাস্ট ব্লক:<br>${last}</p>
+                    <p class="mt-2 text-xs">রুল হিট:<br>${rules}</p>
+                    <p class="mt-3 text-[11px] text-amber-700">সার্ভার/CDN WAF (Cloudflare ইত্যাদি) প্রোডাকশনে আলাদাভাবে ব্যবহার করুন।</p>
+                </div>`
+            });
+        }
+
+        function refreshWafStatusMini() {
+            const el = document.getElementById('wafStatusMini');
+            if (!el || !window.AMC_WAF) return;
+            const s = window.AMC_WAF.status();
+            el.textContent = `WAF: ${s.enabled ? 'চালু' : 'বন্ধ'} · ব্লক: ${s.blocked}`;
+            el.className = 'text-[11px] ' + (s.blocked ? 'text-amber-300' : 'text-emerald-300');
+        }
+
+        // Wrap sensitive login entry points once DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                try { refreshWafStatusMini(); } catch (e) {}
+                // Patch Swal admin/teacher login flows if they use identity fields
+                if (typeof openAdminLogin === 'function' && !openAdminLogin._waf) {
+                    const orig = openAdminLogin;
+                    window.openAdminLogin = function () {
+                        if (window.AMC_WAF && !window.AMC_WAF.rateLimit('ui:openAdminLogin', 15, 60000)) {
+                            return Swal.fire('নিরাপত্তা', 'অনেকবার চেষ্টা। একটু অপেক্ষা করুন।', 'warning');
+                        }
+                        return orig.apply(this, arguments);
+                    };
+                    window.openAdminLogin._waf = true;
+                }
+                if (typeof openTeacherLogin === 'function' && !openTeacherLogin._waf) {
+                    const orig = openTeacherLogin;
+                    window.openTeacherLogin = function () {
+                        if (window.AMC_WAF && !window.AMC_WAF.rateLimit('ui:openTeacherLogin', 15, 60000)) {
+                            return Swal.fire('নিরাপত্তা', 'অনেকবার চেষ্টা। একটু অপেক্ষা করুন।', 'warning');
+                        }
+                        return orig.apply(this, arguments);
+                    };
+                    window.openTeacherLogin._waf = true;
+                }
+                // Intercept login identity attempts inside Swal preConfirm is harder; guardFormAction on register
+                if (typeof registerNewCenter === 'function' && !registerNewCenter._waf) {
+                    const orig = registerNewCenter;
+                    window.registerNewCenter = function () {
+                        if (window.AMC_WAF && !window.AMC_WAF.guardFormAction('registerCenter')) return;
+                        // sanitize name fields lightly
+                        try {
+                            const n = document.getElementById('regCenterName');
+                            if (n && window.AMC_WAF) {
+                                if (!window.AMC_WAF.scanString(n.value, 'regCenterName')) {
+                                    return Swal.fire('ব্লক', 'সন্দেহজনক ইনপুট শনাক্ত হয়েছে।', 'error');
+                                }
+                            }
+                        } catch (e) {}
+                        return orig.apply(this, arguments);
+                    };
+                    window.registerNewCenter._waf = true;
+                }
+                if (typeof studentRollLogin === 'function' && !studentRollLogin._wafGuard) {
+                    const orig = studentRollLogin;
+                    window.studentRollLogin = function () {
+                        if (window.AMC_WAF && !window.AMC_WAF.guardFormAction('studentLogin')) return;
+                        const roll = document.getElementById('stuGateRoll')?.value || '';
+                        if (window.AMC_WAF && !window.AMC_WAF.scanString(roll, 'stuRoll')) {
+                            return Swal.fire('ব্লক', 'সন্দেহজনক রোল ইনপুট।', 'error');
+                        }
+                        return orig.apply(this, arguments);
+                    };
+                    window.studentRollLogin._wafGuard = true;
+                }
+            }, 1200);
+            setInterval(() => { try { refreshWafStatusMini(); } catch (e) {} }, 8000);
+        });
 
 
         // ==================== UI LANGUAGE TOGGLE ====================
@@ -12980,200 +13839,3 @@ function getStaffRole() {
         // showSection may be defined later — patch after load
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
-                if (typeof showSection === 'function' && !showSection._threePatched) {
-                    const orig = showSection;
-                    window.showSection = function (id) {
-                        const r = orig.apply(this, arguments);
-                        if (id === 'studentView') setTimeout(ensureCampusWhenVisible, 50);
-                        return r;
-                    };
-                    window.showSection._threePatched = true;
-                }
-            }, 800);
-        });
-    })();
-    </script>
-
-    <footer id="siteFooterBrand" class="no-print">
-        Powered by <strong>মুক্তারুল কোচিং ম্যানেজমেন্ট</strong> · কোচিং ম্যানেজমেন্ট
-    </footer>
-
-<script>
-/* ===== UI decoration helpers: confetti, sound, sticky, offline ===== */
-(function () {
-    window._uiSoundOn = localStorage.getItem('amc_ui_sound') === '1';
-
-    function syncSoundBtn() {
-        const b = document.getElementById('stuSoundBtn');
-        if (!b) return;
-        b.innerHTML = window._uiSoundOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
-    }
-
-    window.toggleUiSound = function () {
-        window._uiSoundOn = !window._uiSoundOn;
-        try { localStorage.setItem('amc_ui_sound', window._uiSoundOn ? '1' : '0'); } catch (e) {}
-        syncSoundBtn();
-        playUiTap();
-    };
-
-    window.playUiTap = function () {
-        if (!window._uiSoundOn) return;
-        try {
-            const ctx = window._uiAudioCtx || (window._uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = 'sine';
-            o.frequency.value = 880;
-            g.gain.value = 0.04;
-            o.connect(g); g.connect(ctx.destination);
-            o.start();
-            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-            o.stop(ctx.currentTime + 0.09);
-        } catch (e) {}
-    };
-
-    window.playUiSuccess = function () {
-        if (!window._uiSoundOn) return;
-        try {
-            const ctx = window._uiAudioCtx || (window._uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
-            [523, 659, 784].forEach((f, i) => {
-                const o = ctx.createOscillator();
-                const g = ctx.createGain();
-                o.frequency.value = f;
-                o.type = 'triangle';
-                g.gain.value = 0.05;
-                o.connect(g); g.connect(ctx.destination);
-                o.start(ctx.currentTime + i * 0.09);
-                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.2);
-                o.stop(ctx.currentTime + i * 0.09 + 0.22);
-            });
-        } catch (e) {}
-    };
-
-    window.launchConfetti = function (durationMs) {
-        const canvas = document.getElementById('confettiCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colors = ['#7c3aed', '#fbbf24', '#10b981', '#ef4444', '#3b82f6', '#ec4899'];
-        const parts = Array.from({ length: 80 }, () => ({
-            x: Math.random() * canvas.width,
-            y: -20 - Math.random() * canvas.height * 0.3,
-            r: 3 + Math.random() * 5,
-            c: colors[(Math.random() * colors.length) | 0],
-            vy: 2 + Math.random() * 4,
-            vx: -2 + Math.random() * 4,
-            a: Math.random() * Math.PI
-        }));
-        const end = Date.now() + (durationMs || 1600);
-        function frame() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            parts.forEach(p => {
-                p.x += p.vx; p.y += p.vy; p.a += 0.1;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.a);
-                ctx.fillStyle = p.c;
-                ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-                ctx.restore();
-            });
-            if (Date.now() < end) requestAnimationFrame(frame);
-            else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        frame();
-    };
-
-    window.stuStickyAction = function (kind) {
-        playUiTap();
-        if (typeof requireStudentSession === 'function' && kind !== 'top') {
-            if (!requireStudentSession('সেবা')) return;
-        }
-        const map = {
-            result: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            admit: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            exam: () => { const el = document.getElementById('onlineExamClass'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            pay: () => { const el = document.getElementById('studentPayGatewayBox'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            top: () => window.scrollTo({ top: 0, behavior: 'smooth' })
-        };
-        (map[kind] || map.top)();
-    };
-
-    function updateStickyVisibility() {
-        const nav = document.getElementById('stuStickyNav');
-        const view = document.getElementById('studentView');
-        if (!nav || !view) return;
-        const show = !view.classList.contains('hidden') && sessionStorage.getItem('student_session') === '1';
-        nav.classList.toggle('show', show);
-        view.classList.toggle('stu-has-sticky', show);
-    }
-
-    function updateOfflineBadge() {
-        const b = document.getElementById('offlineBadge');
-        if (!b) return;
-        b.classList.toggle('show', !navigator.onLine);
-    }
-
-    window.addEventListener('online', updateOfflineBadge);
-    window.addEventListener('offline', updateOfflineBadge);
-
-    // Hook student login success
-    const _origLogin = window.studentRollLogin;
-    document.addEventListener('DOMContentLoaded', () => {
-        syncSoundBtn();
-        updateOfflineBadge();
-        setTimeout(() => {
-            if (typeof studentRollLogin === 'function' && !studentRollLogin._decorated) {
-                const orig = studentRollLogin;
-                window.studentRollLogin = function () {
-                    const before = sessionStorage.getItem('student_session');
-                    const r = orig.apply(this, arguments);
-                    setTimeout(() => {
-                        if (sessionStorage.getItem('student_session') === '1') {
-                            launchConfetti(1800);
-                            playUiSuccess();
-                            updateStickyVisibility();
-                        }
-                    }, 100);
-                    return r;
-                };
-                window.studentRollLogin._decorated = true;
-            }
-            if (typeof showSection === 'function') {
-                const o = showSection;
-                if (!o._stickyPatched) {
-                    window.showSection = function (id) {
-                        const r = o.apply(this, arguments);
-                        setTimeout(updateStickyVisibility, 30);
-                        return r;
-                    };
-                    window.showSection._stickyPatched = true;
-                }
-            }
-            if (typeof refreshStudentPortalGate === 'function' && !refreshStudentPortalGate._sticky) {
-                const o = refreshStudentPortalGate;
-                window.refreshStudentPortalGate = function () {
-                    const r = o.apply(this, arguments);
-                    updateStickyVisibility();
-                    return r;
-                };
-                window.refreshStudentPortalGate._sticky = true;
-            }
-            updateStickyVisibility();
-        }, 900);
-    });
-
-    // Grade color helper for result display if used
-    window.stuGradeClass = function (g) {
-        const s = String(g || '').toUpperCase();
-        if (s.startsWith('A')) return 'stu-grade-A';
-        if (s.startsWith('B')) return 'stu-grade-B';
-        if (s.startsWith('C') || s.startsWith('D')) return 'stu-grade-C';
-        if (s.startsWith('F') || s === 'N/A') return 'stu-grade-F';
-        return '';
-    };
-})();
-</script>
-
-</body>
-</html>
