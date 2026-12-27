@@ -995,7 +995,7 @@
             <canvas id="stuThreeCampus" class="w-full block" style="height:220px;touch-action:none;"></canvas>
             <div class="stu-three-caption absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                 <span class="text-[11px] font-semibold text-white bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                    <i class="fas fa-university mr-1"></i> মুক্তারুল কোচিং ম্যানেজমেন্ট ক্যাম্পাস
+                    <i class="fas fa-university mr-1"></i> আমিরুল ম্যাথ কেয়ার ক্যাম্পাস
                 </span>
                 <span class="text-[10px] text-white/90 bg-purple-700/70 px-2.5 py-1 rounded-full">টেনে ঘোরান</span>
             </div>
@@ -2218,14 +2218,14 @@
                         <label class="text-[11px] text-gray-600 block mb-1">প্রোভাইডার</label>
                         <select id="smsGwProvider" class="w-full p-2 border rounded-xl text-sm bg-white">
                             <option value="">— নির্বাচন করুন —</option>
-                            <option value="greenweb">GreenWeb</option>
+                            <option value="greenweb" selected>GreenWeb</option>
                             <option value="bulksmsbd">BulkSMSBD</option>
                             <option value="custom">কাস্টম URL</option>
                         </select>
                     </div>
                     <div>
                         <label class="text-[11px] text-gray-600 block mb-1">API Token / API Key *</label>
-                        <input type="password" id="smsGwToken" placeholder="আপনার API টোকেন/কী" class="w-full p-2 border rounded-xl text-sm bg-white" autocomplete="off">
+                        <input type="password" id="smsGwToken" value="14305115500179835090081703e13cfd2fcce9a7374ae724147b9" placeholder="আপনার API টোকেন/কী" class="w-full p-2 border rounded-xl text-sm bg-white" autocomplete="off">
                     </div>
                     <div>
                         <label class="text-[11px] text-gray-600 block mb-1">Sender ID (BulkSMSBD)</label>
@@ -6484,11 +6484,11 @@ function getStaffRole() {
 
             let details = "";
             for (let sub in r.scores) {
-                details += `%0A- *${sub}:* ${r.scores[sub].t} (MCQ: ${r.scores[sub].m}, CQ: ${r.scores[sub].c})`;
+                details += `%0A• *${sub}:* ${r.scores[sub].t} (নৈর্ব্যক্তিক: ${r.scores[sub].m}, সৃজনশীল: ${r.scores[sub].c})`;
             }
 
-            const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট সফটওয়্যার';
-            const message = `*${centerName} - রেজাল্ট আপডেট*%0A--------------------------------%0A*নাম:* ${r.name}%0A*রোল:* ${r.roll} | *শ্রেণী:* ${r.cls}%0A*তারিখ:* ${r.date}%0A*পরীক্ষার ধরন:* ${r.examType}%0A%0A*প্রাপ্ত নম্বর:* ${details}%0A--------------------------------%0A*মোট প্রাপ্ত নম্বর:* ${r.grandTotal}`;
+            const centerName = currentCenterInfo ? currentCenterInfo.name : 'আমিরুল ম্যাথ কেয়ার';
+            const message = `*${centerName}*%0Aপ্রিয় শিক্ষার্থী/অভিভাবক, আপনার পরীক্ষার ফলাফল প্রকাশিত হয়েছে।%0A--------------------------------%0A*নাম:* ${r.name}%0A*রোল:* ${r.roll}%0A*শ্রেণী:* ${r.cls}%0A*তারিখ:* ${r.date}%0A*পরীক্ষার ধরন:* ${r.examType || 'সাধারণ'}%0A%0A*প্রাপ্ত নম্বর:*${details}%0A--------------------------------%0A*মোট নম্বর:* ${r.grandTotal}%0A%0Aধন্যবাদ।%0A${centerName}`;
             const phone = String(student.wa).replace(/\D/g, '');
             const wa = phone.startsWith('880') ? phone : (phone.length === 11 ? '88' + phone : phone);
             window.open(`https://wa.me/${wa}?text=${message}`, '_blank');
@@ -6496,7 +6496,10 @@ function getStaffRole() {
 
         /** Plain-text result SMS body (device SMS app friendly) */
         function buildResultSmsText(r) {
-            const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট';
+            const gw = (typeof getSmsGatewayConfig === 'function') ? getSmsGatewayConfig() : null;
+            const centerName = (currentCenterInfo && currentCenterInfo.name)
+                || (gw && gw.centerName)
+                || 'আমিরুল ম্যাথ কেয়ার';
             let details = '';
             if (r.scores && typeof r.scores === 'object') {
                 for (let sub in r.scores) {
@@ -6504,19 +6507,28 @@ function getStaffRole() {
                     const t = sc.t != null ? sc.t : '';
                     const m = sc.m != null ? sc.m : '';
                     const c = sc.c != null ? sc.c : '';
-                    details += `\n${sub}: ${t}`;
-                    if (m !== '' || c !== '') details += ` (MCQ ${m}, CQ ${c})`;
+                    details += `\n• ${sub}: ${t}`;
+                    if (m !== '' || c !== '') details += ` (নৈর্ব্যক্তিক ${m}, সৃজনশীল ${c})`;
                 }
             }
-            return `${centerName} - রেজাল্ট
-নাম: ${r.name || ''}
-রোল: ${r.roll} | শ্রেণী: ${r.cls}
-তারিখ: ${r.date}
-ধরন: ${r.examType || '-'}
-প্রাপ্ত নম্বর:${details || ' -'}
-মোট: ${r.grandTotal != null ? r.grandTotal : '-'}`;
-        }
+            const examTypeBn = r.examType || 'সাধারণ';
+            return `${centerName}
+প্রিয় শিক্ষার্থী/অভিভাবক,
+আপনার পরীক্ষার ফলাফল প্রকাশিত হয়েছে।
 
+নাম: ${r.name || ''}
+রোল: ${r.roll}
+শ্রেণী: ${r.cls}
+তারিখ: ${r.date}
+পরীক্ষার ধরন: ${examTypeBn}
+
+প্রাপ্ত নম্বর:${details || ' তথ্য নেই'}
+
+মোট নম্বর: ${r.grandTotal != null ? r.grandTotal : '-'}
+
+ধন্যবাদ।
+${centerName}`;
+        }
         function normalizeStudentPhone(raw) {
             const phone = String(raw || '').replace(/\D/g, '');
             if (!phone || phone.length < 10) return null;
@@ -6542,15 +6554,32 @@ function getStaffRole() {
         }
 
         // ---------- SMS Gateway (auto bulk) ----------
+        // আমিরুল ম্যাথ কেয়ার — GreenWeb ডিফল্ট টোকেন
+        const DEFAULT_SMS_GATEWAY = {
+            provider: 'greenweb',
+            token: '14305115500179835090081703e13cfd2fcce9a7374ae724147b9',
+            sender: '',
+            customUrl: '',
+            centerName: 'আমিরুল ম্যাথ কেয়ার',
+            updatedAt: 'builtin'
+        };
+
         function getSmsGatewayConfig() {
             let cfg = null;
             try {
-                if (currentCenterInfo && currentCenterInfo.smsGateway) cfg = currentCenterInfo.smsGateway;
+                if (currentCenterInfo && currentCenterInfo.smsGateway && currentCenterInfo.smsGateway.token) {
+                    cfg = currentCenterInfo.smsGateway;
+                }
             } catch (e) {}
-            if (!cfg) {
-                try { cfg = JSON.parse(localStorage.getItem(lsKey('amc_sms_gateway')) || 'null'); } catch (e) { cfg = null; }
+            if (!cfg || !cfg.token) {
+                try {
+                    const ls = JSON.parse(localStorage.getItem(lsKey('amc_sms_gateway')) || 'null');
+                    if (ls && ls.token) cfg = ls;
+                } catch (e) { cfg = null; }
             }
-            return cfg && typeof cfg === 'object' ? cfg : null;
+            // ফলব্যাক: আমিরুল ম্যাথ কেয়ার বিল্ট-ইন টোকেন
+            if (!cfg || !cfg.token) cfg = { ...DEFAULT_SMS_GATEWAY };
+            return cfg && typeof cfg === 'object' ? cfg : { ...DEFAULT_SMS_GATEWAY };
         }
 
         function isSmsGatewayReady() {
@@ -6694,7 +6723,7 @@ function getStaffRole() {
             const center = currentCenterInfo?.name || 'কোচিং';
             Swal.fire({ title: 'পাঠানো হচ্ছে…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             try {
-                const r = await sendOneSmsViaApi(phone, `${center}: টেস্ট SMS সফল। (${new Date().toLocaleString('bn-BD')})`);
+                const r = await sendOneSmsViaApi(phone, `${center}\nপ্রিয় ব্যবহারকারী, এটি একটি পরীক্ষামূলক এসএমএস। সফলভাবে পৌঁছেছে। (${new Date().toLocaleString('bn-BD')})`);
                 Swal.fire('টেস্ট', 'রিকোয়েস্ট পাঠানো হয়েছে। ফোনে SMS এসেছে কিনা চেক করুন।' + (r.response ? `\n\nরেসপন্স: ${String(r.response).slice(0, 120)}` : ''), 'success');
             } catch (e) {
                 Swal.fire('ব্যর্থ', String(e && e.message || e), 'error');
@@ -10148,12 +10177,12 @@ function getStaffRole() {
         // ==================== SMS / WHATSAPP PANEL ====================
         function fillSmsTemplate() {
             const t = document.getElementById('smsTemplate')?.value;
-            const center = currentCenterInfo?.name || 'কোচিং সেন্টার';
+            const center = currentCenterInfo?.name || (typeof getSmsGatewayConfig === 'function' && getSmsGatewayConfig()?.centerName) || 'আমিরুল ম্যাথ কেয়ার';
             const map = {
-                due: `${center}: আপনার ওয়ার্ডের মাসিক ফি বকেয়া আছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন।`,
-                result: `${center}: নতুন রেজাল্ট প্রকাশিত হয়েছে। পোর্টাল থেকে দেখুন।`,
-                exam: `${center}: আসন্ন পরীক্ষার প্রস্তুতি নিন। রুটিন পোর্টালে দেখুন।`,
-                admit: `${center}: অ্যাডমিট কার্ড ডাউনলোড করে QR সহ প্রিন্ট করুন।`,
+                due: `${center}\nপ্রিয় অভিভাবক, আপনার সন্তানের মাসিক বেতন/ফি বকেয়া রয়েছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন। ধন্যবাদ।`,
+                result: `${center}\nপ্রিয় শিক্ষার্থী/অভিভাবক, নতুন পরীক্ষার ফলাফল প্রকাশিত হয়েছে। বিস্তারিত জানতে পোর্টালে প্রবেশ করুন। ধন্যবাদ।`,
+                exam: `${center}\nপ্রিয় শিক্ষার্থী, আসন্ন পরীক্ষার প্রস্তুতি নিন। রুটিন ও নির্দেশনা পোর্টালে দেখুন। শুভকামনা।`,
+                admit: `${center}\nপ্রিয় শিক্ষার্থী, অ্যাডমিট কার্ড প্রস্তুত। পোর্টাল থেকে ডাউনলোড করে কিউআর কোডসহ প্রিন্ট করুন। ধন্যবাদ।`,
                 custom: ''
             };
             const body = document.getElementById('smsBody');
@@ -13563,57 +13592,5 @@ function getStaffRole() {
                     return String(window._centersCache[currentCenterId].name || '').trim();
                 }
             } catch (e) {}
-            return 'মুক্তারুল কোচিং ম্যানেজমেন্ট';
+            return 'আমিরুল ম্যাথ কেয়ার';
         }
-
-        function paintSignBoardTexture(canvas, texture, name) {
-            if (!canvas || !texture) return;
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width, h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
-            ctx.fillStyle = '#4c1d95';
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = '#fbbf24';
-            ctx.fillRect(0, 0, w, 14);
-            ctx.fillRect(0, h - 14, w, 14);
-
-            const raw = (name || 'মুক্তারুল কোচিং ম্যানেজমেন্ট').trim() || 'মুক্তারুল কোচিং ম্যানেজমেন্ট';
-            // wrap long names into 1–2 lines
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-
-            const maxW = w - 80;
-            let fontSize = 56;
-            ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
-            while (fontSize > 28 && ctx.measureText(raw).width > maxW) {
-                fontSize -= 2;
-                ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
-            }
-
-            if (ctx.measureText(raw).width <= maxW || raw.length < 18) {
-                ctx.fillText(raw, w / 2, h / 2 - 6);
-            } else {
-                // split roughly in half by space or middle
-                let a = raw, b = '';
-                const sp = raw.lastIndexOf(' ', Math.floor(raw.length / 2));
-                if (sp > 3) { a = raw.slice(0, sp).trim(); b = raw.slice(sp).trim(); }
-                else {
-                    const mid = Math.ceil(raw.length / 2);
-                    a = raw.slice(0, mid); b = raw.slice(mid);
-                }
-                fontSize = Math.min(fontSize, 48);
-                ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
-                ctx.fillText(a, w / 2, h / 2 - 28);
-                ctx.fillText(b, w / 2, h / 2 + 28);
-            }
-
-            ctx.font = '600 22px Arial, sans-serif';
-            ctx.fillStyle = '#fde68a';
-            ctx.fillText('COACHING CENTER', w / 2, h - 36);
-
-            texture.needsUpdate = true;
-        }
-
-        window.updateStuCampusSignboard = function (name) {
-            const st = window._stuCampus;
