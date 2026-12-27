@@ -1663,6 +1663,9 @@
             <button onclick="sendBulkWhatsAppResults()" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
                 <i class="fab fa-whatsapp"></i>গ্রুপ রেজাল্ট পাঠান
             </button>
+            <button onclick="sendBulkSMSResults()" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                <i class="fas fa-sms"></i>রেজাল্ট SMS পাঠান
+            </button>
             <button onclick="downloadStudentListPDF()" class="bg-gray-700 hover:bg-gray-800 text-white px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2">
                 <i class="fas fa-file-download"></i>ছাত্র তালিকা PDF
             </button>
@@ -2202,19 +2205,54 @@
         <!-- SMS / MESSAGE PANEL -->
         <div id="smsPanelSystem" class="bg-white p-6 rounded-2xl shadow-xl mb-6 border-t-4 border-green-700 hidden text-black transition-colors">
             <h2 class="text-xl text-green-800 mb-2 font-medium"><i class="fas fa-sms mr-2"></i>SMS / WhatsApp মেসেজ প্যানেল</h2>
-            <p class="text-xs text-gray-500 mb-4">ফোনের SMS অ্যাপ বা WhatsApp খুলে টেমপ্লেট পাঠান। বাইরের SMS API কী ছাড়াই কাজ করে।</p>
+            <p class="text-xs text-gray-500 mb-4">ফোনের SMS অ্যাপ বা WhatsApp খুলে টেমপ্লেট পাঠান। বাইরের SMS API কী ছাড়াই কাজ করে। শিক্ষার্থীর মোবাইল/WhatsApp নম্বর স্টুডেন্ট ডাটাবেজ থেকে নেওয়া হয়।</p>
+
+            <!-- Personalized Result SMS -->
+            <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl mb-4 space-y-3">
+                <h3 class="text-sm font-semibold text-blue-900 flex items-center gap-2">
+                    <i class="fas fa-poll"></i> তারিখ ও শ্রেণী অনুযায়ী রেজাল্ট SMS
+                </h3>
+                <p class="text-[11px] text-blue-800/80">প্রতিটি শিক্ষার্থীর নিজস্ব নম্বর, রোল, শ্রেণী ও তারিখসহ ব্যক্তিগতকৃত SMS খুলবে (ডিভাইসের SMS অ্যাপে)।</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[11px] text-gray-600 block mb-1">পরীক্ষার তারিখ *</label>
+                        <input type="date" id="smsResultDate" class="w-full p-2 border rounded-xl text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="text-[11px] text-gray-600 block mb-1">শ্রেণী (ঐচ্ছিক)</label>
+                        <select id="smsResultClass" class="w-full p-2 border rounded-xl text-sm bg-white">
+                            <option value="">সব শ্রেণী</option>
+                            <option value="১ম">১ম</option><option value="২য়">২য়</option><option value="৩য়">৩য়</option>
+                            <option value="৪র্থ">৪র্থ</option><option value="৫ম">৫ম</option><option value="৬ষ্ঠ">৬ষ্ঠ</option>
+                            <option value="৭ম">৭ম</option><option value="৮ম">৮ম</option>
+                            <option value="৯ম (বিজ্ঞান)">৯ম (বিজ্ঞান)</option><option value="৯ম (মানবিক)">৯ম (মানবিক)</option><option value="৯ম (ব্যবসায় শিক্ষা)">৯ম (ব্যবসায় শিক্ষা)</option>
+                            <option value="১০ম (বিজ্ঞান)">১০ম (বিজ্ঞান)</option><option value="১০ম (মানবিক)">১০ম (মানবিক)</option><option value="১০ম (ব্যবসায় শিক্ষা)">১০ম (ব্যবসায় শিক্ষা)</option>
+                            <option value="SSC">SSC</option>
+                            <option value="একাদশ (বিজ্ঞান)">একাদশ (বিজ্ঞান)</option><option value="একাদশ (মানবিক)">একাদশ (মানবিক)</option><option value="একাদশ (ব্যবসায় শিক্ষা)">একাদশ (ব্যবসায় শিক্ষা)</option>
+                            <option value="দ্বাদশ (বিজ্ঞান)">দ্বাদশ (বিজ্ঞান)</option><option value="দ্বাদশ (মানবিক)">দ্বাদশ (মানবিক)</option><option value="দ্বাদশ (ব্যবসায় শিক্ষা)">দ্বাদশ (ব্যবসায় শিক্ষা)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <button type="button" onclick="previewResultSmsTargets()" class="flex-1 bg-white border border-blue-300 text-blue-800 py-2 rounded-xl text-sm hover:bg-blue-100">প্রিভিউ</button>
+                        <button type="button" onclick="sendBulkSMSResultsFromPanel()" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white py-2 rounded-xl text-sm"><i class="fas fa-sms mr-1"></i>SMS পাঠান</button>
+                    </div>
+                </div>
+                <div id="smsResultPreview" class="text-xs text-blue-900/80 bg-white/70 rounded-lg p-2 border border-blue-100">তারিখ নির্বাচন করে প্রিভিউ চাপুন</div>
+            </div>
+
             <div class="bg-green-50 p-4 rounded-xl mb-4 space-y-3">
+                <h3 class="text-sm font-semibold text-green-900">সাধারণ টেমপ্লেট SMS / WhatsApp</h3>
                 <select id="smsTemplate" onchange="fillSmsTemplate()" class="w-full p-2 border rounded-xl text-sm">
                     <option value="">টেমপ্লেট বেছে নিন</option>
                     <option value="due">বকেয়া ফি রিমাইন্ডার</option>
-                    <option value="result">রেজাল্ট প্রকাশ</option>
+                    <option value="result">রেজাল্ট প্রকাশ (সাধারণ নোটিশ)</option>
                     <option value="exam">পরীক্ষার নোটিশ</option>
                     <option value="admit">অ্যাডমিট কার্ড</option>
                     <option value="custom">কাস্টম</option>
                 </select>
-                <textarea id="smsBody" rows="3" placeholder="মেসেজ লিখুন..." class="w-full p-2 border rounded-xl text-sm"></textarea>
+                <textarea id="smsBody" rows="3" placeholder="মেসেজ লিখুন... {name} ও {roll} ব্যবহার করা যাবে" class="w-full p-2 border rounded-xl text-sm"></textarea>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    <select id="smsClass" class="p-2 border rounded-xl text-sm">
+                    <select id="smsClass" onchange="previewSmsTargets()" class="p-2 border rounded-xl text-sm">
                         <option value="">সব শ্রেণী</option>
                         <option value="৬ষ্ঠ">৬ষ্ঠ</option><option value="৭ম">৭ম</option><option value="৮ম">৮ম</option>
                         <option value="৯ম (বিজ্ঞান)">৯ম (বিজ্ঞান)</option><option value="৯ম (মানবিক)">৯ম (মানবিক)</option><option value="৯ম (ব্যবসায় শিক্ষা)">৯ম (ব্যবসায় শিক্ষা)</option>
@@ -2226,6 +2264,9 @@
                     <button onclick="blastWhatsAppMessages()" class="bg-green-600 text-white py-2 rounded-xl text-sm"><i class="fab fa-whatsapp"></i> WhatsApp বাল্ক</button>
                     <button onclick="openSmsToFirst()" class="bg-blue-600 text-white py-2 rounded-xl text-sm"><i class="fas fa-sms"></i> SMS খুলুন</button>
                 </div>
+                <button type="button" onclick="blastSmsMessages()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl text-sm">
+                    <i class="fas fa-sms mr-1"></i> একই টেমপ্লেট সবাইকে SMS (ক্রমে খুলবে)
+                </button>
             </div>
             <div id="smsTargetPreview" class="text-xs text-gray-500"></div>
         </div>
@@ -5249,7 +5290,12 @@
             if (id === 'admissionSystem' && typeof loadAdmissionList === 'function') loadAdmissionList();
             if (id === 'auditLogSystem' && typeof loadAuditLogs === 'function') loadAuditLogs();
             if (id === 'incomeReportSystem' && typeof loadIncomeReport === 'function') loadIncomeReport();
-            if (id === 'smsPanelSystem' && typeof previewSmsTargets === 'function') previewSmsTargets();
+            if (id === 'smsPanelSystem') {
+                const d = document.getElementById('smsResultDate');
+                if (d && !d.value) d.value = new Date().toISOString().split('T')[0];
+                if (typeof previewSmsTargets === 'function') previewSmsTargets();
+                if (typeof previewResultSmsTargets === 'function') previewResultSmsTargets();
+            }
             if (id === 'syllabusSystem' && typeof loadSyllabusList === 'function') loadSyllabusList();
             if (id === 'honorariumSystem' && typeof loadHonorariumList === 'function') loadHonorariumList();
             if (id === 'referralSystem' && typeof loadReferralList === 'function') loadReferralList();
@@ -6388,8 +6434,10 @@ function getStaffRole() {
             if (!r) return;
 
             const studentDB = getObjectFromStorage('amc_student_db');
-            const student = studentDB[`${cls}_${roll}`];
-            if (!student || !student.wa) return;
+            const student = studentDB[`${cls}_${roll}`] || studentDB[`${cls}_${Number(roll)}`];
+            if (!student || !student.wa) {
+                return Swal.fire('নম্বর নেই', 'এই শিক্ষার্থীর মোবাইল/WhatsApp নম্বর নেই।', 'info');
+            }
 
             let details = "";
             for (let sub in r.scores) {
@@ -6398,7 +6446,224 @@ function getStaffRole() {
 
             const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট সফটওয়্যার';
             const message = `*${centerName} - রেজাল্ট আপডেট*%0A--------------------------------%0A*নাম:* ${r.name}%0A*রোল:* ${r.roll} | *শ্রেণী:* ${r.cls}%0A*তারিখ:* ${r.date}%0A*পরীক্ষার ধরন:* ${r.examType}%0A%0A*প্রাপ্ত নম্বর:* ${details}%0A--------------------------------%0A*মোট প্রাপ্ত নম্বর:* ${r.grandTotal}`;
-            window.open(`https://wa.me/${student.wa}?text=${message}`, '_blank');
+            const phone = String(student.wa).replace(/\D/g, '');
+            const wa = phone.startsWith('880') ? phone : (phone.length === 11 ? '88' + phone : phone);
+            window.open(`https://wa.me/${wa}?text=${message}`, '_blank');
+        }
+
+        /** Plain-text result SMS body (device SMS app friendly) */
+        function buildResultSmsText(r) {
+            const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট';
+            let details = '';
+            if (r.scores && typeof r.scores === 'object') {
+                for (let sub in r.scores) {
+                    const sc = r.scores[sub] || {};
+                    const t = sc.t != null ? sc.t : '';
+                    const m = sc.m != null ? sc.m : '';
+                    const c = sc.c != null ? sc.c : '';
+                    details += `\n${sub}: ${t}`;
+                    if (m !== '' || c !== '') details += ` (MCQ ${m}, CQ ${c})`;
+                }
+            }
+            return `${centerName} - রেজাল্ট
+নাম: ${r.name || ''}
+রোল: ${r.roll} | শ্রেণী: ${r.cls}
+তারিখ: ${r.date}
+ধরন: ${r.examType || '-'}
+প্রাপ্ত নম্বর:${details || ' -'}
+মোট: ${r.grandTotal != null ? r.grandTotal : '-'}`;
+        }
+
+        function normalizeStudentPhone(raw) {
+            const phone = String(raw || '').replace(/\D/g, '');
+            if (!phone || phone.length < 10) return null;
+            // sms: prefers country code; keep 880... for BD
+            if (phone.startsWith('880')) return phone;
+            if (phone.length === 11 && phone.startsWith('01')) return '88' + phone;
+            if (phone.length === 10) return '880' + phone;
+            return phone;
+        }
+
+        function getStudentPhoneForResult(cls, roll) {
+            const studentDB = getObjectFromStorage('amc_student_db') || {};
+            const student = studentDB[`${cls}_${roll}`] || studentDB[`${cls}_${Number(roll)}`];
+            if (!student) return null;
+            return normalizeStudentPhone(student.wa || student.mobile || student.phone || '');
+        }
+
+        function sendSingleResultSMS(date, roll, cls) {
+            const results = getArrayFromStorage('amc_db_final');
+            const r = results.find(item => item.date === date && item.roll == roll && item.cls === cls);
+            if (!r) return Swal.fire('পাওয়া যায়নি', 'রেজাল্ট খুঁজে পাওয়া যায়নি।', 'error');
+
+            const tel = getStudentPhoneForResult(cls, roll);
+            if (!tel) {
+                return Swal.fire('নম্বর নেই', 'এই শিক্ষার্থীর মোবাইল নম্বর স্টুডেন্ট ডাটাবেজে নেই। নম্বর যোগ করে আবার চেষ্টা করুন।', 'info');
+            }
+
+            const body = buildResultSmsText(r);
+            // Open native SMS composer with pre-filled body
+            window.location.href = `sms:+${tel}?body=${encodeURIComponent(body)}`;
+            try { pushAudit('result_sms_single', `${cls}_${roll}_${date}`); } catch (e) {}
+        }
+
+        function collectResultsForSms(date, cls) {
+            let results = getArrayFromStorage('amc_db_final').filter(r => r.date === date);
+            if (cls) results = results.filter(r => r.cls === cls);
+            return results;
+        }
+
+        function sendBulkSMSResults() {
+            const today = new Date().toISOString().split('T')[0];
+            const classOptions = [
+                '', '১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম',
+                '৯ম (বিজ্ঞান)','৯ম (মানবিক)','৯ম (ব্যবসায় শিক্ষা)',
+                '১০ম (বিজ্ঞান)','১০ম (মানবিক)','১০ম (ব্যবসায় শিক্ষা)',
+                'SSC','একাদশ (বিজ্ঞান)','একাদশ (মানবিক)','একাদশ (ব্যবসায় শিক্ষা)',
+                'দ্বাদশ (বিজ্ঞান)','দ্বাদশ (মানবিক)','দ্বাদশ (ব্যবসায় শিক্ষা)'
+            ];
+            const optHtml = classOptions.map(c => `<option value="${c}">${c || 'সব শ্রেণী'}</option>`).join('');
+            Swal.fire({
+                title: 'রেজাল্ট SMS পাঠান',
+                html: `<div class="text-left space-y-3 text-sm">
+                    <p class="text-xs text-gray-500">প্রতিটি শিক্ষার্থীর নিজস্ব মোবাইলে তারিখ, শ্রেণী ও নম্বরসহ SMS খুলবে।</p>
+                    <div>
+                        <label class="text-xs text-gray-600">পরীক্ষার তারিখ *</label>
+                        <input type="date" id="bulkSmsDate" value="${today}" class="w-full p-2 border rounded-xl mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-600">শ্রেণী (ঐচ্ছিক)</label>
+                        <select id="bulkSmsClass" class="w-full p-2 border rounded-xl mt-1">${optHtml}</select>
+                    </div>
+                </div>`,
+                showCancelButton: true,
+                confirmButtonText: 'SMS শুরু করুন',
+                cancelButtonText: 'বাতিল',
+                confirmButtonColor: '#1d4ed8',
+                preConfirm: () => {
+                    const date = document.getElementById('bulkSmsDate')?.value;
+                    const cls = document.getElementById('bulkSmsClass')?.value || '';
+                    if (!date) {
+                        Swal.showValidationMessage('তারিখ দিন');
+                        return false;
+                    }
+                    return { date, cls };
+                }
+            }).then(res => {
+                if (!res.isConfirmed || !res.value) return;
+                dispatchBulkResultSms(res.value.date, res.value.cls);
+            });
+        }
+
+        function sendBulkSMSResultsFromPanel() {
+            const date = document.getElementById('smsResultDate')?.value;
+            const cls = document.getElementById('smsResultClass')?.value || '';
+            if (!date) return Swal.fire('তারিখ দিন', 'পরীক্ষার তারিখ নির্বাচন করুন।', 'warning');
+            dispatchBulkResultSms(date, cls);
+        }
+
+        function previewResultSmsTargets() {
+            const date = document.getElementById('smsResultDate')?.value;
+            const cls = document.getElementById('smsResultClass')?.value || '';
+            const el = document.getElementById('smsResultPreview');
+            if (!el) return;
+            if (!date) {
+                el.innerText = 'তারিখ নির্বাচন করুন';
+                return;
+            }
+            const results = collectResultsForSms(date, cls);
+            let withPhone = 0;
+            let without = 0;
+            results.forEach(r => {
+                if (getStudentPhoneForResult(r.cls, r.roll)) withPhone++;
+                else without++;
+            });
+            el.innerHTML = `তারিখ <b>${date}</b>${cls ? ' · শ্রেণী <b>' + cls + '</b>' : ''} — মোট রেজাল্ট: <b>${results.length}</b>, মোবাইল আছে: <b>${withPhone}</b>, নম্বর নেই: <b>${without}</b>`;
+            return { results, withPhone, without };
+        }
+
+        function dispatchBulkResultSms(date, cls) {
+            const results = collectResultsForSms(date, cls);
+            if (!results.length) {
+                return Swal.fire('ডাটা নেই', 'উক্ত তারিখ' + (cls ? ' ও শ্রেণী' : '') + 'তে কোনো রেজাল্ট নেই।', 'info');
+            }
+            const queue = [];
+            const skipped = [];
+            results.forEach(r => {
+                const tel = getStudentPhoneForResult(r.cls, r.roll);
+                if (!tel) {
+                    skipped.push(`${r.name || ''} (রোল ${r.roll})`);
+                    return;
+                }
+                queue.push({ r, tel, body: buildResultSmsText(r) });
+            });
+            if (!queue.length) {
+                return Swal.fire('নম্বর নেই', 'কোনো শিক্ষার্থীর মোবাইল নম্বর পাওয়া যায়নি। স্টুডেন্ট ডাটাবেজে WhatsApp/মোবাইল যোগ করুন।', 'warning');
+            }
+
+            Swal.fire({
+                title: 'SMS প্রস্তুত',
+                html: `<p class="text-sm text-left">পাঠানো হবে: <b>${queue.length}</b> জন<br>
+                       নম্বর নেই (বাদ): <b>${skipped.length}</b><br>
+                       <span class="text-xs text-gray-500">মোবাইল/ট্যাবে প্রতিটি SMS অ্যাপ আলাদা করে খুলবে — ক্রমে পাঠান। ব্রাউজার পপআপ ব্লক করলে অনুমতি দিন।</span></p>`,
+                icon: 'info',
+                showCancelButton: true,
+                confirmButtonText: 'শুরু করুন',
+                cancelButtonText: 'বাতিল',
+                confirmButtonColor: '#1d4ed8'
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                // First message via location (more reliable on mobile); rest via window.open
+                queue.forEach((item, index) => {
+                    const href = `sms:+${item.tel}?body=${encodeURIComponent(item.body)}`;
+                    setTimeout(() => {
+                        if (index === 0) {
+                            window.location.href = href;
+                        } else {
+                            const a = document.createElement('a');
+                            a.href = href;
+                            a.style.display = 'none';
+                            document.body.appendChild(a);
+                            a.click();
+                            setTimeout(() => a.remove(), 500);
+                        }
+                    }, index * 2800);
+                });
+                try { pushAudit('result_sms_bulk', `${date}|${cls || 'all'}|${queue.length}`); } catch (e) {}
+                Swal.fire({
+                    icon: 'success',
+                    title: 'SMS চালু',
+                    html: `<p class="text-sm">${queue.length}টি SMS ক্রমে খুলবে (~${Math.ceil(queue.length * 2.8)} সে.).</p>`,
+                    timer: 3200,
+                    showConfirmButton: true
+                });
+            });
+        }
+
+        function blastSmsMessages() {
+            const body = document.getElementById('smsBody')?.value.trim();
+            if (!body) return Swal.fire('মেসেজ খালি', '', 'warning');
+            const targets = previewSmsTargets();
+            if (!targets.length) return Swal.fire('নম্বর নেই', 'মোবাইল নম্বরযুক্ত শিক্ষার্থী নেই।', 'info');
+            targets.forEach((s, i) => {
+                const tel = normalizeStudentPhone(s.wa);
+                if (!tel) return;
+                const msg = body.replace(/\{name\}/g, s.name || '').replace(/\{roll\}/g, s.roll || '');
+                const href = `sms:+${tel}?body=${encodeURIComponent(msg)}`;
+                setTimeout(() => {
+                    if (i === 0) window.location.href = href;
+                    else {
+                        const a = document.createElement('a');
+                        a.href = href;
+                        a.style.display = 'none';
+                        document.body.appendChild(a);
+                        a.click();
+                        setTimeout(() => a.remove(), 500);
+                    }
+                }, i * 1600);
+            });
+            pushAudit('sms_template_blast', targets.length + ' recipients');
+            Swal.fire('চালু', `${targets.length}টি SMS ক্রমে খুলবে।`, 'success');
         }
 
         function fetchStudentInfo() {
@@ -6894,7 +7159,8 @@ function getStaffRole() {
                     <td class="p-4 text-center">
                         <div class="flex justify-center gap-2">
                             <button onclick="editResult(${originalIndex})" class="text-blue-600"><i class="fas fa-edit"></i></button>
-                            <button onclick="sendSingleResultWhatsApp('${item.date}', ${item.roll}, '${item.cls}')" class="text-green-600"><i class="fab fa-whatsapp"></i></button>
+                            <button onclick="sendSingleResultWhatsApp('${item.date}', ${item.roll}, '${item.cls}')" class="text-green-600" title="WhatsApp"><i class="fab fa-whatsapp"></i></button>
+                            <button onclick="sendSingleResultSMS('${item.date}', ${item.roll}, '${item.cls}')" class="text-blue-600" title="SMS"><i class="fas fa-sms"></i></button>
                             <button onclick="deleteData('${item.date}', ${item.roll})" class="text-red-500"><i class="fas fa-trash"></i></button>
                         </div>
                     </td>
@@ -13518,137 +13784,3 @@ function getStaffRole() {
                 o.type = 'triangle';
                 g.gain.value = 0.05;
                 o.connect(g); g.connect(ctx.destination);
-                o.start(ctx.currentTime + i * 0.09);
-                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.2);
-                o.stop(ctx.currentTime + i * 0.09 + 0.22);
-            });
-        } catch (e) {}
-    };
-
-    window.launchConfetti = function (durationMs) {
-        const canvas = document.getElementById('confettiCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const colors = ['#7c3aed', '#fbbf24', '#10b981', '#ef4444', '#3b82f6', '#ec4899'];
-        const parts = Array.from({ length: 80 }, () => ({
-            x: Math.random() * canvas.width,
-            y: -20 - Math.random() * canvas.height * 0.3,
-            r: 3 + Math.random() * 5,
-            c: colors[(Math.random() * colors.length) | 0],
-            vy: 2 + Math.random() * 4,
-            vx: -2 + Math.random() * 4,
-            a: Math.random() * Math.PI
-        }));
-        const end = Date.now() + (durationMs || 1600);
-        function frame() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            parts.forEach(p => {
-                p.x += p.vx; p.y += p.vy; p.a += 0.1;
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.a);
-                ctx.fillStyle = p.c;
-                ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-                ctx.restore();
-            });
-            if (Date.now() < end) requestAnimationFrame(frame);
-            else ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        frame();
-    };
-
-    window.stuStickyAction = function (kind) {
-        playUiTap();
-        if (typeof requireStudentSession === 'function' && kind !== 'top') {
-            if (!requireStudentSession('সেবা')) return;
-        }
-        const map = {
-            result: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            admit: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            exam: () => { const el = document.getElementById('onlineExamClass'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            pay: () => { const el = document.getElementById('studentPayGatewayBox'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
-            top: () => window.scrollTo({ top: 0, behavior: 'smooth' })
-        };
-        (map[kind] || map.top)();
-    };
-
-    function updateStickyVisibility() {
-        const nav = document.getElementById('stuStickyNav');
-        const view = document.getElementById('studentView');
-        if (!nav || !view) return;
-        const show = !view.classList.contains('hidden') && sessionStorage.getItem('student_session') === '1';
-        nav.classList.toggle('show', show);
-        view.classList.toggle('stu-has-sticky', show);
-    }
-
-    function updateOfflineBadge() {
-        const b = document.getElementById('offlineBadge');
-        if (!b) return;
-        b.classList.toggle('show', !navigator.onLine);
-    }
-
-    window.addEventListener('online', updateOfflineBadge);
-    window.addEventListener('offline', updateOfflineBadge);
-
-    // Hook student login success
-    const _origLogin = window.studentRollLogin;
-    document.addEventListener('DOMContentLoaded', () => {
-        syncSoundBtn();
-        updateOfflineBadge();
-        setTimeout(() => {
-            if (typeof studentRollLogin === 'function' && !studentRollLogin._decorated) {
-                const orig = studentRollLogin;
-                window.studentRollLogin = function () {
-                    const before = sessionStorage.getItem('student_session');
-                    const r = orig.apply(this, arguments);
-                    setTimeout(() => {
-                        if (sessionStorage.getItem('student_session') === '1') {
-                            launchConfetti(1800);
-                            playUiSuccess();
-                            updateStickyVisibility();
-                        }
-                    }, 100);
-                    return r;
-                };
-                window.studentRollLogin._decorated = true;
-            }
-            if (typeof showSection === 'function') {
-                const o = showSection;
-                if (!o._stickyPatched) {
-                    window.showSection = function (id) {
-                        const r = o.apply(this, arguments);
-                        setTimeout(updateStickyVisibility, 30);
-                        return r;
-                    };
-                    window.showSection._stickyPatched = true;
-                }
-            }
-            if (typeof refreshStudentPortalGate === 'function' && !refreshStudentPortalGate._sticky) {
-                const o = refreshStudentPortalGate;
-                window.refreshStudentPortalGate = function () {
-                    const r = o.apply(this, arguments);
-                    updateStickyVisibility();
-                    return r;
-                };
-                window.refreshStudentPortalGate._sticky = true;
-            }
-            updateStickyVisibility();
-        }, 900);
-    });
-
-    // Grade color helper for result display if used
-    window.stuGradeClass = function (g) {
-        const s = String(g || '').toUpperCase();
-        if (s.startsWith('A')) return 'stu-grade-A';
-        if (s.startsWith('B')) return 'stu-grade-B';
-        if (s.startsWith('C') || s.startsWith('D')) return 'stu-grade-C';
-        if (s.startsWith('F') || s === 'N/A') return 'stu-grade-F';
-        return '';
-    };
-})();
-</script>
-
-</body>
-</html>
