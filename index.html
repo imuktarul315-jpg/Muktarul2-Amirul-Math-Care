@@ -995,7 +995,7 @@
             <canvas id="stuThreeCampus" class="w-full block" style="height:220px;touch-action:none;"></canvas>
             <div class="stu-three-caption absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                 <span class="text-[11px] font-semibold text-white bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                    <i class="fas fa-university mr-1"></i> আমিরুল ম্যাথ কেয়ার ক্যাম্পাস
+                    <i class="fas fa-university mr-1"></i> মুক্তারুল কোচিং ম্যানেজমেন্ট ক্যাম্পাস
                 </span>
                 <span class="text-[10px] text-white/90 bg-purple-700/70 px-2.5 py-1 rounded-full">টেনে ঘোরান</span>
             </div>
@@ -2218,14 +2218,14 @@
                         <label class="text-[11px] text-gray-600 block mb-1">প্রোভাইডার</label>
                         <select id="smsGwProvider" class="w-full p-2 border rounded-xl text-sm bg-white">
                             <option value="">— নির্বাচন করুন —</option>
-                            <option value="greenweb" selected>GreenWeb</option>
+                            <option value="greenweb">GreenWeb</option>
                             <option value="bulksmsbd">BulkSMSBD</option>
                             <option value="custom">কাস্টম URL</option>
                         </select>
                     </div>
                     <div>
                         <label class="text-[11px] text-gray-600 block mb-1">API Token / API Key *</label>
-                        <input type="password" id="smsGwToken" value="14305115500179835090081703e13cfd2fcce9a7374ae724147b9" placeholder="আপনার API টোকেন/কী" class="w-full p-2 border rounded-xl text-sm bg-white" autocomplete="off">
+                        <input type="password" id="smsGwToken" placeholder="আপনার API টোকেন/কী" class="w-full p-2 border rounded-xl text-sm bg-white" autocomplete="off">
                     </div>
                     <div>
                         <label class="text-[11px] text-gray-600 block mb-1">Sender ID (BulkSMSBD)</label>
@@ -5586,14 +5586,8 @@ function getStaffRole() {
             if (id === 'adminPanel' && typeof refreshAdminSummaryCards === 'function') {
                 refreshAdminSummaryCards();
             }
-            if (id === 'studentView') {
-                if (typeof refreshStudentPortalGate === 'function') refreshStudentPortalGate();
-                setTimeout(function () {
-                    try {
-                        if (typeof window.initStuCampus === 'function') window.initStuCampus();
-                        if (typeof window.refreshStuCampusSign === 'function') window.refreshStuCampusSign();
-                    } catch (e) {}
-                }, 350);
+            if (id === 'studentView' && typeof refreshStudentPortalGate === 'function') {
+                refreshStudentPortalGate();
             }
             if (id === 'teacherPanel' && typeof syncTeacherStats === 'function') {
                 syncTeacherStats();
@@ -6490,11 +6484,11 @@ function getStaffRole() {
 
             let details = "";
             for (let sub in r.scores) {
-                details += `%0A• *${sub}:* ${r.scores[sub].t} (নৈর্ব্যক্তিক: ${r.scores[sub].m}, সৃজনশীল: ${r.scores[sub].c})`;
+                details += `%0A- *${sub}:* ${r.scores[sub].t} (MCQ: ${r.scores[sub].m}, CQ: ${r.scores[sub].c})`;
             }
 
-            const centerName = currentCenterInfo ? currentCenterInfo.name : 'আমিরুল ম্যাথ কেয়ার';
-            const message = `*${centerName}*%0Aপ্রিয় শিক্ষার্থী/অভিভাবক, আপনার পরীক্ষার ফলাফল প্রকাশিত হয়েছে।%0A--------------------------------%0A*নাম:* ${r.name}%0A*রোল:* ${r.roll}%0A*শ্রেণী:* ${r.cls}%0A*তারিখ:* ${r.date}%0A*পরীক্ষার ধরন:* ${r.examType || 'সাধারণ'}%0A%0A*প্রাপ্ত নম্বর:*${details}%0A--------------------------------%0A*মোট নম্বর:* ${r.grandTotal}%0A%0Aধন্যবাদ।%0A${centerName}`;
+            const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট সফটওয়্যার';
+            const message = `*${centerName} - রেজাল্ট আপডেট*%0A--------------------------------%0A*নাম:* ${r.name}%0A*রোল:* ${r.roll} | *শ্রেণী:* ${r.cls}%0A*তারিখ:* ${r.date}%0A*পরীক্ষার ধরন:* ${r.examType}%0A%0A*প্রাপ্ত নম্বর:* ${details}%0A--------------------------------%0A*মোট প্রাপ্ত নম্বর:* ${r.grandTotal}`;
             const phone = String(student.wa).replace(/\D/g, '');
             const wa = phone.startsWith('880') ? phone : (phone.length === 11 ? '88' + phone : phone);
             window.open(`https://wa.me/${wa}?text=${message}`, '_blank');
@@ -6502,10 +6496,7 @@ function getStaffRole() {
 
         /** Plain-text result SMS body (device SMS app friendly) */
         function buildResultSmsText(r) {
-            const gw = (typeof getSmsGatewayConfig === 'function') ? getSmsGatewayConfig() : null;
-            const centerName = (currentCenterInfo && currentCenterInfo.name)
-                || (gw && gw.centerName)
-                || 'আমিরুল ম্যাথ কেয়ার';
+            const centerName = currentCenterInfo ? currentCenterInfo.name : 'কোচিং ম্যানেজমেন্ট';
             let details = '';
             if (r.scores && typeof r.scores === 'object') {
                 for (let sub in r.scores) {
@@ -6513,28 +6504,19 @@ function getStaffRole() {
                     const t = sc.t != null ? sc.t : '';
                     const m = sc.m != null ? sc.m : '';
                     const c = sc.c != null ? sc.c : '';
-                    details += `\n• ${sub}: ${t}`;
-                    if (m !== '' || c !== '') details += ` (নৈর্ব্যক্তিক ${m}, সৃজনশীল ${c})`;
+                    details += `\n${sub}: ${t}`;
+                    if (m !== '' || c !== '') details += ` (MCQ ${m}, CQ ${c})`;
                 }
             }
-            const examTypeBn = r.examType || 'সাধারণ';
-            return `${centerName}
-প্রিয় শিক্ষার্থী/অভিভাবক,
-আপনার পরীক্ষার ফলাফল প্রকাশিত হয়েছে।
-
+            return `${centerName} - রেজাল্ট
 নাম: ${r.name || ''}
-রোল: ${r.roll}
-শ্রেণী: ${r.cls}
+রোল: ${r.roll} | শ্রেণী: ${r.cls}
 তারিখ: ${r.date}
-পরীক্ষার ধরন: ${examTypeBn}
-
-প্রাপ্ত নম্বর:${details || ' তথ্য নেই'}
-
-মোট নম্বর: ${r.grandTotal != null ? r.grandTotal : '-'}
-
-ধন্যবাদ।
-${centerName}`;
+ধরন: ${r.examType || '-'}
+প্রাপ্ত নম্বর:${details || ' -'}
+মোট: ${r.grandTotal != null ? r.grandTotal : '-'}`;
         }
+
         function normalizeStudentPhone(raw) {
             const phone = String(raw || '').replace(/\D/g, '');
             if (!phone || phone.length < 10) return null;
@@ -6560,32 +6542,15 @@ ${centerName}`;
         }
 
         // ---------- SMS Gateway (auto bulk) ----------
-        // আমিরুল ম্যাথ কেয়ার — GreenWeb ডিফল্ট টোকেন
-        const DEFAULT_SMS_GATEWAY = {
-            provider: 'greenweb',
-            token: '14305115500179835090081703e13cfd2fcce9a7374ae724147b9',
-            sender: '',
-            customUrl: '',
-            centerName: 'আমিরুল ম্যাথ কেয়ার',
-            updatedAt: 'builtin'
-        };
-
         function getSmsGatewayConfig() {
             let cfg = null;
             try {
-                if (currentCenterInfo && currentCenterInfo.smsGateway && currentCenterInfo.smsGateway.token) {
-                    cfg = currentCenterInfo.smsGateway;
-                }
+                if (currentCenterInfo && currentCenterInfo.smsGateway) cfg = currentCenterInfo.smsGateway;
             } catch (e) {}
-            if (!cfg || !cfg.token) {
-                try {
-                    const ls = JSON.parse(localStorage.getItem(lsKey('amc_sms_gateway')) || 'null');
-                    if (ls && ls.token) cfg = ls;
-                } catch (e) { cfg = null; }
+            if (!cfg) {
+                try { cfg = JSON.parse(localStorage.getItem(lsKey('amc_sms_gateway')) || 'null'); } catch (e) { cfg = null; }
             }
-            // ফলব্যাক: আমিরুল ম্যাথ কেয়ার বিল্ট-ইন টোকেন
-            if (!cfg || !cfg.token) cfg = { ...DEFAULT_SMS_GATEWAY };
-            return cfg && typeof cfg === 'object' ? cfg : { ...DEFAULT_SMS_GATEWAY };
+            return cfg && typeof cfg === 'object' ? cfg : null;
         }
 
         function isSmsGatewayReady() {
@@ -6729,7 +6694,7 @@ ${centerName}`;
             const center = currentCenterInfo?.name || 'কোচিং';
             Swal.fire({ title: 'পাঠানো হচ্ছে…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             try {
-                const r = await sendOneSmsViaApi(phone, `${center}\nপ্রিয় ব্যবহারকারী, এটি একটি পরীক্ষামূলক এসএমএস। সফলভাবে পৌঁছেছে। (${new Date().toLocaleString('bn-BD')})`);
+                const r = await sendOneSmsViaApi(phone, `${center}: টেস্ট SMS সফল। (${new Date().toLocaleString('bn-BD')})`);
                 Swal.fire('টেস্ট', 'রিকোয়েস্ট পাঠানো হয়েছে। ফোনে SMS এসেছে কিনা চেক করুন।' + (r.response ? `\n\nরেসপন্স: ${String(r.response).slice(0, 120)}` : ''), 'success');
             } catch (e) {
                 Swal.fire('ব্যর্থ', String(e && e.message || e), 'error');
@@ -10183,12 +10148,12 @@ ${centerName}`;
         // ==================== SMS / WHATSAPP PANEL ====================
         function fillSmsTemplate() {
             const t = document.getElementById('smsTemplate')?.value;
-            const center = currentCenterInfo?.name || (typeof getSmsGatewayConfig === 'function' && getSmsGatewayConfig()?.centerName) || 'আমিরুল ম্যাথ কেয়ার';
+            const center = currentCenterInfo?.name || 'কোচিং সেন্টার';
             const map = {
-                due: `${center}\nপ্রিয় অভিভাবক, আপনার সন্তানের মাসিক বেতন/ফি বকেয়া রয়েছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন। ধন্যবাদ।`,
-                result: `${center}\nপ্রিয় শিক্ষার্থী/অভিভাবক, নতুন পরীক্ষার ফলাফল প্রকাশিত হয়েছে। বিস্তারিত জানতে পোর্টালে প্রবেশ করুন। ধন্যবাদ।`,
-                exam: `${center}\nপ্রিয় শিক্ষার্থী, আসন্ন পরীক্ষার প্রস্তুতি নিন। রুটিন ও নির্দেশনা পোর্টালে দেখুন। শুভকামনা।`,
-                admit: `${center}\nপ্রিয় শিক্ষার্থী, অ্যাডমিট কার্ড প্রস্তুত। পোর্টাল থেকে ডাউনলোড করে কিউআর কোডসহ প্রিন্ট করুন। ধন্যবাদ।`,
+                due: `${center}: আপনার ওয়ার্ডের মাসিক ফি বকেয়া আছে। অনুগ্রহ করে শীঘ্রই পরিশোধ করুন।`,
+                result: `${center}: নতুন রেজাল্ট প্রকাশিত হয়েছে। পোর্টাল থেকে দেখুন।`,
+                exam: `${center}: আসন্ন পরীক্ষার প্রস্তুতি নিন। রুটিন পোর্টালে দেখুন।`,
+                admit: `${center}: অ্যাডমিট কার্ড ডাউনলোড করে QR সহ প্রিন্ট করুন।`,
                 custom: ''
             };
             const body = document.getElementById('smsBody');
@@ -13482,80 +13447,22 @@ ${centerName}`;
     </script>
 
     <script>
-    /* ========== Three.js Coaching Campus Model (robust) ========== */
+    /* ========== Three.js Coaching Campus Model ========== */
     (function () {
-        var renderer, scene, camera, campusRoot, animId = null;
-        var isDragging = false, prevX = 0, autoAngle = 0;
-        var userRotY = 0, userRotX = 0.35;
-        var started = false;
-        var isNight = false, isRaining = false;
-        var rainParticles = null;
-        var hemiLight, dirLight, ambientLight;
-        var initAttempts = 0;
-
-        function hideLoading() {
-            var loading = document.getElementById('stuCampusLoading');
-            if (loading) {
-                loading.classList.add('hide');
-                loading.classList.add('hidden');
-                loading.style.display = 'none';
-            }
+        if (typeof THREE === 'undefined') {
+            console.warn('Three.js not loaded');
+            return;
         }
 
-        function showFallbackCampus(msg) {
-            var wrap = document.getElementById('stuThreeCampusWrap');
-            var canvas = document.getElementById('stuThreeCampus');
-            hideLoading();
-            if (!wrap) return;
-            if (document.getElementById('stuCampusFallback')) return;
-            if (canvas) canvas.style.display = 'none';
-            var fb = document.createElement('div');
-            fb.id = 'stuCampusFallback';
-            fb.style.cssText = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fbbf24;text-align:center;padding:16px;z-index:2;';
-            fb.innerHTML = '<div style="font-size:42px;margin-bottom:8px;">🏫</div>' +
-                '<div style="font-weight:700;font-size:15px;color:#fff;">' + (getStuCampusCenterName() || 'ক্যাম্পাস') + '</div>' +
-                '<div style="font-size:11px;opacity:0.85;margin-top:6px;color:#e9d5ff;">' + (msg || '3D প্রিভিউ') + '</div>';
-            wrap.appendChild(fb);
-        }
-
-        function getStuCampusCenterName() {
-            try {
-                if (typeof currentCenterInfo !== 'undefined' && currentCenterInfo && currentCenterInfo.name) {
-                    return String(currentCenterInfo.name).trim();
-                }
-                if (typeof currentCenterId !== 'undefined' && currentCenterId && window._centersCache && window._centersCache[currentCenterId]) {
-                    return String(window._centersCache[currentCenterId].name || '').trim();
-                }
-                var lab = document.getElementById('selectedCenterLabel');
-                if (lab && lab.innerText && lab.innerText !== '—') return lab.innerText.trim();
-            } catch (e) {}
-            return 'আমিরুল ম্যাথ কেয়ার';
-        }
-
-        function paintSignBoardTexture(canvas, tex, name) {
-            try {
-                var ctx = canvas.getContext('2d');
-                if (!ctx) return;
-                var w = canvas.width, h = canvas.height;
-                ctx.clearRect(0, 0, w, h);
-                ctx.fillStyle = '#4c1d95';
-                ctx.fillRect(0, 0, w, h);
-                ctx.strokeStyle = '#fbbf24';
-                ctx.lineWidth = 10;
-                ctx.strokeRect(12, 12, w - 24, h - 24);
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 64px Arial, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(String(name || 'Campus').slice(0, 26), w / 2, h / 2);
-                if (tex) tex.needsUpdate = true;
-            } catch (e) {}
-        }
+        let renderer, scene, camera, campusRoot, animId = null;
+        let isDragging = false, prevX = 0, autoAngle = 0;
+        let userRotY = 0, userRotX = 0.35;
+        let started = false;
 
         function makeBuilding(w, h, d, color) {
-            var geo = new THREE.BoxGeometry(w, h, d);
-            var mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.55, metalness: 0.08 });
-            var mesh = new THREE.Mesh(geo, mat);
+            const geo = new THREE.BoxGeometry(w, h, d);
+            const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.08 });
+            const mesh = new THREE.Mesh(geo, mat);
             mesh.castShadow = true;
             mesh.receiveShadow = true;
             mesh.position.y = h / 2;
@@ -13563,36 +13470,37 @@ ${centerName}`;
         }
 
         function makeRoof(w, d, color) {
-            var geo = new THREE.ConeGeometry(Math.max(w, d) * 0.72, 0.55, 4);
-            var mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.7, metalness: 0.05 });
-            var mesh = new THREE.Mesh(geo, mat);
+            // simple prism roof using Cone with 4 segments stretched
+            const geo = new THREE.ConeGeometry(Math.max(w, d) * 0.72, 0.55, 4);
+            const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.05 });
+            const mesh = new THREE.Mesh(geo, mat);
             mesh.rotation.y = Math.PI / 4;
             mesh.castShadow = true;
             return mesh;
         }
 
         function makeWindow(x, y, z) {
-            var geo = new THREE.BoxGeometry(0.28, 0.32, 0.06);
-            var mat = new THREE.MeshStandardMaterial({
+            const geo = new THREE.BoxGeometry(0.28, 0.32, 0.06);
+            const mat = new THREE.MeshStandardMaterial({
                 color: 0x67e8f9,
                 emissive: 0x22d3ee,
                 emissiveIntensity: 0.45,
                 roughness: 0.3
             });
-            var m = new THREE.Mesh(geo, mat);
+            const m = new THREE.Mesh(geo, mat);
             m.position.set(x, y, z);
             return m;
         }
 
         function makeTree(x, z) {
-            var g = new THREE.Group();
-            var trunk = new THREE.Mesh(
+            const g = new THREE.Group();
+            const trunk = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.08, 0.12, 0.55, 8),
                 new THREE.MeshStandardMaterial({ color: 0x7c4a1e, roughness: 0.9 })
             );
             trunk.position.y = 0.28;
             trunk.castShadow = true;
-            var leaves = new THREE.Mesh(
+            const leaves = new THREE.Mesh(
                 new THREE.ConeGeometry(0.45, 0.9, 8),
                 new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.75 })
             );
@@ -13603,523 +13511,717 @@ ${centerName}`;
             return g;
         }
 
+
         function makeSignBoard() {
-            var g = new THREE.Group();
-            var poleMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.7 });
-            var p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 8), poleMat);
-            var p2 = p1.clone();
+            const g = new THREE.Group();
+            const poleMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.7 });
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 8), poleMat);
+            const p2 = p1.clone();
             p1.position.set(-1.15, 0.8, 0);
             p2.position.set(1.15, 0.8, 0);
-            var board = new THREE.Mesh(
+            p1.castShadow = true; p2.castShadow = true;
+
+            const board = new THREE.Mesh(
                 new THREE.BoxGeometry(2.5, 0.7, 0.12),
                 new THREE.MeshStandardMaterial({ color: 0x4c1d95, roughness: 0.45, metalness: 0.15 })
             );
             board.position.set(0, 1.55, 0);
-            var frame = new THREE.Mesh(
+            board.castShadow = true;
+
+            const frame = new THREE.Mesh(
                 new THREE.BoxGeometry(2.6, 0.8, 0.06),
                 new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35, metalness: 0.4 })
             );
             frame.position.set(0, 1.55, -0.02);
-            var c = document.createElement('canvas');
+
+            const c = document.createElement('canvas');
             c.width = 1024; c.height = 256;
-            var tex = new THREE.CanvasTexture(c);
-            var textMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
-            var textPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.58), textMat);
+            const tex = new THREE.CanvasTexture(c);
+            tex.anisotropy = 4;
+            const textMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, metalness: 0.05 });
+            const textPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.58), textMat);
             textPlane.position.set(0, 1.55, 0.07);
+
             g.add(p1, p2, frame, board, textPlane);
             g.position.set(0, 0, 2.6);
             g.userData.isSign = true;
             g.userData.signCanvas = c;
             g.userData.signTex = tex;
+            g.userData.signMat = textMat;
+
+            // initial paint
             paintSignBoardTexture(c, tex, getStuCampusCenterName());
             return g;
         }
 
-        function buildCampusScene() {
+        function getStuCampusCenterName() {
+            try {
+                if (typeof currentCenterInfo !== 'undefined' && currentCenterInfo && currentCenterInfo.name) {
+                    return String(currentCenterInfo.name).trim();
+                }
+                if (typeof currentCenterId !== 'undefined' && currentCenterId && window._centersCache && window._centersCache[currentCenterId]) {
+                    return String(window._centersCache[currentCenterId].name || '').trim();
+                }
+            } catch (e) {}
+            return 'মুক্তারুল কোচিং ম্যানেজমেন্ট';
+        }
+
+        function paintSignBoardTexture(canvas, texture, name) {
+            if (!canvas || !texture) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#4c1d95';
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(0, 0, w, 14);
+            ctx.fillRect(0, h - 14, w, 14);
+
+            const raw = (name || 'মুক্তারুল কোচিং ম্যানেজমেন্ট').trim() || 'মুক্তারুল কোচিং ম্যানেজমেন্ট';
+            // wrap long names into 1–2 lines
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const maxW = w - 80;
+            let fontSize = 56;
+            ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
+            while (fontSize > 28 && ctx.measureText(raw).width > maxW) {
+                fontSize -= 2;
+                ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
+            }
+
+            if (ctx.measureText(raw).width <= maxW || raw.length < 18) {
+                ctx.fillText(raw, w / 2, h / 2 - 6);
+            } else {
+                // split roughly in half by space or middle
+                let a = raw, b = '';
+                const sp = raw.lastIndexOf(' ', Math.floor(raw.length / 2));
+                if (sp > 3) { a = raw.slice(0, sp).trim(); b = raw.slice(sp).trim(); }
+                else {
+                    const mid = Math.ceil(raw.length / 2);
+                    a = raw.slice(0, mid); b = raw.slice(mid);
+                }
+                fontSize = Math.min(fontSize, 48);
+                ctx.font = 'bold ' + fontSize + 'px "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif';
+                ctx.fillText(a, w / 2, h / 2 - 28);
+                ctx.fillText(b, w / 2, h / 2 + 28);
+            }
+
+            ctx.font = '600 22px Arial, sans-serif';
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText('COACHING CENTER', w / 2, h - 36);
+
+            texture.needsUpdate = true;
+        }
+
+        window.updateStuCampusSignboard = function (name) {
+            const st = window._stuCampus;
+            if (!st || !st.campusRoot) return;
+            const sign = st.campusRoot.children.find(c => c.userData && c.userData.isSign);
+            if (!sign || !sign.userData.signCanvas) return;
+            const n = (name && String(name).trim()) || getStuCampusCenterName();
+            paintSignBoardTexture(sign.userData.signCanvas, sign.userData.signTex, n);
+            // also update HTML caption if present
+            const cap = document.querySelector('#stuThreeCampusWrap .stu-three-caption span');
+            if (cap && cap.querySelector) {
+                // first span holds title
+            }
+            const spans = document.querySelectorAll('#stuThreeCampusWrap .stu-three-caption span');
+            if (spans && spans[0]) {
+                spans[0].innerHTML = '<i class="fas fa-university mr-1"></i> ' + (n.replace(/</g, '&lt;') || 'ক্যাম্পাস');
+            }
+        };
+
+        function makeFlag() {
+            const g = new THREE.Group();
+            const pole = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.03, 0.03, 2.2, 8),
+                new THREE.MeshStandardMaterial({ color: 0xcbd5e1 })
+            );
+            pole.position.y = 1.1;
+            // Bangladesh flag via canvas
+            const fc = document.createElement('canvas');
+            fc.width = 320; fc.height = 192;
+            const fctx = fc.getContext('2d');
+            fctx.fillStyle = '#006a4e';
+            fctx.fillRect(0, 0, 320, 192);
+            fctx.fillStyle = '#f42a41';
+            fctx.beginPath();
+            fctx.arc(140, 96, 52, 0, Math.PI * 2);
+            fctx.fill();
+            const ftex = new THREE.CanvasTexture(fc);
+            const flag = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.85, 0.5),
+                new THREE.MeshStandardMaterial({ map: ftex, side: THREE.DoubleSide, roughness: 0.55 })
+            );
+            flag.position.set(0.42, 1.9, 0);
+            g.add(pole, flag);
+            g.position.set(-3.2, 0, -1.2);
+            g.userData.flag = flag;
+            return g;
+        }
+
+        function makeNamePlate(text, x, y, z) {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 128;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillRect(0, 0, 512, 128);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(8, 8, 496, 112);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 48px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 256, 64);
+            const tex = new THREE.CanvasTexture(c);
+            const mesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.4, 0.35),
+                new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6 })
+            );
+            mesh.position.set(x, y, z);
+            return mesh;
+        }
+
+        function makeRickshaw() {
+            const g = new THREE.Group();
+            const body = new THREE.Mesh(
+                new THREE.BoxGeometry(0.7, 0.28, 0.4),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b })
+            );
+            body.position.y = 0.28;
+            const cabin = new THREE.Mesh(
+                new THREE.BoxGeometry(0.35, 0.3, 0.38),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e })
+            );
+            cabin.position.set(-0.15, 0.48, 0);
+            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1f2937 });
+            const w1 = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 8, 16), wheelMat);
+            const w2 = w1.clone();
+            const w3 = w1.clone();
+            w1.rotation.y = Math.PI / 2; w2.rotation.y = Math.PI / 2; w3.rotation.y = Math.PI / 2;
+            w1.position.set(0.28, 0.14, 0.22);
+            w2.position.set(0.28, 0.14, -0.22);
+            w3.position.set(-0.32, 0.14, 0);
+            g.add(body, cabin, w1, w2, w3);
+            g.position.set(0, 0, 3.5);
+            g.userData.rickshaw = true;
+            return g;
+        }
+
+        function buildCampus() {
             campusRoot = new THREE.Group();
-            var ground = new THREE.Mesh(
-                new THREE.CircleGeometry(8, 48),
-                new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.9 })
+
+            // Ground
+            const ground = new THREE.Mesh(
+                new THREE.CircleGeometry(7.5, 48),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
             );
             ground.rotation.x = -Math.PI / 2;
             ground.receiveShadow = true;
             campusRoot.add(ground);
 
-            var path = new THREE.Mesh(
-                new THREE.PlaneGeometry(1.4, 5.5),
+            // Path
+            const path = new THREE.Mesh(
+                new THREE.BoxGeometry(1.1, 0.04, 5.5),
                 new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.95 })
             );
-            path.rotation.x = -Math.PI / 2;
-            path.position.set(0, 0.02, 1.2);
+            path.position.set(0, 0.02, 2.2);
+            path.receiveShadow = true;
             campusRoot.add(path);
 
-            var main = makeBuilding(3.2, 2.2, 2.0, 0xf5f3ff);
-            main.position.set(0, 0, -0.8);
+            // Main academic building
+            const main = makeBuilding(2.4, 1.8, 1.6, 0xf1f5f9);
+            main.position.z = -0.4;
             campusRoot.add(main);
-            var roof1 = makeRoof(3.4, 2.2, 0x7c3aed);
-            roof1.position.set(0, 2.45, -0.8);
-            campusRoot.add(roof1);
-            [-1.0, 0, 1.0].forEach(function (x) {
-                campusRoot.add(makeWindow(x, 1.3, 0.22));
-                campusRoot.add(makeWindow(x, 0.7, 0.22));
+            const roof = makeRoof(2.6, 1.8, 0xf59e0b);
+            roof.position.set(0, 1.8 + 0.28, -0.4);
+            campusRoot.add(roof);
+
+            // Door
+            const door = new THREE.Mesh(
+                new THREE.BoxGeometry(0.45, 0.7, 0.08),
+                new THREE.MeshStandardMaterial({ color: 0x5b21b6 })
+            );
+            door.position.set(0, 0.35, 0.42);
+            campusRoot.add(door);
+
+            // Windows on main
+            const zFront = 0.42;
+            [[-0.7, 1.2], [0.7, 1.2], [-0.7, 0.75], [0.7, 0.75]].forEach(([x, y]) => {
+                campusRoot.add(makeWindow(x, y, zFront));
             });
 
-            var left = makeBuilding(1.6, 1.5, 1.5, 0xede9fe);
-            left.position.set(-2.8, 0, -0.4);
-            campusRoot.add(left);
-            var roofL = makeRoof(1.7, 1.6, 0x9333ea);
-            roofL.position.set(-2.8, 1.75, -0.4);
-            campusRoot.add(roofL);
+            // Side buildings
+            const leftB = makeBuilding(1.2, 1.3, 1.2, 0xc4b5fd);
+            leftB.position.set(-2.6, 0, -0.2);
+            campusRoot.add(leftB);
+            const leftRoof = makeRoof(1.3, 1.3, 0x7c3aed);
+            leftRoof.position.set(-2.6, 1.3 + 0.25, -0.2);
+            campusRoot.add(leftRoof);
 
-            var right = makeBuilding(1.6, 1.7, 1.5, 0xe0e7ff);
-            right.position.set(2.8, 0, -0.3);
-            campusRoot.add(right);
-            var roofR = makeRoof(1.7, 1.6, 0x6366f1);
-            roofR.position.set(2.8, 1.95, -0.3);
-            campusRoot.add(roofR);
+            const rightB = makeBuilding(1.3, 1.55, 1.3, 0xa5b4fc);
+            rightB.position.set(2.7, 0, 0.1);
+            campusRoot.add(rightB);
+            const rightRoof = makeRoof(1.4, 1.4, 0x4f46e5);
+            rightRoof.position.set(2.7, 1.55 + 0.25, 0.1);
+            campusRoot.add(rightRoof);
 
-            campusRoot.add(makeTree(-4.2, 1.5));
-            campusRoot.add(makeTree(4.0, 1.8));
-            campusRoot.add(makeTree(-3.5, -2.2));
-            campusRoot.add(makeTree(3.6, -2.0));
+            // Library / small hall at back
+            const hall = makeBuilding(1.8, 1.1, 1.4, 0xe2e8f0);
+            hall.position.set(0.3, 0, -2.3);
+            campusRoot.add(hall);
+
+            // Trees
+            [[-4.2, 1.5], [-3.8, -2.2], [3.9, 1.8], [4.3, -1.6], [-1.8, 3.2], [1.6, 3.4]].forEach(([x, z]) => {
+                campusRoot.add(makeTree(x, z));
+            });
+
+            // Flag
             campusRoot.add(makeSignBoard());
+            campusRoot.add(makeFlag());
+            if (typeof makeSignBoard === 'function' && !campusRoot.children.some(c => c.userData && c.userData.isSign)) {
+                try {
+                    const sb = makeSignBoard();
+                    sb.userData.isSign = true;
+                    campusRoot.add(sb);
+                } catch (e) {}
+            }
+            try {
+                campusRoot.add(makeNamePlate('MAIN BUILDING', 0, 2.15, 0.5));
+                campusRoot.add(makeNamePlate('LIBRARY', 0.3, 1.35, -1.55));
+                campusRoot.add(makeRickshaw());
+                const pGroup = new THREE.Group();
+                pGroup.name = 'weatherParticles';
+                for (let i = 0; i < 80; i++) {
+                    const drop = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.03, 4, 4),
+                        new THREE.MeshBasicMaterial({ color: 0x93c5fd })
+                    );
+                    drop.position.set((Math.random() - 0.5) * 10, Math.random() * 6 + 1, (Math.random() - 0.5) * 10);
+                    drop.userData.vy = 0.08 + Math.random() * 0.1;
+                    pGroup.add(drop);
+                }
+                pGroup.visible = false;
+                campusRoot.add(pGroup);
+            } catch (e) { console.warn(e); }
 
-            var pole = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.04, 0.05, 2.4, 8),
-                new THREE.MeshStandardMaterial({ color: 0x57534e })
+            // Floating book (orbit accent)
+            const book = new THREE.Mesh(
+                new THREE.BoxGeometry(0.35, 0.08, 0.45),
+                new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 })
             );
-            pole.position.set(-1.8, 1.2, 1.8);
-            campusRoot.add(pole);
-            var flag = new THREE.Mesh(
-                new THREE.PlaneGeometry(0.7, 0.4),
-                new THREE.MeshStandardMaterial({ color: 0x006a4e, side: THREE.DoubleSide })
+            book.position.set(0, 2.6, 0);
+            book.userData.float = true;
+            campusRoot.add(book);
+
+            // Cap (sphere + box)
+            const cap = new THREE.Group();
+            const top = new THREE.Mesh(
+                new THREE.BoxGeometry(0.4, 0.05, 0.4),
+                new THREE.MeshStandardMaterial({ color: 0x111827 })
             );
-            flag.position.set(-1.45, 2.15, 1.8);
-            campusRoot.add(flag);
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.12, 0.18, 0.12, 12),
+                new THREE.MeshStandardMaterial({ color: 0x1f2937 })
+            );
+            base.position.y = -0.08;
+            cap.add(top, base);
+            cap.position.set(1.2, 2.4, 1.0);
+            cap.userData.float = true;
+            campusRoot.add(cap);
+
             scene.add(campusRoot);
         }
 
-        function setDayNight(night) {
-            isNight = !!night;
-            if (!scene) return;
-            if (night) {
-                scene.background = new THREE.Color(0x0f172a);
-                if (hemiLight) hemiLight.intensity = 0.15;
-                if (dirLight) { dirLight.intensity = 0.35; dirLight.color.setHex(0xa5b4fc); }
-                if (ambientLight) ambientLight.intensity = 0.25;
-            } else {
-                scene.background = new THREE.Color(0x87ceeb);
-                if (hemiLight) hemiLight.intensity = 0.55;
-                if (dirLight) { dirLight.intensity = 0.85; dirLight.color.setHex(0xfff7ed); }
-                if (ambientLight) ambientLight.intensity = 0.45;
-            }
-        }
-
-        function setWeather(rain) {
-            isRaining = !!rain;
-            if (!scene) return;
-            if (rain) {
-                if (!rainParticles) {
-                    var count = 300;
-                    var geo = new THREE.BufferGeometry();
-                    var pos = new Float32Array(count * 3);
-                    for (var i = 0; i < count; i++) {
-                        pos[i * 3] = (Math.random() - 0.5) * 10;
-                        pos[i * 3 + 1] = Math.random() * 6;
-                        pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
-                    }
-                    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-                    rainParticles = new THREE.Points(geo, new THREE.PointsMaterial({
-                        color: 0x93c5fd, size: 0.06, transparent: true, opacity: 0.7
-                    }));
-                    scene.add(rainParticles);
-                }
-                rainParticles.visible = true;
-            } else if (rainParticles) {
-                rainParticles.visible = false;
-            }
-        }
-
-        function animateRain() {
-            if (!rainParticles || !rainParticles.visible) return;
-            var pos = rainParticles.geometry.attributes.position.array;
-            for (var i = 0; i < pos.length; i += 3) {
-                pos[i + 1] -= 0.12;
-                if (pos[i + 1] < 0) pos[i + 1] = 6;
-            }
-            rainParticles.geometry.attributes.position.needsUpdate = true;
-        }
-
-        function initStuCampus() {
-            var canvas = document.getElementById('stuThreeCampus');
-            var wrap = document.getElementById('stuThreeCampusWrap');
-            var loading = document.getElementById('stuCampusLoading');
-            if (!canvas) {
-                hideLoading();
-                return;
-            }
-            if (started) {
-                hideLoading();
-                // resize if needed
-                try {
-                    if (renderer && camera) {
-                        var nw = canvas.clientWidth || (wrap && wrap.clientWidth) || 360;
-                        renderer.setSize(nw, 220, false);
-                        camera.aspect = nw / 220;
-                        camera.updateProjectionMatrix();
-                        renderer.render(scene, camera);
-                    }
-                } catch (e) {}
-                return;
-            }
-
+        function initThreeCampus() {
+            const canvas = document.getElementById('stuThreeCampus');
+            const hideLoading = () => {
+                const loading = document.getElementById('stuCampusLoading');
+                if (loading) loading.classList.add('hide');
+            };
+            if (!canvas || started) { hideLoading(); return; }
             if (typeof THREE === 'undefined') {
-                initAttempts++;
-                if (initAttempts < 15) {
-                    setTimeout(initStuCampus, 400);
-                    return;
-                }
-                showFallbackCampus('3D লাইব্রেরি লোড হয়নি');
+                console.warn('Three.js not loaded');
+                hideLoading();
                 return;
             }
+            started = true;
 
-            try {
-                started = true;
-                var w = canvas.clientWidth || (wrap && wrap.clientWidth) || 360;
-                if (w < 50) w = 360;
-                var h = 220;
+            const wrap = document.getElementById('stuThreeCampusWrap');
+            const w = (wrap && wrap.clientWidth) || canvas.clientWidth || 360;
+            const h = 220;
 
-                renderer = new THREE.WebGLRenderer({
-                    canvas: canvas,
-                    antialias: true,
-                    alpha: true,
-                    powerPreference: 'high-performance'
-                });
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-                renderer.setSize(w, h, false);
-                renderer.shadowMap.enabled = true;
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x6d28d9);
+            scene.fog = new THREE.Fog(0x6d28d9, 8, 18);
 
-                scene = new THREE.Scene();
-                scene.background = new THREE.Color(0x87ceeb);
+            camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+            camera.position.set(0, 3.2, 8.5);
 
-                camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-                camera.position.set(0, 3.2, 7.5);
-                camera.lookAt(0, 0.8, 0);
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(w, h, false);
+            renderer.shadowMap.enabled = true;
 
-                ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
-                scene.add(ambientLight);
-                hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x4ade80, 0.55);
-                scene.add(hemiLight);
-                dirLight = new THREE.DirectionalLight(0xfff7ed, 0.85);
-                dirLight.position.set(4, 8, 5);
-                dirLight.castShadow = true;
-                try { dirLight.shadow.mapSize.set(512, 512); } catch (e) {}
-                scene.add(dirLight);
+            // Lights
+            const amb = new THREE.AmbientLight(0xffffff, 0.55);
+            scene.add(amb);
+            const sun = new THREE.DirectionalLight(0xfff7ed, 0.95);
+            sun.position.set(5, 10, 6);
+            sun.castShadow = true;
+            sun.shadow.mapSize.set(1024, 1024);
+            scene.add(sun);
+            const fill = new THREE.DirectionalLight(0xa5b4fc, 0.35);
+            fill.position.set(-4, 4, -2);
+            scene.add(fill);
 
-                buildCampusScene();
+            // Soft sky dome hint
+            const sky = new THREE.Mesh(
+                new THREE.SphereGeometry(20, 24, 16),
+                new THREE.MeshBasicMaterial({ color: 0x7c3aed, side: THREE.BackSide })
+            );
+            scene.add(sky);
 
-                canvas.addEventListener('pointerdown', function (e) {
-                    isDragging = true;
-                    prevX = e.clientX;
-                    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-                });
-                canvas.addEventListener('pointermove', function (e) {
-                    if (!isDragging) return;
-                    var dx = e.clientX - prevX;
-                    prevX = e.clientX;
-                    userRotY += dx * 0.008;
-                });
-                canvas.addEventListener('pointerup', function () { isDragging = false; });
-                canvas.addEventListener('pointercancel', function () { isDragging = false; });
-                canvas.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+            buildCampus();
 
-                function loop() {
-                    animId = requestAnimationFrame(loop);
-                    autoAngle += 0.004;
-                    if (campusRoot) {
-                        campusRoot.rotation.y = userRotY + (isDragging ? 0 : Math.sin(autoAngle) * 0.15);
-                        campusRoot.rotation.x = userRotX * 0.15;
-                    }
-                    animateRain();
-                    if (renderer && scene && camera) renderer.render(scene, camera);
-                }
-                loop();
-                hideLoading();
+            window._stuCampus = {
+                scene, camera, renderer, campusRoot, amb, sun, fill, sky,
+                isNight: false, weatherOn: false
+            };
+            const loading = document.getElementById('stuCampusLoading');
+            if (loading) loading.classList.add('hide');
+            try { window.updateStuCampusSignboard(getStuCampusCenterName()); } catch (e) {}
 
-                window.addEventListener('resize', function () {
-                    if (!renderer || !canvas || !camera) return;
-                    var nw = canvas.clientWidth || 360;
-                    if (nw < 50) return;
-                    renderer.setSize(nw, h, false);
-                    camera.aspect = nw / h;
-                    camera.updateProjectionMatrix();
-                });
-            } catch (err) {
-                console.warn('Campus init failed', err);
-                started = false;
-                showFallbackCampus('3D চালু হয়নি — ফোন/ব্রাউজার সাপোর্ট চেক করুন');
-            }
+            // Pointer drag to rotate
+            const onDown = (e) => {
+                isDragging = true;
+                prevX = (e.touches ? e.touches[0].clientX : e.clientX);
+            };
+            const onMove = (e) => {
+                if (!isDragging) return;
+                const x = (e.touches ? e.touches[0].clientX : e.clientX);
+                userRotY += (x - prevX) * 0.008;
+                prevX = x;
+            };
+            const onUp = () => { isDragging = false; };
+            canvas.addEventListener('mousedown', onDown);
+            canvas.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            canvas.addEventListener('touchstart', onDown, { passive: true });
+            canvas.addEventListener('touchmove', onMove, { passive: true });
+            canvas.addEventListener('touchend', onUp);
+
+            window.addEventListener('resize', () => {
+                if (!renderer || !wrap) return;
+                const nw = wrap.clientWidth || 360;
+                camera.aspect = nw / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(nw, h, false);
+            });
+
+            animate();
         }
 
-        window.initStuCampus = initStuCampus;
-        window.toggleStuCampusDayNight = function () {
-            if (!started) initStuCampus();
-            if (started && scene) setDayNight(!isNight);
-        };
-        window.toggleStuCampusWeather = function () {
-            if (!started) initStuCampus();
-            if (started && scene) setWeather(!isRaining);
-        };
-        window.refreshStuCampusSign = function () {
+        function animate() {
+            animId = requestAnimationFrame(animate);
             if (!campusRoot) return;
-            campusRoot.traverse(function (obj) {
-                if (obj.userData && obj.userData.isSign) {
-                    paintSignBoardTexture(obj.userData.signCanvas, obj.userData.signTex, getStuCampusCenterName());
+
+            if (!isDragging) autoAngle += 0.004;
+            const angle = autoAngle + userRotY;
+            const radius = 8.5;
+            camera.position.x = Math.sin(angle) * radius;
+            camera.position.z = Math.cos(angle) * radius;
+            camera.position.y = 3.0 + Math.sin(autoAngle * 0.7) * 0.15;
+            camera.lookAt(0, 0.9, 0);
+
+            // Float accents + rickshaw + weather
+            campusRoot.children.forEach((ch) => {
+                if (ch.userData && ch.userData.float) {
+                    ch.position.y = 2.4 + Math.sin(autoAngle * 2 + (ch.position.x || 0)) * 0.15;
+                    ch.rotation.y += 0.01;
+                }
+                if (ch.userData && ch.userData.flag) {
+                    ch.userData.flag.rotation.y = Math.sin(autoAngle * 3) * 0.15;
+                }
+                if (ch.userData && ch.userData.rickshaw) {
+                    ch.position.x = Math.sin(autoAngle * 0.6) * 2.2;
+                    ch.position.z = 3.2 + Math.cos(autoAngle * 0.6) * 0.4;
+                    ch.rotation.y = Math.cos(autoAngle * 0.6) * 0.5 + Math.PI;
+                }
+                if (ch.name === 'weatherParticles' && ch.visible) {
+                    ch.children.forEach((d) => {
+                        d.position.y -= d.userData.vy || 0.1;
+                        if (d.position.y < 0) {
+                            d.position.y = 5 + Math.random() * 2;
+                            d.position.x = (Math.random() - 0.5) * 10;
+                            d.position.z = (Math.random() - 0.5) * 10;
+                        }
+                    });
                 }
             });
-        };
 
-        function tryStartCampusWhenVisible() {
-            var view = document.getElementById('studentView');
-            if (view && !view.classList.contains('hidden')) {
-                // wait a frame so layout has width
-                requestAnimationFrame(function () {
-                    setTimeout(function () {
-                        initStuCampus();
-                        try { window.refreshStuCampusSign(); } catch (e) {}
-                    }, 50);
-                });
-            }
+            renderer.render(scene, camera);
         }
 
-        // Observe studentView visibility
-        function bindObservers() {
-            var stuObsTarget = document.getElementById('studentView');
-            if (stuObsTarget && typeof MutationObserver !== 'undefined') {
-                var mo = new MutationObserver(function () {
-                    if (!stuObsTarget.classList.contains('hidden')) {
-                        setTimeout(tryStartCampusWhenVisible, 150);
-                    }
-                });
-                mo.observe(stuObsTarget, { attributes: true, attributeFilter: ['class'] });
-            }
-            // If already visible
-            tryStartCampusWhenVisible();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', bindObservers);
-        } else {
-            bindObservers();
-        }
-        // Retry a few times for late layout / CDN
-        setTimeout(tryStartCampusWhenVisible, 600);
-        setTimeout(tryStartCampusWhenVisible, 1500);
-        setTimeout(tryStartCampusWhenVisible, 3000);
-        // Safety: never leave loading forever
-        setTimeout(function () {
-            var loading = document.getElementById('stuCampusLoading');
-            if (loading && !loading.classList.contains('hide') && loading.style.display !== 'none') {
-                if (!started) showFallbackCampus('লোড টাইমআউট');
-                else hideLoading();
-            }
-        }, 5000);
-    })();
-    </script>
-
-    /* ========== Student sticky nav + confetti + sound + portal polish ========== */
-    (function () {
-        let uiSoundOn = false;
-
-        window.toggleUiSound = function () {
-            uiSoundOn = !uiSoundOn;
-            const btn = document.getElementById('stuSoundBtn');
-            if (btn) {
-                btn.innerHTML = uiSoundOn
-                    ? '<i class="fas fa-volume-up"></i>'
-                    : '<i class="fas fa-volume-mute"></i>';
-            }
-            if (uiSoundOn) {
-                try {
-                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                    const o = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    o.connect(g); g.connect(ctx.destination);
-                    o.frequency.value = 660;
-                    g.gain.value = 0.04;
-                    o.start();
-                    setTimeout(() => { o.stop(); ctx.close(); }, 120);
-                } catch (e) {}
-            }
-        };
-
-        window.stuStickyAction = function (action) {
-            const area = document.getElementById('studentServicesArea');
-            if (area && area.classList.contains('hidden')) {
-                if (typeof requireStudentSession === 'function') {
-                    requireStudentSession();
-                } else {
-                    Swal.fire('লগইন করুন', 'প্রথমে রোল দিয়ে প্রবেশ করুন।', 'info');
-                }
-                return;
-            }
-            const map = {
-                result: () => {
-                    const el = document.getElementById('searchRoll') || document.querySelector('#studentServicesArea .brand-purple');
-                    if (typeof checkResult === 'function') {
-                        document.getElementById('searchClass')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    } else if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                },
-                admit: () => {
-                    document.querySelector('button[onclick="generateAdmit()"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                },
-                exam: () => {
-                    document.getElementById('onlineExamClass')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                },
-                pay: () => {
-                    document.querySelector('button[onclick="viewPaymentSlipPortal()"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                },
-                top: () => window.scrollTo({ top: 0, behavior: 'smooth' })
-            };
-            if (map[action]) map[action]();
-        };
-
-        function updateStickyNavVisibility() {
-            const nav = document.getElementById('stuStickyNav');
-            const view = document.getElementById('studentView');
-            const area = document.getElementById('studentServicesArea');
-            if (!nav || !view) return;
-            const show = !view.classList.contains('hidden') && area && !area.classList.contains('hidden');
-            nav.classList.toggle('show', !!show);
-            if (show) document.body.classList.add('stu-has-sticky');
-            else document.body.classList.remove('stu-has-sticky');
-        }
-
-        // Enhance refreshStudentPortalGate to also show sticky nav + restart stagger animation
-        const _prevGate = typeof window.refreshStudentPortalGate === 'function' ? window.refreshStudentPortalGate : null;
-        window.refreshStudentPortalGate = function () {
-            if (_prevGate) {
-                try { _prevGate(); } catch (e) {}
+        window.toggleStuCampusDayNight = function () {
+            const st = window._stuCampus;
+            if (!st) return;
+            st.isNight = !st.isNight;
+            if (st.isNight) {
+                st.scene.background = new THREE.Color(0x0f172a);
+                if (st.scene.fog) st.scene.fog.color = new THREE.Color(0x0f172a);
+                st.sky.material.color.set(0x0f172a);
+                st.amb.intensity = 0.22;
+                st.sun.intensity = 0.25;
+                st.sun.color.set(0xa5b4fc);
+                st.fill.intensity = 0.15;
             } else {
-                // fallback minimal
-                const gate = document.getElementById('studentRollGate');
-                const area = document.getElementById('studentServicesArea');
-                const active = sessionStorage.getItem('student_session') === '1';
-                if (gate) gate.classList.toggle('hidden', active);
-                if (area) area.classList.toggle('hidden', !active);
+                st.scene.background = new THREE.Color(0x6d28d9);
+                if (st.scene.fog) st.scene.fog.color = new THREE.Color(0x6d28d9);
+                st.sky.material.color.set(0x7c3aed);
+                st.amb.intensity = 0.55;
+                st.sun.intensity = 0.95;
+                st.sun.color.set(0xfff7ed);
+                st.fill.intensity = 0.35;
             }
-            // Re-trigger stagger animation when services become visible
-            const area = document.getElementById('studentServicesArea');
-            if (area && !area.classList.contains('hidden')) {
-                area.classList.remove('stu-stagger');
-                void area.offsetWidth;
-                area.classList.add('stu-stagger');
-            }
-            updateStickyNavVisibility();
-            // Start 3D campus if needed
-            if (typeof window.refreshStuCampusSign === 'function') {
-                try { window.refreshStuCampusSign(); } catch (e) {}
-            }
-            setTimeout(function () {
-                const view = document.getElementById('studentView');
-                if (view && !view.classList.contains('hidden') && typeof THREE !== 'undefined') {
-                    // trigger init via visibility
-                    const loading = document.getElementById('stuCampusLoading');
-                    if (loading && !loading.classList.contains('hide')) {
-                        // dispatch a custom event or call if exposed
-                    }
-                }
-            }, 300);
+            if (typeof playUiTap === 'function') playUiTap();
         };
 
-        // Confetti helper for success moments
-        window.launchConfetti = function (durationMs) {
-            const canvas = document.getElementById('confettiCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            const pieces = [];
-            const colors = ['#4c1d95', '#fbbf24', '#10b981', '#3b82f6', '#ec4899', '#f97316'];
-            for (let i = 0; i < 80; i++) {
-                pieces.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height * -0.5,
-                    w: 6 + Math.random() * 8,
-                    h: 4 + Math.random() * 6,
-                    c: colors[i % colors.length],
-                    vy: 2 + Math.random() * 4,
-                    vx: -2 + Math.random() * 4,
-                    r: Math.random() * Math.PI
-                });
-            }
-            const end = Date.now() + (durationMs || 1800);
-            function frame() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                pieces.forEach(p => {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.r += 0.05;
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.r);
-                    ctx.fillStyle = p.c;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                    ctx.restore();
-                });
-                if (Date.now() < end) requestAnimationFrame(frame);
-                else ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-            frame();
+        window.toggleStuCampusWeather = function () {
+            const st = window._stuCampus;
+            if (!st || !st.campusRoot) return;
+            st.weatherOn = !st.weatherOn;
+            const pg = st.campusRoot.children.find(c => c.name === 'weatherParticles');
+            if (pg) pg.visible = st.weatherOn;
+            if (typeof playUiTap === 'function') playUiTap();
         };
 
-        // Hook student roll login success confetti
-        const _origRollLogin = typeof window.studentRollLogin === 'function' ? window.studentRollLogin : null;
-        if (_origRollLogin) {
-            window.studentRollLogin = function () {
-                const cls = document.getElementById('stuGateClass')?.value;
-                const roll = (document.getElementById('stuGateRoll')?.value || '').trim();
-                _origRollLogin.apply(this, arguments);
-                if (cls && roll && sessionStorage.getItem('student_session') === '1') {
-                    setTimeout(() => {
-                        if (typeof window.launchConfetti === 'function') window.launchConfetti(1600);
-                        updateStickyNavVisibility();
-                    }, 400);
-                }
-            };
-        }
 
-        // Offline badge
-        function syncOfflineBadge() {
-            const b = document.getElementById('offlineBadge');
-            if (!b) return;
-            if (navigator.onLine) b.classList.remove('show');
-            else b.classList.add('show');
-        }
-        window.addEventListener('online', syncOfflineBadge);
-        window.addEventListener('offline', syncOfflineBadge);
-        syncOfflineBadge();
-
-        // Observe section changes for sticky nav
-        document.addEventListener('DOMContentLoaded', () => {
-            updateStickyNavVisibility();
+        function ensureCampusWhenVisible() {
             const view = document.getElementById('studentView');
-            if (view && typeof MutationObserver !== 'undefined') {
-                new MutationObserver(updateStickyNavVisibility).observe(view, { attributes: true, attributeFilter: ['class'] });
-            }
-            const area = document.getElementById('studentServicesArea');
-            if (area && typeof MutationObserver !== 'undefined') {
-                new MutationObserver(updateStickyNavVisibility).observe(area, { attributes: true, attributeFilter: ['class'] });
-            }
+            const canvas = document.getElementById('stuThreeCampus');
+            if (!view || !canvas) return;
+            const visible = !view.classList.contains('hidden');
+            if (visible) initThreeCampus();
+        }
+
+        // Public hook
+        window.initStuThreeCampus = initThreeCampus;
+        window.ensureStuThreeCampus = ensureCampusWhenVisible;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(ensureCampusWhenVisible, 400);
+            // Fallback: never leave "লোড হচ্ছে" stuck forever
+            setTimeout(() => {
+                const loading = document.getElementById('stuCampusLoading');
+                if (loading && !loading.classList.contains('hide')) {
+                    loading.classList.add('hide');
+                }
+            }, 5000);
         });
-        // Also run soon in case DOMContentLoaded already fired
-        setTimeout(updateStickyNavVisibility, 500);
+
+        // Re-init hook when student view opens
+        const _origShow = window.showSection;
+        // showSection may be defined later — patch after load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (typeof showSection === 'function' && !showSection._threePatched) {
+                    const orig = showSection;
+                    window.showSection = function (id) {
+                        const r = orig.apply(this, arguments);
+                        if (id === 'studentView') setTimeout(ensureCampusWhenVisible, 50);
+                        return r;
+                    };
+                    window.showSection._threePatched = true;
+                }
+            }, 800);
+        });
     })();
     </script>
 
-    <div id="siteFooterBrand" class="no-print">
-        <strong>মুক্তারুল কোচিং ম্যানেজমেন্ট</strong> · মাল্টি-সেন্টার কোচিং সফটওয়্যার
-    </div>
+    <footer id="siteFooterBrand" class="no-print">
+        Powered by <strong>মুক্তারুল কোচিং ম্যানেজমেন্ট</strong> · কোচিং ম্যানেজমেন্ট
+    </footer>
+
+<script>
+/* ===== UI decoration helpers: confetti, sound, sticky, offline ===== */
+(function () {
+    window._uiSoundOn = localStorage.getItem('amc_ui_sound') === '1';
+
+    function syncSoundBtn() {
+        const b = document.getElementById('stuSoundBtn');
+        if (!b) return;
+        b.innerHTML = window._uiSoundOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
+    }
+
+    window.toggleUiSound = function () {
+        window._uiSoundOn = !window._uiSoundOn;
+        try { localStorage.setItem('amc_ui_sound', window._uiSoundOn ? '1' : '0'); } catch (e) {}
+        syncSoundBtn();
+        playUiTap();
+    };
+
+    window.playUiTap = function () {
+        if (!window._uiSoundOn) return;
+        try {
+            const ctx = window._uiAudioCtx || (window._uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = 880;
+            g.gain.value = 0.04;
+            o.connect(g); g.connect(ctx.destination);
+            o.start();
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+            o.stop(ctx.currentTime + 0.09);
+        } catch (e) {}
+    };
+
+    window.playUiSuccess = function () {
+        if (!window._uiSoundOn) return;
+        try {
+            const ctx = window._uiAudioCtx || (window._uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
+            [523, 659, 784].forEach((f, i) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.frequency.value = f;
+                o.type = 'triangle';
+                g.gain.value = 0.05;
+                o.connect(g); g.connect(ctx.destination);
+                o.start(ctx.currentTime + i * 0.09);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.2);
+                o.stop(ctx.currentTime + i * 0.09 + 0.22);
+            });
+        } catch (e) {}
+    };
+
+    window.launchConfetti = function (durationMs) {
+        const canvas = document.getElementById('confettiCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#7c3aed', '#fbbf24', '#10b981', '#ef4444', '#3b82f6', '#ec4899'];
+        const parts = Array.from({ length: 80 }, () => ({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.3,
+            r: 3 + Math.random() * 5,
+            c: colors[(Math.random() * colors.length) | 0],
+            vy: 2 + Math.random() * 4,
+            vx: -2 + Math.random() * 4,
+            a: Math.random() * Math.PI
+        }));
+        const end = Date.now() + (durationMs || 1600);
+        function frame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            parts.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.a += 0.1;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.a);
+                ctx.fillStyle = p.c;
+                ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+                ctx.restore();
+            });
+            if (Date.now() < end) requestAnimationFrame(frame);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        frame();
+    };
+
+    window.stuStickyAction = function (kind) {
+        playUiTap();
+        if (typeof requireStudentSession === 'function' && kind !== 'top') {
+            if (!requireStudentSession('সেবা')) return;
+        }
+        const map = {
+            result: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+            admit: () => { const el = document.getElementById('searchRoll'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+            exam: () => { const el = document.getElementById('onlineExamClass'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+            pay: () => { const el = document.getElementById('studentPayGatewayBox'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+            top: () => window.scrollTo({ top: 0, behavior: 'smooth' })
+        };
+        (map[kind] || map.top)();
+    };
+
+    function updateStickyVisibility() {
+        const nav = document.getElementById('stuStickyNav');
+        const view = document.getElementById('studentView');
+        if (!nav || !view) return;
+        const show = !view.classList.contains('hidden') && sessionStorage.getItem('student_session') === '1';
+        nav.classList.toggle('show', show);
+        view.classList.toggle('stu-has-sticky', show);
+    }
+
+    function updateOfflineBadge() {
+        const b = document.getElementById('offlineBadge');
+        if (!b) return;
+        b.classList.toggle('show', !navigator.onLine);
+    }
+
+    window.addEventListener('online', updateOfflineBadge);
+    window.addEventListener('offline', updateOfflineBadge);
+
+    // Hook student login success
+    const _origLogin = window.studentRollLogin;
+    document.addEventListener('DOMContentLoaded', () => {
+        syncSoundBtn();
+        updateOfflineBadge();
+        setTimeout(() => {
+            if (typeof studentRollLogin === 'function' && !studentRollLogin._decorated) {
+                const orig = studentRollLogin;
+                window.studentRollLogin = function () {
+                    const before = sessionStorage.getItem('student_session');
+                    const r = orig.apply(this, arguments);
+                    setTimeout(() => {
+                        if (sessionStorage.getItem('student_session') === '1') {
+                            launchConfetti(1800);
+                            playUiSuccess();
+                            updateStickyVisibility();
+                        }
+                    }, 100);
+                    return r;
+                };
+                window.studentRollLogin._decorated = true;
+            }
+            if (typeof showSection === 'function') {
+                const o = showSection;
+                if (!o._stickyPatched) {
+                    window.showSection = function (id) {
+                        const r = o.apply(this, arguments);
+                        setTimeout(updateStickyVisibility, 30);
+                        return r;
+                    };
+                    window.showSection._stickyPatched = true;
+                }
+            }
+            if (typeof refreshStudentPortalGate === 'function' && !refreshStudentPortalGate._sticky) {
+                const o = refreshStudentPortalGate;
+                window.refreshStudentPortalGate = function () {
+                    const r = o.apply(this, arguments);
+                    updateStickyVisibility();
+                    return r;
+                };
+                window.refreshStudentPortalGate._sticky = true;
+            }
+            updateStickyVisibility();
+        }, 900);
+    });
+
+    // Grade color helper for result display if used
+    window.stuGradeClass = function (g) {
+        const s = String(g || '').toUpperCase();
+        if (s.startsWith('A')) return 'stu-grade-A';
+        if (s.startsWith('B')) return 'stu-grade-B';
+        if (s.startsWith('C') || s.startsWith('D')) return 'stu-grade-C';
+        if (s.startsWith('F') || s === 'N/A') return 'stu-grade-F';
+        return '';
+    };
+})();
+</script>
+
 </body>
 </html>
